@@ -4,7 +4,7 @@ export const profile = {
   intro:
     "I build reliable AI agents, backend APIs, and full-stack tools. B.E. AI & ML graduate in Bengaluru.",
   subheadline:
-    "Building production-ready agentic AI systems, RAG pipelines, and full-stack FastAPI + Next.js applications.",
+    "Agent backends in FastAPI, frontends in Next.js. Two products live, tests where they matter.",
   location: "Bengaluru, Karnataka, India",
   openTo:
     "Open to Bengaluru, Hyderabad, Chennai, Pune, Noida/Gurugram, and global opportunities",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     name: "AgentOS",
     badge: "Featured",
     status: "Featured",
-    summary: "Multi-agent SaaS platform (5 workflow modules, 12 REST APIs).",
+    summary: "Multi-agent platform: 5 workflow modules behind 12 REST APIs.",
     stack: ["Python", "FastAPI", "LangGraph", "REST APIs"],
     problem:
       "Agent workflows tend to sprawl into one-off scripts. AgentOS packages them as a multi-agent SaaS platform with defined workflow modules behind a REST surface.",

@@ -126,19 +126,19 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         <header className="no-print fixed inset-x-0 top-0 z-[60]">
           <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
             <Link href="/" aria-label="Farhan Akhtar Makandar — home"
-              className="rounded-full border border-white/15 bg-black/45 px-4 py-2 font-display text-lg italic text-[#F4F3EC] backdrop-blur-xl">
-              Farhan<span className="text-[#D6FF4B]">✳</span>
+              className="rounded-md border border-[#1c1b17]/20 bg-[#f6f4ee]/95 px-4 py-2 font-display text-lg italic text-[#1c1b17]">
+              Farhan<span className="text-[#14532d]">.</span>
             </Link>
-            <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/45 p-1.5 text-sm text-white/75 backdrop-blur-xl md:flex">
+            <nav aria-label="Primary" className="hidden items-center gap-1 rounded-md border border-[#1c1b17]/20 bg-[#f6f4ee]/95 p-1.5 text-sm text-[#33312a] md:flex">
               {[["Work", "/#work"], ["Writing", "/writing"], ["Experience", "/#experience"], ["Resume", "/resume"]].map(([l, h]) => (
-                <Link key={l} href={h} className="rounded-full px-3.5 py-1.5 transition hover:bg-white/10 hover:text-white">{l}</Link>
+                <Link key={l} href={h} className="rounded px-3.5 py-1.5 transition hover:bg-[#1c1b17]/5">{l}</Link>
               ))}
             </nav>
             <div className="flex items-center gap-2">
               <button onClick={() => setPalette(true)} aria-label="Open command palette (Command K)"
-                className="rounded-full border border-white/15 bg-black/45 px-4 py-2 font-mono text-xs text-white/80 backdrop-blur-xl transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">⌘K</button>
+                className="rounded-md border border-[#1c1b17]/20 bg-[#f6f4ee]/95 px-4 py-2 font-mono text-xs text-[#33312a] transition hover:border-[#1c1b17]">⌘K</button>
               <a href={profile.resumePath} download="Farhan_Akhtar_Makandar_Resume.pdf"
-                className="rounded-full bg-[#D6FF4B] px-4 py-2 text-sm font-semibold text-black transition hover:scale-[1.04]">PDF ↓</a>
+                className="rounded-md bg-[#1c1b17] px-4 py-2 text-sm font-medium text-[#f6f4ee] transition hover:bg-[#33312a]">PDF ↓</a>
             </div>
           </div>
         </header>

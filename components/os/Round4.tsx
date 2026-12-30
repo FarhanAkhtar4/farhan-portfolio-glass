@@ -79,9 +79,9 @@ export function QuestSystem() {
         <AnimatePresence>
           {toasts.map((t) => (
             <motion.div key={t.key} data-testid="quest-toast" initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 80, opacity: 0 }}
-              className="rounded-2xl border border-[#D6FF4B]/60 bg-black/85 px-4 py-3 shadow-[0_0_30px_rgba(214,255,75,0.25)] backdrop-blur">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D6FF4B]">Achievement unlocked</p>
-              <p className="mt-0.5 font-semibold text-white">{t.icon} {t.title} <span className="text-[#D6FF4B]">+{t.xp} XP</span></p>
+              className="rounded-2xl border border-[#E0A93E]/60 bg-black/85 px-4 py-3 shadow-[0_0_30px_rgba(224,169,62,0.25)] backdrop-blur">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E0A93E]">Achievement unlocked</p>
+              <p className="mt-0.5 font-semibold text-white">{t.icon} {t.title} <span className="text-[#E0A93E]">+{t.xp} XP</span></p>
             </motion.div>
           ))}
         </AnimatePresence>
@@ -92,23 +92,23 @@ export function QuestSystem() {
             <motion.div initial={{ y: 16, opacity: 0, scale: 0.97 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 16, opacity: 0, scale: 0.97 }}
               data-testid="quest-panel" role="dialog" aria-label="Quest achievements"
               className="mb-3 max-h-[62vh] w-[min(340px,calc(100vw-2rem))] overflow-y-auto rounded-[24px] border border-white/15 bg-[#0d0d0b]/95 p-5 backdrop-blur-xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D6FF4B]">Quest log</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E0A93E]">Quest log</p>
               <p className="mt-1 text-xl font-bold text-white">Level {level} Explorer</p>
               <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={xp} aria-valuemax={TOTAL_XP} aria-label="Experience points">
-                <div data-testid="quest-xp-bar" className="h-full rounded-full bg-[#D6FF4B] transition-all duration-700" style={{ width: `${pct}%` }} />
+                <div data-testid="quest-xp-bar" className="h-full rounded-full bg-[#E0A93E] transition-all duration-700" style={{ width: `${pct}%` }} />
               </div>
               <p className="mt-1.5 font-mono text-[11px] tabular-nums text-white/55" data-testid="quest-xp">{xp} / {TOTAL_XP} XP · {unlocked.length}/{QUESTS.length} achievements</p>
               <ul className="mt-4 space-y-2.5">
                 {QUESTS.map((q) => {
                   const done = unlocked.includes(q.id);
                   return (
-                    <li key={q.id} className={`flex items-start gap-3 rounded-2xl border px-3.5 py-2.5 ${done ? "border-[#D6FF4B]/45 bg-[#D6FF4B]/[0.07]" : "border-white/10 opacity-55"}`}>
+                    <li key={q.id} className={`flex items-start gap-3 rounded-2xl border px-3.5 py-2.5 ${done ? "border-[#E0A93E]/45 bg-[#E0A93E]/[0.07]" : "border-white/10 opacity-55"}`}>
                       <span aria-hidden className="text-lg leading-none">{done ? q.icon : "🔒"}</span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold text-white">{q.title}</span>
                         <span className="block text-[12px] leading-snug text-white/55">{q.hint}</span>
                       </span>
-                      <span className="font-mono text-[11px] tabular-nums text-[#D6FF4B]">+{q.xp}</span>
+                      <span className="font-mono text-[11px] tabular-nums text-[#E0A93E]">+{q.xp}</span>
                     </li>
                   );
                 })}
@@ -117,7 +117,7 @@ export function QuestSystem() {
           )}
         </AnimatePresence>
         <button onClick={() => setOpen((o) => !o)} data-testid="quest-toggle" aria-expanded={open}
-          className="ml-auto flex items-center gap-2 rounded-full border border-[#D6FF4B]/60 bg-black/80 px-4 py-2.5 font-mono text-[12px] font-semibold text-[#D6FF4B] backdrop-blur transition hover:scale-105 active:scale-95">
+          className="ml-auto flex items-center gap-2 rounded-full border border-[#E0A93E]/60 bg-black/80 px-4 py-2.5 font-mono text-[12px] font-semibold text-[#E0A93E] backdrop-blur transition hover:scale-105 active:scale-95">
           ⚔️ Lv {level} · {xp} XP
         </button>
       </div>
@@ -126,7 +126,7 @@ export function QuestSystem() {
 }
 
 const card = "rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7";
-const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#D6FF4B]";
+const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0A93E]";
 
 /* ================= Interview Boss Fight ================= */
 type BossQ = { q: string; options?: string[]; answer: number; typed?: string[]; fact: string };
@@ -183,7 +183,7 @@ function BossFight() {
       <h3 className="mt-2 text-3xl font-bold tracking-tight">Defeat the hiring manager</h3>
       <p className="mt-2 text-[14px] leading-relaxed text-white/60">Timed questions, every answer a verified fact from the work above. Correct answers damage the boss. Wrong answers hurt.</p>
       {phase === "idle" && (
-        <button onClick={start} data-testid="boss-start" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-6 py-3 font-semibold text-black transition hover:scale-105 active:scale-95">
+        <button onClick={start} data-testid="boss-start" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-6 py-3 font-semibold text-black transition hover:scale-105 active:scale-95">
           <Swords size={16} aria-hidden /> Enter the arena
         </button>
       )}
@@ -193,7 +193,7 @@ function BossFight() {
             <p className="flex justify-between font-mono text-[11px] uppercase tracking-wider text-white/55"><span>👹 Hiring Manager</span><span className="tabular-nums">{bossHp} HP</span></p>
             <div className="mt-1 h-3 overflow-hidden rounded-full bg-white/10"><div data-testid="boss-hp" className="h-full bg-gradient-to-r from-red-500 to-orange-400 transition-all duration-500" style={{ width: `${bossHp}%` }} /></div>
             <p className="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-wider text-white/55"><span>⚔️ You</span><span className="tabular-nums">{playerHp} HP · Score {score}</span></p>
-            <div className="mt-1 h-3 overflow-hidden rounded-full bg-white/10"><div data-testid="player-hp" className="h-full bg-[#D6FF4B] transition-all duration-500" style={{ width: `${playerHp}%` }} /></div>
+            <div className="mt-1 h-3 overflow-hidden rounded-full bg-white/10"><div data-testid="player-hp" className="h-full bg-[#E0A93E] transition-all duration-500" style={{ width: `${playerHp}%` }} /></div>
           </div>
           {phase === "fight" && q && (
             <div>
@@ -203,26 +203,26 @@ function BossFight() {
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   {q.options.map((o, i) => (
                     <button key={o} data-testid={`boss-option-${i}`} disabled={!!feedback} onClick={() => resolve(i === q.answer)}
-                      className="rounded-2xl border border-white/18 px-4 py-3 text-left text-[15px] transition hover:border-[#D6FF4B] hover:bg-[#D6FF4B]/10 disabled:opacity-50">{o}</button>
+                      className="rounded-2xl border border-white/18 px-4 py-3 text-left text-[15px] transition hover:border-[#E0A93E] hover:bg-[#E0A93E]/10 disabled:opacity-50">{o}</button>
                   ))}
                 </div>
               ) : (
                 <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (!feedback) resolve((q.typed ?? []).includes(typed.trim())); }}>
                   <input value={typed} onChange={(e) => setTyped(e.target.value)} data-testid="boss-typed" inputMode="numeric" aria-label="Type your answer"
-                    className="min-w-0 flex-1 rounded-full border border-white/20 bg-black/50 px-5 py-3 outline-none focus:border-[#D6FF4B]" placeholder="Type the number…" />
-                  <button type="submit" data-testid="boss-typed-submit" className="rounded-full bg-[#D6FF4B] px-5 py-3 font-semibold text-black">Strike</button>
+                    className="min-w-0 flex-1 rounded-full border border-white/20 bg-black/50 px-5 py-3 outline-none focus:border-[#E0A93E]" placeholder="Type the number…" />
+                  <button type="submit" data-testid="boss-typed-submit" className="rounded-full bg-[#E0A93E] px-5 py-3 font-semibold text-black">Strike</button>
                 </form>
               )}
               {feedback && <p data-testid="boss-feedback" aria-live="polite" className="mt-4 rounded-2xl border border-white/12 bg-black/50 px-4 py-3 text-[14px] text-white/85">{feedback}</p>}
             </div>
           )}
           {(phase === "won" || phase === "lost") && (
-            <div data-testid="boss-result" className="rounded-2xl border border-[#D6FF4B]/40 bg-[#D6FF4B]/[0.06] p-5 text-center">
+            <div data-testid="boss-result" className="rounded-2xl border border-[#E0A93E]/40 bg-[#E0A93E]/[0.06] p-5 text-center">
               <p className="text-4xl" aria-hidden>{phase === "won" ? "🏆" : "💀"}</p>
               <p className="mt-2 text-2xl font-bold">{phase === "won" ? "Boss defeated. Offer letter unlocked." : "The boss survives… this time."}</p>
               <p className="mt-1 font-mono text-sm tabular-nums text-white/65">Final score {score}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
-                <button onClick={start} data-testid="boss-retry" className="inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-5 py-2.5 font-semibold text-black"><RotateCcw size={15} aria-hidden /> Fight again</button>
+                <button onClick={start} data-testid="boss-retry" className="inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-5 py-2.5 font-semibold text-black"><RotateCcw size={15} aria-hidden /> Fight again</button>
                 <button onClick={share} data-testid="boss-share" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5"><Copy size={15} aria-hidden /> {shared ? "Copied ✓" : "Copy score"}</button>
               </div>
             </div>
@@ -299,7 +299,7 @@ function GenerativeMusic() {
         for (let i = 0; i < bars; i++) {
           const v = arr[Math.floor((i / bars) * arr.length * 0.8)] / 255;
           const h = Math.max(3, v * c.height);
-          g.fillStyle = i % 5 === 0 ? "#FF7A29" : "#D6FF4B";
+          g.fillStyle = i % 5 === 0 ? "#FF7A29" : "#E0A93E";
           g.fillRect(i * bw + 1, c.height - h, bw - 2, h);
         }
       }
@@ -314,7 +314,7 @@ function GenerativeMusic() {
       <p className="mt-2 text-[14px] leading-relaxed text-white/60">No audio files. WebAudio synthesizes pads, bass, pentatonic plucks, hats and vinyl crackle — a new loop every visit.</p>
       <canvas ref={canvasRef} width={640} height={110} data-testid="music-visualizer" aria-hidden className="mt-5 h-[110px] w-full rounded-2xl bg-black/60" />
       <button onClick={() => (on ? stop() : start())} data-testid="music-toggle" aria-pressed={on}
-        className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-6 py-3 font-semibold text-black transition hover:scale-105 active:scale-95">
+        className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-6 py-3 font-semibold text-black transition hover:scale-105 active:scale-95">
         {on ? <VolumeX size={16} aria-hidden /> : <Music size={16} aria-hidden />} {on ? "Stop the loop" : "Play generative lo-fi"}
       </button>
       <p className="ml-3 inline font-mono text-[11px] uppercase tracking-wider text-white/45" data-testid="music-state">{on ? "▶ playing" : "■ stopped"}</p>
@@ -368,7 +368,7 @@ function TiltShake() {
         onMouseLeave={() => setRot({ x: 0, y: 0 })}>
         <div className="absolute inset-0 grid place-items-center" style={{ transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)`, transformStyle: "preserve-3d", transition: "transform .12s ease-out" }}>
           <p aria-hidden className="text-8xl" style={{ transform: "translateZ(70px)" }}>🧠</p>
-          <p className="absolute font-mono text-[11px] uppercase tracking-[0.3em] text-[#D6FF4B]" style={{ transform: "translateZ(110px)" }}>farhan.os core</p>
+          <p className="absolute font-mono text-[11px] uppercase tracking-[0.3em] text-[#E0A93E]" style={{ transform: "translateZ(110px)" }}>farhan.os core</p>
           {["🍜", "🎬", "🤖", "⏱️", "🛰️"].map((g, i) => (
             <span key={g} aria-hidden className="absolute text-3xl" style={{ transform: `translateZ(${30 + i * 18}px) translate(${Math.cos(i * 1.26) * 130}px, ${Math.sin(i * 1.26) * 62}px)` }}>{g}</span>
           ))}
@@ -380,10 +380,10 @@ function TiltShake() {
       </div>
       <p className="mt-4 text-[14px] text-white/65" data-testid="tilt-msg" aria-live="polite">{msg}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button onClick={enable} data-testid="tilt-enable" aria-pressed={enabled} className="rounded-full bg-[#D6FF4B] px-5 py-2.5 font-semibold text-black transition hover:scale-105">
+        <button onClick={enable} data-testid="tilt-enable" aria-pressed={enabled} className="rounded-full bg-[#E0A93E] px-5 py-2.5 font-semibold text-black transition hover:scale-105">
           {enabled ? "Tilt enabled ✓" : "Enable device tilt"}
         </button>
-        <button onClick={doShake} data-testid="shake-simulate" className="rounded-full border border-white/30 px-5 py-2.5 transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">Simulate shake 🌋</button>
+        <button onClick={doShake} data-testid="shake-simulate" className="rounded-full border border-white/30 px-5 py-2.5 transition hover:border-[#E0A93E] hover:text-[#E0A93E]">Simulate shake 🌋</button>
       </div>
     </div>
   );
@@ -418,7 +418,7 @@ function AsciiHero() {
         const heat = Math.max(0, 1 - d / 190);
         const idx = Math.min(chars.length - 1, Math.floor(wave * 4 + heat * 6));
         const push = heat * 26; const ang = Math.atan2(p.y - mouse.y, p.x - mouse.x);
-        ctx.fillStyle = heat > 0.45 ? "#FF7A29" : heat > 0.15 ? "#D6FF4B" : `rgba(184,255,158,${0.6 + wave * 0.4})`;
+        ctx.fillStyle = heat > 0.45 ? "#FF7A29" : heat > 0.15 ? "#E0A93E" : `rgba(184,255,158,${0.6 + wave * 0.4})`;
         ctx.fillText(chars[idx], p.x + Math.cos(ang) * push, p.y + Math.sin(ang) * push);
       }
       if (!reduce && visible) raf = requestAnimationFrame(draw);
@@ -458,7 +458,7 @@ function Guestbook() {
   useEffect(() => {
     const c = ref.current; const g = c?.getContext("2d"); if (!c || !g) return;
     g.fillStyle = "#0a0a09"; g.fillRect(0, 0, c.width, c.height);
-    g.strokeStyle = "rgba(214,255,75,0.25)"; g.setLineDash([6, 8]); g.beginPath();
+    g.strokeStyle = "rgba(224,169,62,0.25)"; g.setLineDash([6, 8]); g.beginPath();
     g.moveTo(24, c.height - 52); g.lineTo(c.width - 24, c.height - 52); g.stroke(); g.setLineDash([]);
   }, []);
   const pos = (e: React.PointerEvent) => {
@@ -491,19 +491,19 @@ function Guestbook() {
         onPointerDown={(e) => { drawing.current = true; strokes.current++; last.current = pos(e); (e.target as HTMLElement).setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => {
           if (!drawing.current) return; const c = ref.current; const g = c?.getContext("2d"); if (!c || !g || !last.current) return;
-          const p = pos(e); g.strokeStyle = "#D6FF4B"; g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round";
-          g.shadowColor = "rgba(214,255,75,0.7)"; g.shadowBlur = 8;
+          const p = pos(e); g.strokeStyle = "#E0A93E"; g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round";
+          g.shadowColor = "rgba(224,169,62,0.7)"; g.shadowBlur = 8;
           g.beginPath(); g.moveTo(last.current.x, last.current.y); g.lineTo(p.x, p.y); g.stroke(); last.current = p;
         }}
         onPointerUp={() => { drawing.current = false; }} onPointerLeave={() => { drawing.current = false; }} />
       <div className="mt-4 flex flex-wrap gap-2">
         <input value={name} onChange={(e) => setName(e.target.value)} data-testid="guest-name" aria-label="Your name" placeholder="Your name (optional)"
-          className="min-w-0 flex-1 rounded-full border border-white/20 bg-black/50 px-5 py-2.5 outline-none focus:border-[#D6FF4B]" />
-        <button onClick={save} data-testid="guest-save" className="inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-5 py-2.5 font-semibold text-black transition hover:scale-105"><Save size={15} aria-hidden /> Sign</button>
-        <button onClick={download} data-testid="guest-download" aria-label="Download signature PNG" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2.5 transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]"><Download size={15} aria-hidden /> PNG</button>
+          className="min-w-0 flex-1 rounded-full border border-white/20 bg-black/50 px-5 py-2.5 outline-none focus:border-[#E0A93E]" />
+        <button onClick={save} data-testid="guest-save" className="inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-5 py-2.5 font-semibold text-black transition hover:scale-105"><Save size={15} aria-hidden /> Sign</button>
+        <button onClick={download} data-testid="guest-download" aria-label="Download signature PNG" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2.5 transition hover:border-[#E0A93E] hover:text-[#E0A93E]"><Download size={15} aria-hidden /> PNG</button>
         <button onClick={clear} data-testid="guest-clear" aria-label="Clear signature pad" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2.5 transition hover:border-red-400 hover:text-red-300"><Eraser size={15} aria-hidden /> Clear</button>
       </div>
-      {msg && <p data-testid="guest-msg" aria-live="polite" className="mt-3 text-[14px] text-[#D6FF4B]">{msg}</p>}
+      {msg && <p data-testid="guest-msg" aria-live="polite" className="mt-3 text-[14px] text-[#E0A93E]">{msg}</p>}
       {sigs.length > 0 && (
         <div className="mt-5 grid grid-cols-3 gap-3" data-testid="guest-gallery">
           {sigs.map((s, i) => (
@@ -562,7 +562,7 @@ function SpeedRun() {
       const btn = document.createElement("button");
       btn.className = "speed-orb"; btn.textContent = "✦"; btn.dataset.testid = `speed-orb-${i}`;
       btn.setAttribute("aria-label", `Hidden speed-run orb ${i + 1}`);
-      btn.setAttribute("style", `position:absolute;${spot.style};z-index:40;width:34px;height:34px;border-radius:999px;border:1px solid rgba(214,255,75,.8);background:rgba(0,0,0,.55);color:#D6FF4B;font-size:17px;opacity:.55;cursor:pointer;box-shadow:0 0 18px rgba(214,255,75,.45)`);
+      btn.setAttribute("style", `position:absolute;${spot.style};z-index:40;width:34px;height:34px;border-radius:999px;border:1px solid rgba(224,169,62,.8);background:rgba(0,0,0,.55);color:#E0A93E;font-size:17px;opacity:.55;cursor:pointer;box-shadow:0 0 18px rgba(224,169,62,.45)`);
       btn.addEventListener("mouseenter", () => { btn.style.opacity = "1"; btn.style.transform = "scale(1.25)"; });
       btn.addEventListener("click", () => {
         btn.remove(); count++; setFound(count);
@@ -580,9 +580,9 @@ function SpeedRun() {
       <p className="mt-4 font-mono text-sm tabular-nums text-white/70" data-testid="speed-hud">
         <Timer size={14} className="mr-1 inline" aria-hidden /> {elapsed.toFixed(1)}s · Found {found}/5{best != null ? ` · Best ${best.toFixed(1)}s` : ""}
       </p>
-      {phase === "running" && <p className="mt-2 text-[14px] text-[#D6FF4B]" data-testid="speed-clue">{ORB_SPOTS[Math.min(found, 4)].clue}</p>}
-      {phase === "done" && <p className="mt-2 flex items-center gap-2 font-semibold text-[#D6FF4B]" data-testid="speed-done"><Trophy size={16} aria-hidden /> All 5 orbs in {elapsed.toFixed(1)}s!</p>}
-      <button onClick={start} data-testid="speed-start" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-6 py-3 font-semibold text-black transition hover:scale-105 active:scale-95">
+      {phase === "running" && <p className="mt-2 text-[14px] text-[#E0A93E]" data-testid="speed-clue">{ORB_SPOTS[Math.min(found, 4)].clue}</p>}
+      {phase === "done" && <p className="mt-2 flex items-center gap-2 font-semibold text-[#E0A93E]" data-testid="speed-done"><Trophy size={16} aria-hidden /> All 5 orbs in {elapsed.toFixed(1)}s!</p>}
+      <button onClick={start} data-testid="speed-start" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-6 py-3 font-semibold text-black transition hover:scale-105 active:scale-95">
         <Play size={16} aria-hidden /> {phase === "idle" ? "Start speed-run" : "Restart speed-run"}
       </button>
       {runs.length > 0 && (

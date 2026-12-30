@@ -94,7 +94,7 @@ export function FluidShader() {
   }, [reduce]);
   return (
     <>
-      <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(90% 90% at 75% 20%, #232b0d 0%, #0B0B09 55%), radial-gradient(70% 70% at 10% 90%, #2b1708 0%, transparent 60%)" }} />
+      <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(90% 90% at 75% 20%, #232b0d 0%, #0A0F1E 55%), radial-gradient(70% 70% at 10% 90%, #2b1708 0%, transparent 60%)" }} />
       <canvas ref={ref} aria-hidden data-testid="fluid-shader" className="absolute inset-0 h-full w-full opacity-90" />
     </>
   );
@@ -160,7 +160,7 @@ export function TiltCard({ children, className }: { children: React.ReactNode; c
       >
         {children}
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 transition-opacity duration-300 hover:opacity-100"
-          style={{ background: "radial-gradient(420px circle at var(--hx,50%) var(--hy,50%), rgba(214,255,75,0.16), transparent 55%), linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.09) 48%, transparent 62%)", mixBlendMode: "screen" }} />
+          style={{ background: "radial-gradient(420px circle at var(--hx,50%) var(--hy,50%), rgba(224,169,62,0.16), transparent 55%), linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.09) 48%, transparent 62%)", mixBlendMode: "screen" }} />
       </div>
     </div>
   );
@@ -200,10 +200,10 @@ export function AgentTrace() {
   return (
     <div className="overflow-hidden rounded-[26px] border border-white/10 bg-black/60 backdrop-blur" data-testid="agent-trace">
       <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-4">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">Live Agent Trace <span className="text-[#D6FF4B]">· simulation</span></p>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">Live Agent Trace <span className="text-[#E0A93E]">· simulation</span></p>
         <span className="font-mono text-[10px] text-white/35">verified Twiggy tools &amp; rules — not a live API call</span>
         <button onClick={run} disabled={running} data-testid="trace-run"
-          className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-5 py-2 text-sm font-semibold text-black transition hover:scale-[1.04] active:scale-95 disabled:opacity-50">
+          className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-5 py-2 text-sm font-semibold text-black transition hover:scale-[1.04] active:scale-95 disabled:opacity-50">
           {stage >= 0 && !running ? <RotateCcw size={14} aria-hidden /> : <Play size={14} aria-hidden />}
           {running ? "Running…" : stage >= 0 ? "Run again" : "Run trace"}
         </button>
@@ -212,21 +212,21 @@ export function AgentTrace() {
         {TRACE.map((s, i) => (
           <li key={s.stage} className="flex items-center">
             <span data-testid={`trace-stage-${s.stage.toLowerCase()}`}
-              className={`rounded-full border px-3.5 py-1.5 font-mono text-[12px] transition-all duration-300 ${i === stage && running ? "border-[#D6FF4B] bg-[#D6FF4B] font-bold text-black shadow-[0_0_24px_rgba(214,255,75,0.45)]" : i <= stage ? "border-[#D6FF4B]/60 text-[#D6FF4B]" : "border-white/15 text-white/45"}`}>
+              className={`rounded-full border px-3.5 py-1.5 font-mono text-[12px] transition-all duration-300 ${i === stage && running ? "border-[#E0A93E] bg-[#E0A93E] font-bold text-black shadow-[0_0_24px_rgba(224,169,62,0.45)]" : i <= stage ? "border-[#E0A93E]/60 text-[#E0A93E]" : "border-white/15 text-white/45"}`}>
               {i < stage || (i === stage && !running && stage >= 0) ? "✓ " : ""}{s.stage}
             </span>
-            {i < TRACE.length - 1 && <span aria-hidden className={`mx-1.5 h-px w-4 sm:w-7 ${i < stage ? "bg-[#D6FF4B]" : "bg-white/15"}`} />}
+            {i < TRACE.length - 1 && <span aria-hidden className={`mx-1.5 h-px w-4 sm:w-7 ${i < stage ? "bg-[#E0A93E]" : "bg-white/15"}`} />}
           </li>
         ))}
       </ol>
-      <div className="h-[218px] overflow-y-auto px-5 py-4 font-mono text-[12.5px] leading-[1.85] text-[#B8FF9E]" data-testid="trace-log" aria-live="polite">
+      <div className="h-[218px] overflow-y-auto px-5 py-4 font-mono text-[12.5px] leading-[1.85] text-[#8FE3D4]" data-testid="trace-log" aria-live="polite">
         {logs.length === 0 && <p className="text-white/35">▸ press Run — Router → Research → Code → Guardrails → Response</p>}
         {logs.map((l, i) => (
           <motion.p key={i} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} className="whitespace-pre-wrap break-words">
             <span className="text-white/30">{String(i + 1).padStart(2, "0")}</span> {l}
           </motion.p>
         ))}
-        {running && <p className="animate-pulse text-[#D6FF4B]">▍</p>}
+        {running && <p className="animate-pulse text-[#E0A93E]">▍</p>}
       </div>
     </div>
   );
@@ -264,7 +264,7 @@ export function GuardrailPlayground() {
   return (
     <div className="overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.03] backdrop-blur" data-testid="guardrail-playground">
       <div className="border-b border-white/10 px-5 py-4">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">Guardrail Playground <span className="text-[#D6FF4B]">· fail-closed, live</span></p>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">Guardrail Playground <span className="text-[#E0A93E]">· fail-closed, live</span></p>
         <p className="mt-1 text-[13px] text-white/45">Flip the scenario. The predicate — not the prompt — decides. Educational model of Twiggy Genie&apos;s verified rules.</p>
       </div>
       <div className="grid gap-0 lg:grid-cols-2">
@@ -272,8 +272,8 @@ export function GuardrailPlayground() {
           {toggles.map((t) => (
             <button key={t.id} role="switch" aria-checked={t.value} data-testid={`guard-toggle-${t.id}`}
               onClick={() => t.set(!t.value)}
-              className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${t.value ? "border-[#D6FF4B]/60 bg-[#D6FF4B]/[0.06]" : "border-white/10 hover:border-white/25"}`}>
-              <span aria-hidden className={`relative h-6 w-11 shrink-0 rounded-full transition ${t.value ? "bg-[#D6FF4B]" : "bg-white/15"}`}>
+              className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${t.value ? "border-[#E0A93E]/60 bg-[#E0A93E]/[0.06]" : "border-white/10 hover:border-white/25"}`}>
+              <span aria-hidden className={`relative h-6 w-11 shrink-0 rounded-full transition ${t.value ? "bg-[#E0A93E]" : "bg-white/15"}`}>
                 <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-black transition-all ${t.value ? "left-[22px]" : "left-0.5 bg-white/70"}`} />
               </span>
               <span className="min-w-0">
@@ -284,7 +284,7 @@ export function GuardrailPlayground() {
           ))}
         </div>
         <div className="border-t border-white/10 px-5 py-5 lg:border-l lg:border-t-0">
-          <pre className="overflow-x-auto rounded-2xl bg-black/70 p-4 font-mono text-[12px] leading-[1.8] text-[#B8FF9E]" data-testid="guard-sql">{sql}</pre>
+          <pre className="overflow-x-auto rounded-2xl bg-black/70 p-4 font-mono text-[12px] leading-[1.8] text-[#8FE3D4]" data-testid="guard-sql">{sql}</pre>
           <div data-testid="guard-verdict" aria-live="polite"
             className={`mt-4 flex items-start gap-3 rounded-2xl border px-4 py-3.5 ${allowed ? "border-[#22C55E]/50 bg-[#22C55E]/[0.07]" : "border-red-400/50 bg-red-400/[0.07]"}`}>
             {allowed ? <ShieldCheck className="mt-0.5 shrink-0 text-[#22C55E]" size={20} aria-hidden /> : <ShieldX className="mt-0.5 shrink-0 text-red-300" size={20} aria-hidden />}
@@ -324,11 +324,11 @@ export function HorizontalShowcase({ openProject }: { openProject: (p: Project) 
     <section ref={wrapRef} aria-label="Flagship showcase" className={desktop ? "relative h-[340vh]" : "relative py-16"}>
       <div className={desktop ? "sticky top-0 flex h-screen flex-col justify-center overflow-hidden" : ""}>
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-10">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">Scroll — the flagship reel</p>
-          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl"><Scramble text="SIDEWAYS" /> <span className="font-display font-normal italic text-[#D6FF4B]">through production</span></h2>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E0A93E]">Scroll — the flagship reel</p>
+          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl"><Scramble text="SIDEWAYS" /> <span className="font-display font-normal italic text-[#E0A93E]">through production</span></h2>
           {desktop && (
             <div className="mt-6 h-px w-full bg-white/10" aria-hidden>
-              <motion.div className="h-px origin-left bg-[#D6FF4B]" style={{ scaleX: progress }} />
+              <motion.div className="h-px origin-left bg-[#E0A93E]" style={{ scaleX: progress }} />
             </div>
           )}
         </div>
@@ -345,14 +345,14 @@ export function HorizontalShowcase({ openProject }: { openProject: (p: Project) 
                 <p className="relative mt-4 max-w-md leading-[1.65] text-white/65">{p.summary}</p>
                 <p className="relative mt-4 font-mono text-[11px] text-white/40">{p.stack.slice(0, 5).join(" · ")}</p>
                 <button onClick={() => openProject(p)} data-testid={`hscroll-open-${p.id}`}
-                  className="relative mt-8 rounded-full bg-[#D6FF4B] px-5 py-2.5 text-sm font-semibold text-black transition hover:scale-[1.04] active:scale-95">
+                  className="relative mt-8 rounded-full bg-[#E0A93E] px-5 py-2.5 text-sm font-semibold text-black transition hover:scale-[1.04] active:scale-95">
                   Open case study
                 </button>
               </article>
             ))}
-            <article className="flex w-[82vw] shrink-0 flex-col justify-center rounded-[28px] border border-dashed border-[#D6FF4B]/40 p-8 sm:w-[420px]">
-              <p className="font-display text-4xl italic leading-tight">13+ more builds in the universe ↓</p>
-              <a href="#universe" className="mt-6 w-max rounded-full border border-[#D6FF4B] px-5 py-2.5 text-sm font-medium text-[#D6FF4B] transition hover:bg-[#D6FF4B] hover:text-black">Enter the universe</a>
+            <article className="flex w-[82vw] shrink-0 flex-col justify-center rounded-[28px] border border-dashed border-[#E0A93E]/40 p-8 sm:w-[420px]">
+              <p className="font-display text-4xl italic leading-tight">More builds in the universe ↓</p>
+              <a href="#universe" className="mt-6 w-max rounded-full border border-[#E0A93E] px-5 py-2.5 text-sm font-medium text-[#E0A93E] transition hover:bg-[#E0A93E] hover:text-black">Enter the universe</a>
             </article>
           </motion.div>
         </div>
@@ -425,13 +425,13 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
             ["Flagships", "Twiggy Genie (live MCP agent) · ClipForge AI (Live · v0.1) · Seismic TFT (+22%) · AgentOS · PaceCheck."],
             ["Contact", `${profile.email} · ${profile.phone} · GitHub @FarhanAkhtar4`],
           ].map(([q, a]) => (
-            <button key={q} onClick={() => setAnswer(a)} className="rounded-full border border-[#D6FF4B]/50 px-3 py-1.5 text-[12.5px] text-[#D6FF4B] transition hover:bg-[#D6FF4B] hover:text-black">{q}</button>
+            <button key={q} onClick={() => setAnswer(a)} className="rounded-full border border-[#E0A93E]/50 px-3 py-1.5 text-[12.5px] text-[#E0A93E] transition hover:bg-[#E0A93E] hover:text-black">{q}</button>
           ))}
         </div>
       </div>
     );
     if (id === "terminal") return (
-      <div className="p-4 font-mono text-[13px] leading-[1.8] text-[#B8FF9E]">
+      <div className="p-4 font-mono text-[13px] leading-[1.8] text-[#8FE3D4]">
         {termLines.map((l, i) => <p key={i} className="whitespace-pre-wrap break-words">{l}</p>)}
         <form className="flex items-center gap-2" onSubmit={(e) => {
           e.preventDefault();
@@ -443,7 +443,7 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
           setTermLines((t) => (cmd === "clear" ? [] : [...t, `$ ${termIn}`, out]));
           setTermIn("");
         }}>
-          <span className="text-[#D6FF4B]">farhan@os:~$</span>
+          <span className="text-[#E0A93E]">farhan@os:~$</span>
           <input value={termIn} onChange={(e) => setTermIn(e.target.value)} data-testid="desktop-terminal-input" aria-label="Desktop terminal command"
             className="min-w-0 flex-1 bg-transparent text-white placeholder:text-white/25 focus:outline-none" placeholder="help" autoComplete="off" spellCheck={false} />
         </form>
@@ -455,7 +455,7 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
           <li key={p.id}>
             <button onClick={() => { onClose(); openProject(p); }} data-testid={`desktop-project-${p.id}`}
               className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-white/[0.05]">
-              <FolderOpen size={17} className="shrink-0 text-[#D6FF4B]" aria-hidden />
+              <FolderOpen size={17} className="shrink-0 text-[#E0A93E]" aria-hidden />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{p.name}</span>
                 <span className="block truncate text-[12.5px] text-white/45">{p.summary}</span>
@@ -474,7 +474,7 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
       <div className="p-4">
         <iframe src={profile.resumePath} title="Farhan Akhtar Makandar resume PDF" className="h-[300px] w-full rounded-xl border border-white/10 bg-white" />
         <a href={profile.resumePath} download="Farhan_Akhtar_Makandar_Resume.pdf"
-          className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-5 py-2.5 text-sm font-semibold text-black">
+          className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-5 py-2.5 text-sm font-semibold text-black">
           <Download size={15} aria-hidden /> Download PDF
         </a>
       </div>
@@ -484,11 +484,11 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[90] overflow-hidden" data-testid="desktop-mode" role="dialog" aria-modal="true" aria-label="FARHAN.OS desktop mode"
-      style={{ background: "radial-gradient(100% 100% at 80% 0%, #2a340f 0%, #0B0B09 55%), radial-gradient(80% 80% at 0% 100%, #2b1708 0%, transparent 55%)" }}>
+      style={{ background: "radial-gradient(100% 100% at 80% 0%, #2a340f 0%, #0A0F1E 55%), radial-gradient(80% 80% at 0% 100%, #2b1708 0%, transparent 55%)" }}>
       <div className="flex items-center gap-3 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
         <span className="font-bold text-white">farhan.os</span><span>Desktop Mode</span>
         <span className="hidden sm:inline text-white/35">drag windows · Paint · Minesweeper · Calculator · Notes in dock · esc exits</span>
-        <button onClick={onClose} data-testid="desktop-exit" className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-1.5 text-white transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">
+        <button onClick={onClose} data-testid="desktop-exit" className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-1.5 text-white transition hover:border-[#E0A93E] hover:text-[#E0A93E]">
           <X size={13} aria-hidden /> Exit desktop
         </button>
       </div>
@@ -518,9 +518,9 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
           const meta = WIN_META[id], w = wins[id];
           return (
             <button key={id} onClick={() => focus(id)} data-testid={`desktop-dock-${id}`} aria-label={`Open ${meta.title}`}
-              className="relative grid h-11 w-11 place-items-center rounded-full text-white/75 transition hover:-translate-y-1 hover:bg-white/10 hover:text-[#D6FF4B]">
+              className="relative grid h-11 w-11 place-items-center rounded-full text-white/75 transition hover:-translate-y-1 hover:bg-white/10 hover:text-[#E0A93E]">
               <meta.icon size={19} aria-hidden />
-              {w.open && <span aria-hidden className={`absolute -bottom-0.5 h-1 w-1 rounded-full ${w.min ? "bg-[#FEBC2E]" : "bg-[#D6FF4B]"}`} />}
+              {w.open && <span aria-hidden className={`absolute -bottom-0.5 h-1 w-1 rounded-full ${w.min ? "bg-[#FEBC2E]" : "bg-[#E0A93E]"}`} />}
             </button>
           );
         })}
@@ -577,7 +577,7 @@ export function CrazyFX({ openProject }: { openProject: (p: Project) => void }) 
         const p = parts[i]; p.x += p.vx; p.y += p.vy; p.life -= 0.022;
         if (p.life <= 0) { parts.splice(i, 1); continue; }
         ctx.beginPath(); ctx.arc(p.x, p.y, 2.1 * p.life, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(214,255,75,${0.55 * p.life})`; ctx.fill();
+        ctx.fillStyle = `rgba(224,169,62,${0.55 * p.life})`; ctx.fill();
       }
       raf = requestAnimationFrame(loop);
     };
@@ -610,11 +610,11 @@ export function CrazyFX({ openProject }: { openProject: (p: Project) => void }) 
       <AnimatePresence>{desktop && <DesktopMode onClose={() => setDesktop(false)} openProject={openProject} />}</AnimatePresence>
       <div className="no-print fixed bottom-4 left-4 z-[70] flex items-center gap-2">
         <button onClick={() => setDesktop(true)} data-testid="desktop-mode-open"
-          className="inline-flex items-center gap-2 rounded-full border border-[#D6FF4B]/60 bg-black/70 px-4 py-2.5 text-[13px] font-semibold text-[#D6FF4B] shadow-[0_10px_36px_rgba(0,0,0,0.5)] backdrop-blur-xl transition hover:bg-[#D6FF4B] hover:text-black">
+          className="inline-flex items-center gap-2 rounded-full border border-[#E0A93E]/60 bg-black/70 px-4 py-2.5 text-[13px] font-semibold text-[#E0A93E] shadow-[0_10px_36px_rgba(0,0,0,0.5)] backdrop-blur-xl transition hover:bg-[#E0A93E] hover:text-black">
           <Monitor size={15} aria-hidden /> Desktop Mode
         </button>
         <button onClick={() => setSound((s) => !s)} data-testid="sound-toggle" aria-pressed={sound} aria-label="Toggle UI sounds"
-          className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/70 text-white/75 backdrop-blur-xl transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">
+          className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/70 text-white/75 backdrop-blur-xl transition hover:border-[#E0A93E] hover:text-[#E0A93E]">
           {sound ? <Volume2 size={16} aria-hidden /> : <VolumeX size={16} aria-hidden />}
         </button>
         <span className="hidden font-mono text-[10.5px] text-white/35 md:inline">psst — type “farhan”</span>
@@ -639,7 +639,7 @@ function MatrixBurst({ onDone }: { onDone: () => void }) {
       ctx.font = "16px monospace";
       for (let i = 0; i < cols; i++) {
         const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-        ctx.fillStyle = `rgba(214,255,75,${0.9 * fade})`;
+        ctx.fillStyle = `rgba(224,169,62,${0.9 * fade})`;
         ctx.fillText(ch, i * 18, drops[i] * 18);
         if (drops[i] * 18 > canvas.height && Math.random() > 0.976) drops[i] = 0;
         drops[i] += 0.65;
@@ -654,7 +654,7 @@ function MatrixBurst({ onDone }: { onDone: () => void }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="pointer-events-none fixed inset-0 z-[97] bg-black/55" data-testid="easter-egg" aria-hidden>
       <canvas ref={ref} className="h-full w-full" />
-      <p className="absolute inset-0 flex items-center justify-center px-6 text-center font-display text-4xl italic text-[#D6FF4B] drop-shadow-[0_0_30px_rgba(214,255,75,0.6)] sm:text-6xl">
+      <p className="absolute inset-0 flex items-center justify-center px-6 text-center font-display text-4xl italic text-[#E0A93E] drop-shadow-[0_0_30px_rgba(224,169,62,0.6)] sm:text-6xl">
         you found farhan.os root access
       </p>
     </motion.div>

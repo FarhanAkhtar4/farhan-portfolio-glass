@@ -5,7 +5,7 @@ import { certs } from "@/data/universe";
 /* RPG character sheet — every number is a verified count, no fake percentages. */
 export default function RpgSheet() {
   const stats = [
-    { label: "Projects shipped / built", value: "13+", bar: 13, max: 16, icon: "🗡️" },
+    { label: "Projects shipped / built", value: "4 flagships + others", bar: 13, max: 16, icon: "🗡️" },
     { label: "Flagship systems", value: String(projects.length), bar: projects.length, max: 6, icon: "👑" },
     { label: "Backend tests passing (Twiggy)", value: "91/91", bar: 91, max: 100, icon: "🛡️" },
     { label: "MCP tools wielded", value: "8", bar: 8, max: 10, icon: "🔧" },
@@ -13,9 +13,9 @@ export default function RpgSheet() {
     { label: "Certifications collected", value: String(certs.length), bar: certs.length, max: 14, icon: "📜" },
   ];
   return (
-    <div data-testid="rpg-sheet" className="no-print overflow-hidden rounded-[28px] border border-[#D6FF4B]/35 bg-[#0d0d0b] text-[#EDECE8]">
-      <div className="border-b border-white/10 bg-gradient-to-r from-[#D6FF4B]/15 via-transparent to-[#FF7A29]/15 p-7 sm:p-9">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#D6FF4B]">⚔️ Character sheet · Resume RPG mode</p>
+    <div data-testid="rpg-sheet" className="no-print overflow-hidden rounded-[28px] border border-[#E0A93E]/35 bg-[#0d0d0b] text-[#EDECE8]">
+      <div className="border-b border-white/10 bg-gradient-to-r from-[#E0A93E]/15 via-transparent to-[#FF7A29]/15 p-7 sm:p-9">
+        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#E0A93E]">⚔️ Character sheet · Resume RPG mode</p>
         <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{profile.name}</h2>
         <p className="mt-2 font-display text-2xl italic text-white/80">Class: ML Systems Engineer</p>
         <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11.5px]">
@@ -36,18 +36,18 @@ export default function RpgSheet() {
       </div>
       <div className="grid gap-8 p-7 sm:p-9 lg:grid-cols-2">
         <section aria-label="Verified stats">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D6FF4B]">📊 Verified stats (counts, not percentages)</h3>
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E0A93E]">📊 Verified stats (counts, not percentages)</h3>
           <ul className="mt-4 space-y-4">
             {stats.map((s) => (
               <li key={s.label}>
-                <p className="flex items-baseline justify-between gap-3 text-[14.5px]"><span>{s.icon} {s.label}</span><strong className="font-mono tabular-nums text-[#D6FF4B]">{s.value}</strong></p>
+                <p className="flex items-baseline justify-between gap-3 text-[14.5px]"><span>{s.icon} {s.label}</span><strong className="font-mono tabular-nums text-[#E0A93E]">{s.value}</strong></p>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-[#D6FF4B]" style={{ width: `${Math.min(100, (s.bar / s.max) * 100)}%` }} />
+                  <div className="h-full rounded-full bg-[#E0A93E]" style={{ width: `${Math.min(100, (s.bar / s.max) * 100)}%` }} />
                 </div>
               </li>
             ))}
           </ul>
-          <h3 className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-[#D6FF4B]">🎒 Inventory — stack</h3>
+          <h3 className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E0A93E]">🎒 Inventory — stack</h3>
           <div className="mt-3 space-y-3">
             {skills.map((s) => (
               <p key={s.category} className="text-[14px] leading-relaxed"><span className="font-semibold text-white">{s.category}:</span>{" "}
@@ -56,7 +56,7 @@ export default function RpgSheet() {
           </div>
         </section>
         <section aria-label="Quests and abilities">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D6FF4B]">🗺️ Quests completed — experience</h3>
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E0A93E]">🗺️ Quests completed — experience</h3>
           <ul className="mt-4 space-y-4">
             {experience.map((e) => (
               <li key={`${e.role}-${e.org}`} className="rounded-2xl border border-white/12 bg-white/[0.03] p-4">
@@ -71,7 +71,7 @@ export default function RpgSheet() {
               <p className="mt-1 text-[13.5px] text-white/62">{profile.education.school} · Languages: {profile.languages.join(", ")}</p>
             </li>
           </ul>
-          <h3 className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-[#D6FF4B]">✨ Abilities — flagships</h3>
+          <h3 className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E0A93E]">✨ Abilities — flagships</h3>
           <ul className="mt-3 space-y-2.5">
             {projects.map((p) => (
               <li key={p.id} className="flex items-baseline justify-between gap-3 text-[14.5px]">
@@ -80,7 +80,7 @@ export default function RpgSheet() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 rounded-2xl border border-[#D6FF4B]/35 bg-[#D6FF4B]/[0.06] px-4 py-3 text-[13.5px] leading-relaxed text-white/80">
+          <p className="mt-6 rounded-2xl border border-[#E0A93E]/35 bg-[#E0A93E]/[0.06] px-4 py-3 text-[13.5px] leading-relaxed text-white/80">
             Guilds: {profile.certifications.join(" · ")} + {certs.length} certifications total. Next quest: your team. 🎯
           </p>
         </section>

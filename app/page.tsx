@@ -1,5 +1,5 @@
-import Home from "@/components/Home";
+import FarhanOS from "@/components/FarhanOS";
 
 export default function Page() {
-  return <Home />;
+  return <FarhanOS />;
 }

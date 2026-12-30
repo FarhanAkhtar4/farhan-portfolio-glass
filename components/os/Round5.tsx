@@ -7,7 +7,7 @@ import { universe } from "@/data/universe";
 import { unlockQuest } from "./Round4";
 
 const card = "rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7";
-const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#D6FF4B]";
+const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0A93E]";
 
 /* ===== Reality bend + portals + fullscreen + time sky ===== */
 const PORTALS = [
@@ -57,7 +57,7 @@ export function RealityControls() {
             className="pointer-events-none fixed inset-0 z-[92] grid place-items-center bg-black/40">
             {[0, 1, 2, 3].map((i) => (
               <motion.span key={i} initial={{ scale: 0.1, opacity: 0.9 }} animate={{ scale: 3.2, opacity: 0 }} transition={{ duration: 1.1, delay: i * 0.12, ease: "easeOut" }}
-                className="absolute h-56 w-56 rounded-full border-4 border-[#D6FF4B]" />
+                className="absolute h-56 w-56 rounded-full border-4 border-[#E0A93E]" />
             ))}
             <motion.p initial={{ scale: 0.6 }} animate={{ scale: 1.6 }} transition={{ duration: 1 }} className="text-6xl">🌀</motion.p>
           </motion.div>
@@ -69,15 +69,15 @@ export function RealityControls() {
         <div>
           <div className="flex flex-wrap gap-2">
             <button onClick={toggleBend} data-testid="reality-bend" aria-pressed={bent}
-              className={`rounded-full px-5 py-2.5 font-semibold transition hover:scale-105 ${bent ? "bg-[#FF7A29] text-black" : "bg-[#D6FF4B] text-black"}`}>
+              className={`rounded-full px-5 py-2.5 font-semibold transition hover:scale-105 ${bent ? "bg-[#FF7A29] text-black" : "bg-[#E0A93E] text-black"}`}>
               {bent ? "Restore reality 🌍" : "Bend reality 🌀"}
             </button>
             <button onClick={toggleFs} data-testid="fullscreen-toggle" aria-pressed={fs}
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 transition hover:border-[#E0A93E] hover:text-[#E0A93E]">
               {fs ? <Minimize size={15} aria-hidden /> : <Maximize size={15} aria-hidden />} {fs ? "Exit immersion" : "Fullscreen immersion"}
             </button>
             <button onClick={() => setSkyOn((s) => !s)} data-testid="sky-toggle" aria-pressed={skyOn}
-              className="rounded-full border border-white/30 px-5 py-2.5 transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">
+              className="rounded-full border border-white/30 px-5 py-2.5 transition hover:border-[#E0A93E] hover:text-[#E0A93E]">
               {sky.emoji} {skyOn ? "Sky tint off" : "Paint my local sky"}
             </button>
           </div>
@@ -85,7 +85,7 @@ export function RealityControls() {
           <div className="mt-2 flex flex-wrap gap-2">
             {PORTALS.map((p) => (
               <button key={p.id} onClick={() => jump(p.id)} data-testid={`portal-${p.id}`}
-                className="rounded-full border border-white/20 px-4 py-2 text-sm transition hover:rotate-[-2deg] hover:border-[#D6FF4B] hover:text-[#D6FF4B]">{p.label}</button>
+                className="rounded-full border border-white/20 px-4 py-2 text-sm transition hover:rotate-[-2deg] hover:border-[#E0A93E] hover:text-[#E0A93E]">{p.label}</button>
             ))}
           </div>
           <p className="mt-3 text-[13px] text-white/50">Reality-bend inverts gravity: sections float, tilt and glitch. Toggle again to land.</p>
@@ -105,7 +105,7 @@ export function RealityControls() {
 
 /* ===== AI clone arena ===== */
 const PERSONAS = [
-  { id: "architect", name: "Farhan · Architect", emoji: "🏛️", color: "#D6FF4B" },
+  { id: "architect", name: "Farhan · Architect", emoji: "🏛️", color: "#E0A93E" },
   { id: "hacker", name: "Farhan · Hacker", emoji: "💻", color: "#7CFFB2" },
   { id: "recruiter", name: "Farhan · Recruiter", emoji: "🎩", color: "#FFB347" },
 ];
@@ -144,8 +144,8 @@ function CloneArena() {
       <p className="mt-2 text-[14px] text-white/60">Architect vs Hacker vs Recruiter — scripted from verified facts, streamed live. No hosted LLM, just theatre with receipts.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <input value={topic} onChange={(e) => setTopic(e.target.value)} data-testid="arena-topic" aria-label="Debate topic"
-          className="min-w-0 flex-1 rounded-full border border-white/20 bg-black/50 px-5 py-2.5 outline-none focus:border-[#D6FF4B]" />
-        <button onClick={run} data-testid="arena-run" disabled={running} className="inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-5 py-2.5 font-semibold text-black transition hover:scale-105 disabled:opacity-50">
+          className="min-w-0 flex-1 rounded-full border border-white/20 bg-black/50 px-5 py-2.5 outline-none focus:border-[#E0A93E]" />
+        <button onClick={run} data-testid="arena-run" disabled={running} className="inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-5 py-2.5 font-semibold text-black transition hover:scale-105 disabled:opacity-50">
           <Play size={15} aria-hidden /> {running ? "Debating…" : "Start debate"}
         </button>
       </div>
@@ -172,7 +172,7 @@ function CloneArena() {
 /* ===== Build-your-own-agent sandbox ===== */
 type NodeKind = "Router" | "LLM" | "RAG" | "Guardrail" | "Tool" | "Memory";
 const KIND_META: Record<NodeKind, { emoji: string; color: string }> = {
-  Router: { emoji: "🧭", color: "#FFB347" }, LLM: { emoji: "🧠", color: "#D6FF4B" }, RAG: { emoji: "📚", color: "#7CD4FF" },
+  Router: { emoji: "🧭", color: "#FFB347" }, LLM: { emoji: "🧠", color: "#E0A93E" }, RAG: { emoji: "📚", color: "#7CD4FF" },
   Guardrail: { emoji: "🛡️", color: "#FF7A7A" }, Tool: { emoji: "🔧", color: "#C49AFF" }, Memory: { emoji: "💾", color: "#7CFFB2" },
 };
 type SNode = { id: number; kind: NodeKind; x: number; y: number };
@@ -237,21 +237,21 @@ function AgentSandbox() {
             <Plus size={13} aria-hidden /> {KIND_META[k].emoji} {k}
           </button>
         ))}
-        <button onClick={runSim} data-testid="sandbox-run" className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-5 py-2 font-semibold text-black transition hover:scale-105"><Play size={15} aria-hidden /> Run simulation</button>
-        <button onClick={reset} data-testid="sandbox-reset" aria-label="Reset sandbox" className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 text-sm transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]"><RotateCcw size={14} aria-hidden /> Reset</button>
+        <button onClick={runSim} data-testid="sandbox-run" className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-5 py-2 font-semibold text-black transition hover:scale-105"><Play size={15} aria-hidden /> Run simulation</button>
+        <button onClick={reset} data-testid="sandbox-reset" aria-label="Reset sandbox" className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 text-sm transition hover:border-[#E0A93E] hover:text-[#E0A93E]"><RotateCcw size={14} aria-hidden /> Reset</button>
       </div>
       <div ref={boardRef} data-testid="sandbox-board" className="relative mt-4 h-[340px] touch-none overflow-hidden rounded-[24px] border border-white/12 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.14)_1px,transparent_0)] bg-[length:26px_26px] bg-black/60">
         <svg className="absolute inset-0 h-full w-full" aria-hidden>
           {edges.map(([a, b], i) => {
             const na = nodes.find((n) => n.id === a); const nb = nodes.find((n) => n.id === b);
             if (!na || !nb) return null;
-            return <line key={i} x1={`${na.x}%`} y1={`${na.y}%`} x2={`${nb.x}%`} y2={`${nb.y}%`} stroke={active === b ? "#D6FF4B" : "rgba(214,255,75,0.4)"} strokeWidth={active === b ? 3 : 1.6} strokeDasharray="5 5" />;
+            return <line key={i} x1={`${na.x}%`} y1={`${na.y}%`} x2={`${nb.x}%`} y2={`${nb.y}%`} stroke={active === b ? "#E0A93E" : "rgba(224,169,62,0.4)"} strokeWidth={active === b ? 3 : 1.6} strokeDasharray="5 5" />;
           })}
         </svg>
         {nodes.map((n) => (
           <button key={n.id} data-testid={`sandbox-node-${n.id}`} aria-label={`${n.kind} node — drag to move, click to connect`}
             className="absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-2xl border bg-[#111110] px-3.5 py-2.5 text-sm font-semibold shadow-lg transition active:cursor-grabbing"
-            style={{ left: `${n.x}%`, top: `${n.y}%`, borderColor: selected === n.id || active === n.id ? "#D6FF4B" : `${KIND_META[n.kind].color}77`, color: KIND_META[n.kind].color, boxShadow: active === n.id ? "0 0 28px rgba(214,255,75,0.65)" : undefined }}
+            style={{ left: `${n.x}%`, top: `${n.y}%`, borderColor: selected === n.id || active === n.id ? "#E0A93E" : `${KIND_META[n.kind].color}77`, color: KIND_META[n.kind].color, boxShadow: active === n.id ? "0 0 28px rgba(224,169,62,0.65)" : undefined }}
             onClick={() => clickNode(n.id)}
             onPointerDown={(e) => { dragRef.current = { id: n.id, dx: e.clientX, dy: e.clientY }; (e.target as HTMLElement).setPointerCapture(e.pointerId); }}
             onPointerMove={(e) => {
@@ -269,7 +269,7 @@ function AgentSandbox() {
         <p className="absolute bottom-3 left-4 font-mono text-[10.5px] text-white/40">{selected ? "Now click a second node to wire them →" : `${nodes.length} nodes · ${edges.length} edges`}</p>
       </div>
       {log.length > 0 && (
-        <div data-testid="sandbox-log" aria-live="polite" className="mt-4 rounded-2xl bg-black/70 px-5 py-4 font-mono text-[13px] leading-[1.9] text-[#B8FF9E]">
+        <div data-testid="sandbox-log" aria-live="polite" className="mt-4 rounded-2xl bg-black/70 px-5 py-4 font-mono text-[13px] leading-[1.9] text-[#8FE3D4]">
           {log.map((l, i) => <p key={i}>{l}</p>)}
         </div>
       )}
@@ -287,7 +287,7 @@ function UniverseMap() {
   if (nodes.current.length === 0) {
     const flag = projects.map((p, i) => ({
       name: p.name, info: `${p.name} — ${p.badge}. ${p.summary}`,
-      x: Math.cos(i * 1.7) * 190, y: Math.sin(i * 1.7) * 130, r: 9, color: "#D6FF4B",
+      x: Math.cos(i * 1.7) * 190, y: Math.sin(i * 1.7) * 130, r: 9, color: "#E0A93E",
     }));
     const uni = universe.map((u, i) => ({
       name: u.name, info: `${u.name} (${u.category}) — ${u.summary}`,
@@ -306,7 +306,7 @@ function UniverseMap() {
       ctx.fillStyle = "#04040a"; ctx.fillRect(0, 0, W, H);
       ctx.save(); ctx.translate(W / 2 + view.x, H / 2 + view.y); ctx.scale(view.k, view.k);
       for (const s of stars) { ctx.beginPath(); ctx.arc(s.x * 1.6, s.y * 1.6, s.r, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,0.5)"; ctx.fill(); }
-      ctx.strokeStyle = "rgba(214,255,75,0.14)";
+      ctx.strokeStyle = "rgba(224,169,62,0.14)";
       for (const n of nodes.current.slice(1)) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(n.x, n.y); ctx.stroke(); }
       for (const n of nodes.current) {
         const pulse = reduce ? 0 : Math.sin(t * 3 + n.x) * 1.6;
@@ -351,9 +351,9 @@ function UniverseMap() {
           onPointerUp={(e) => { if (drag.current && !drag.current.moved) pick(e); drag.current = null; }}
           onWheel={(e) => setView((v) => ({ ...v, k: Math.max(0.45, Math.min(2.6, v.k * (e.deltaY < 0 ? 1.12 : 0.89))) }))} />
         <div className="absolute right-3 top-3 flex gap-1.5">
-          <button onClick={() => setView((v) => ({ ...v, k: Math.min(2.6, v.k * 1.25) }))} data-testid="universe-zoom-in" aria-label="Zoom in" className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/70 text-white transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]"><ZoomIn size={15} aria-hidden /></button>
-          <button onClick={() => setView((v) => ({ ...v, k: Math.max(0.45, v.k * 0.8) }))} data-testid="universe-zoom-out" aria-label="Zoom out" className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/70 text-white transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]"><ZoomOut size={15} aria-hidden /></button>
-          <button onClick={() => setView({ x: 0, y: 0, k: 1 })} data-testid="universe-reset" aria-label="Reset view" className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/70 text-white transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]"><RotateCcw size={15} aria-hidden /></button>
+          <button onClick={() => setView((v) => ({ ...v, k: Math.min(2.6, v.k * 1.25) }))} data-testid="universe-zoom-in" aria-label="Zoom in" className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/70 text-white transition hover:border-[#E0A93E] hover:text-[#E0A93E]"><ZoomIn size={15} aria-hidden /></button>
+          <button onClick={() => setView((v) => ({ ...v, k: Math.max(0.45, v.k * 0.8) }))} data-testid="universe-zoom-out" aria-label="Zoom out" className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/70 text-white transition hover:border-[#E0A93E] hover:text-[#E0A93E]"><ZoomOut size={15} aria-hidden /></button>
+          <button onClick={() => setView({ x: 0, y: 0, k: 1 })} data-testid="universe-reset" aria-label="Reset view" className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/70 text-white transition hover:border-[#E0A93E] hover:text-[#E0A93E]"><RotateCcw size={15} aria-hidden /></button>
         </div>
         <p className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 font-mono text-[10.5px] tabular-nums text-white/70" data-testid="universe-zoom-level">{Math.round(view.k * 100)}%</p>
       </div>
@@ -393,7 +393,7 @@ function SecretLore() {
             style={{
               left: `${[12, 52, 84][i]}%`, top: `${[58, 16, 62][i]}%`,
               opacity: found.includes(l.id) ? 1 : 0.28,
-              filter: found.includes(l.id) ? "drop-shadow(0 0 12px rgba(214,255,75,0.8))" : "grayscale(0.6)",
+              filter: found.includes(l.id) ? "drop-shadow(0 0 12px rgba(224,169,62,0.8))" : "grayscale(0.6)",
             }}>{l.glyph}</button>
         ))}
         <p aria-hidden className="absolute bottom-3 left-0 right-0 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-white/30">the chamber remembers</p>
@@ -404,12 +404,12 @@ function SecretLore() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)} className="fixed inset-0 z-[84] bg-black/75 backdrop-blur-sm" aria-hidden />
             <motion.div initial={{ y: 40, opacity: 0, scale: 0.96 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 40, opacity: 0, scale: 0.96 }}
               role="dialog" aria-modal="true" aria-label={open.title} data-testid="lore-modal"
-              className="fixed left-1/2 top-1/2 z-[85] w-[min(520px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[28px] border border-[#D6FF4B]/45 bg-[#101010]/97 p-8 backdrop-blur-xl">
-              <button onClick={() => setOpen(null)} aria-label="Close lore" data-testid="lore-close" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/20 transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]"><X size={15} aria-hidden /></button>
+              className="fixed left-1/2 top-1/2 z-[85] w-[min(520px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[28px] border border-[#E0A93E]/45 bg-[#101010]/97 p-8 backdrop-blur-xl">
+              <button onClick={() => setOpen(null)} aria-label="Close lore" data-testid="lore-close" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/20 transition hover:border-[#E0A93E] hover:text-[#E0A93E]"><X size={15} aria-hidden /></button>
               <p className="text-5xl" aria-hidden>{open.glyph}</p>
               <h4 className="mt-4 font-display text-3xl italic">{open.title}</h4>
               <p className="mt-3 leading-[1.8] text-white/75">{open.body}</p>
-              <p className="mt-5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#D6FF4B]"><Sparkles size={13} aria-hidden /> Artifact {found.length}/3 recovered</p>
+              <p className="mt-5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#E0A93E]"><Sparkles size={13} aria-hidden /> Artifact {found.length}/3 recovered</p>
             </motion.div>
           </>
         )}

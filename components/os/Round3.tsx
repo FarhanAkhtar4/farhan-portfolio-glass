@@ -18,7 +18,7 @@ export function ModeSwitcher({ mode, setMode }: { mode: OsMode; setMode: (m: OsM
       <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">Mode</span>
       {opts.map((o) => (
         <button key={o.id} data-testid={`mode-${o.id}`} aria-pressed={mode === o.id} onClick={() => setMode(o.id)}
-          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition ${mode === o.id ? "bg-[#D6FF4B] text-black" : "border border-white/25 text-white/75 hover:border-[#D6FF4B]"}`}>
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition ${mode === o.id ? "bg-[#E0A93E] text-black" : "border border-white/25 text-white/75 hover:border-[#E0A93E]"}`}>
           {o.icon}{o.label}<span className="hidden font-mono text-[10px] opacity-60 sm:inline">{o.hint}</span>
         </button>
       ))}
@@ -36,7 +36,7 @@ export function Greeting() {
     try { n = Number(localStorage.getItem("farhanos-visits") || "0") + 1; localStorage.setItem("farhanos-visits", String(n)); } catch { /* private mode */ }
     setTxt(`${g}, visitor from ${tz.replace(/_/g, " ")} · your visit #${n} on this device`);
   }, []);
-  return txt ? <p data-testid="greeting" className="font-mono text-[12px] text-[#D6FF4B]/90">{txt}</p> : null;
+  return txt ? <p data-testid="greeting" className="font-mono text-[12px] text-[#E0A93E]/90">{txt}</p> : null;
 }
 
 /* ---------- Physics playground ---------- */
@@ -50,7 +50,7 @@ export function PhysicsPlayground({ onSkill }: { onSkill: (s: string) => void })
     let w = 0, h = 380, raf = 0, running = true;
     type B = { x:number;y:number;vx:number;vy:number;r:number;label:string;hue:string };
     let balls: B[] = [];
-    const hues = ["#D6FF4B","#FF7A29","#4BD6FF","#B78CFF","#4BFF9E","#FFD64B","#FF8AB0"];
+    const hues = ["#E0A93E","#FF7A29","#4BD6FF","#B78CFF","#4BFF9E","#FFD64B","#FF8AB0"];
     const resize = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       w = canvas.clientWidth; h = canvas.clientHeight;
@@ -87,7 +87,7 @@ export function PhysicsPlayground({ onSkill }: { onSkill: (s: string) => void })
   }, [reduce]);
   return (
     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6FF4B]">Physics Playground — gravity skills</p>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E0A93E]">Physics Playground — gravity skills</p>
       <p className="mt-2 text-sm text-white/55">Drag &amp; throw the skill balls. Tap one to filter the Project Universe by it.</p>
       <canvas ref={ref} data-testid="physics-canvas" aria-label="Draggable gravity balls of skills; tap a ball to filter projects"
         className="mt-4 h-[380px] w-full touch-none rounded-2xl border border-white/10 bg-black/30" />
@@ -126,7 +126,7 @@ export function DebugGame({ onScore }: { onScore: (s:number)=>void }) {
   return (
     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7" data-testid="debug-game">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D6FF4B]"><ShieldAlert size={15} aria-hidden/> Debug the Agent — 60s game</p>
+        <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#E0A93E]"><ShieldAlert size={15} aria-hidden/> Debug the Agent — 60s game</p>
         <p className="font-mono text-sm tabular-nums text-white/70" data-testid="game-hud">⏱ {time}s · ❤️ {lives} · Score <span data-testid="game-score">{score}</span></p>
       </div>
       <p className="mt-2 text-sm text-white/55">Threats fall toward production. Click to <b className="text-white">BLOCK</b> injections, allergen risks, closed/replayed orders. Let legit orders through (+5). Blocking a legit order costs you.</p>
@@ -142,12 +142,12 @@ export function DebugGame({ onScore }: { onScore: (s:number)=>void }) {
             <div>
               <p className="text-3xl font-bold">{state==="over"?`Game over — ${score} pts`:"Ready, guardrail?"}</p>
               <p className="mt-2 text-sm text-white/60">{state==="over"?"Fail-closed, like Twiggy Genie (91/91 tests). Share your score below ↓":"60 seconds. 3 lives. Production depends on you."}</p>
-              <button data-testid="game-start" onClick={start} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-6 py-3 font-semibold text-black transition hover:scale-105">
+              <button data-testid="game-start" onClick={start} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-6 py-3 font-semibold text-black transition hover:scale-105">
                 {state==="over"?<RotateCcw size={16} aria-hidden/>:<Play size={16} aria-hidden/>}{state==="over"?"Play again":"Start game"}
               </button>
             </div>
           </div>)}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 border-t border-dashed border-[#D6FF4B]/50 py-1 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-[#D6FF4B]/80">production</div>
+        <div aria-hidden className="absolute inset-x-0 bottom-0 border-t border-dashed border-[#E0A93E]/50 py-1 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-[#E0A93E]/80">production</div>
       </div>
     </div>
   );
@@ -165,14 +165,14 @@ export function TimeMachine(){
   const [year,setYear]=useState(2026); const y=YEARS[year];
   return (
     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7" data-testid="time-machine">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6FF4B]">Time Machine — scrub the journey</p>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E0A93E]">Time Machine — scrub the journey</p>
       <p className="mt-4 text-6xl font-bold tabular-nums tracking-tight" data-testid="tm-year">{year}</p>
-      <p className="font-display text-2xl italic text-[#D6FF4B]">{y.title}</p>
+      <p className="font-display text-2xl italic text-[#E0A93E]">{y.title}</p>
       <ul className="mt-4 min-h-[108px] space-y-2.5">
-        {y.items.map(i=><li key={i} className="flex gap-3 leading-[1.6] text-white/75"><span aria-hidden className="text-[#D6FF4B]">▸</span>{i}</li>)}
+        {y.items.map(i=><li key={i} className="flex gap-3 leading-[1.6] text-white/75"><span aria-hidden className="text-[#E0A93E]">▸</span>{i}</li>)}
       </ul>
       <input type="range" min={2022} max={2026} step={1} value={year} data-testid="tm-slider" aria-label="Scrub year 2022 to 2026"
-        onChange={e=>setYear(Number(e.target.value))} className="mt-5 w-full accent-[#D6FF4B]" />
+        onChange={e=>setYear(Number(e.target.value))} className="mt-5 w-full accent-[#E0A93E]" />
       <div className="flex justify-between font-mono text-[11px] tabular-nums text-white/45">{[2022,2023,2024,2025,2026].map(v=><span key={v}>{v}</span>)}</div>
       <p className="mt-3 font-mono text-[11px] text-white/40">2023–24 marked approximate; 2022/2025/2026 from verified records.</p>
     </div>
@@ -192,17 +192,17 @@ export function GitHubPulse(){
   },[]);
   if(failed) return (
     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7" data-testid="github-pulse">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6FF4B]">Live GitHub Pulse</p>
-      <p className="mt-3 text-white/60">GitHub API unreachable right now — no fake numbers here. <a className="text-[#D6FF4B] underline underline-offset-4" href={profile.links.github} target="_blank" rel="noreferrer">github.com/FarhanAkhtar4 ↗</a></p>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E0A93E]">Live GitHub Pulse</p>
+      <p className="mt-3 text-white/60">GitHub API unreachable right now — no fake numbers here. <a className="text-[#E0A93E] underline underline-offset-4" href={profile.links.github} target="_blank" rel="noreferrer">github.com/FarhanAkhtar4 ↗</a></p>
     </div>);
   return (
     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7" data-testid="github-pulse">
-      <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D6FF4B]"><Github size={15} aria-hidden/> Live GitHub Pulse — real API data</p>
+      <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#E0A93E]"><Github size={15} aria-hidden/> Live GitHub Pulse — real API data</p>
       {!repos ? <p className="mt-4 animate-pulse font-mono text-sm text-white/50">fetching api.github.com/users/FarhanAkhtar4 …</p> : (
         <ul className="mt-4 divide-y divide-white/10">
           {repos.map(r=>(
             <li key={r.name} className="py-3">
-              <a href={r.html_url} target="_blank" rel="noreferrer" className="font-semibold text-white transition hover:text-[#D6FF4B]">{r.name} ↗</a>
+              <a href={r.html_url} target="_blank" rel="noreferrer" className="font-semibold text-white transition hover:text-[#E0A93E]">{r.name} ↗</a>
               {r.description&&<p className="mt-0.5 line-clamp-1 text-sm text-white/55">{r.description}</p>}
               <p className="mt-1 flex flex-wrap gap-x-4 font-mono text-[11px] tabular-nums text-white/45">
                 {r.language&&<span>{r.language}</span>}
@@ -237,9 +237,9 @@ export function NeuralSphere(){
         const s=1.6/(1.6+z2*0.55); return {sx:cx+x*R*s,sy:cy+y*R*s,z:z2,s,name:p.name}; });
       for(let i=0;i<proj.length;i+=7) for(let j=i+7;j<proj.length;j+=13){ const a=proj[i],b=proj[j];
         if(Math.hypot(a.sx-b.sx,a.sy-b.sy)<R*0.55){ ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);
-          ctx.strokeStyle=`rgba(214,255,75,${0.05+Math.max(0,-a.z)*0.12})`;ctx.stroke(); } }
+          ctx.strokeStyle=`rgba(224,169,62,${0.05+Math.max(0,-a.z)*0.12})`;ctx.stroke(); } }
       for(const p of proj.sort((a,b)=>b.z-a.z)){ ctx.beginPath();ctx.arc(p.sx,p.sy,(p.name?3.4:1.7)*p.s,0,Math.PI*2);
-        ctx.fillStyle=p.name?"#D6FF4B":`rgba(237,236,232,${0.25+Math.max(0,-p.z)*0.6})`;ctx.fill();
+        ctx.fillStyle=p.name?"#E0A93E":`rgba(237,236,232,${0.25+Math.max(0,-p.z)*0.6})`;ctx.fill();
         if(p.name&&p.z<-0.25){ ctx.fillStyle="rgba(237,236,232,0.85)";ctx.font="600 11px ui-monospace,monospace";ctx.textAlign="left";ctx.fillText(p.name,p.sx+7,p.sy+3); } }
       if(running) raf=requestAnimationFrame(draw);
     };
@@ -255,7 +255,7 @@ export function NeuralSphere(){
   },[reduce]);
   return (
     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6FF4B]">Neural Sphere — project brain</p>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E0A93E]">Neural Sphere — project brain</p>
       <canvas ref={ref} data-testid="neural-sphere" aria-label="Rotating 3D sphere of project nodes; drag to rotate"
         className="mt-3 h-[340px] w-full cursor-grab touch-none rounded-2xl border border-white/10 bg-black/30 active:cursor-grabbing" />
       <p className="mt-2 font-mono text-[11px] text-white/45">{label} · {certs.length} certs in orbit too</p>
@@ -268,15 +268,15 @@ export function ShareCard({ score }: { score:number }){
   const [name,setName]=useState(""); const [copied,setCopied]=useState(false);
   const download=()=>{
     const c=document.createElement("canvas"); c.width=1200;c.height=630; const x=c.getContext("2d"); if(!x)return;
-    x.fillStyle="#0B0B09";x.fillRect(0,0,1200,630);
-    const g=x.createRadialGradient(950,80,40,950,80,560); g.addColorStop(0,"rgba(214,255,75,0.35)");g.addColorStop(1,"rgba(214,255,75,0)");
+    x.fillStyle="#0A0F1E";x.fillRect(0,0,1200,630);
+    const g=x.createRadialGradient(950,80,40,950,80,560); g.addColorStop(0,"rgba(224,169,62,0.35)");g.addColorStop(1,"rgba(224,169,62,0)");
     x.fillStyle=g;x.fillRect(0,0,1200,630);
-    x.fillStyle="#D6FF4B";x.font="700 34px ui-monospace,monospace";x.fillText("FARHAN.OS",70,100);
+    x.fillStyle="#E0A93E";x.font="700 34px ui-monospace,monospace";x.fillText("FARHAN.OS",70,100);
     x.fillStyle="#F4F3EC";x.font="800 84px system-ui,sans-serif";
     x.fillText("I explored",70,220); x.fillText("FARHAN.OS",70,315);
     x.font="400 36px system-ui,sans-serif";x.fillStyle="rgba(244,243,236,0.75)";
     x.fillText(name?`— ${name}`:"— a living AI-system portfolio",70,385);
-    if(score>0){ x.fillStyle="#D6FF4B";x.font="700 44px ui-monospace,monospace";x.fillText(`Debug the Agent: ${score} pts 🛡️`,70,465); }
+    if(score>0){ x.fillStyle="#E0A93E";x.font="700 44px ui-monospace,monospace";x.fillText(`Debug the Agent: ${score} pts 🛡️`,70,465); }
     x.fillStyle="rgba(244,243,236,0.55)";x.font="400 30px ui-monospace,monospace";
     x.fillText("Farhan Akhtar Makandar · AI/ML & Python Engineer · Bengaluru",70,545);
     const a=document.createElement("a"); a.download="farhan-os-share.png"; a.href=c.toDataURL("image/png"); a.click();
@@ -284,16 +284,16 @@ export function ShareCard({ score }: { score:number }){
   const copyScore=async()=>{ await copyText(`I explored FARHAN.OS${score>0?` and scored ${score} pts debugging the agent 🛡️`:""} — Farhan Akhtar Makandar's living AI-system portfolio: https://farhan-portfolio-glass.vercel.app`);
     setCopied(true); setTimeout(()=>setCopied(false),2000); };
   return (
-    <div className="rounded-[28px] border border-[#D6FF4B]/30 bg-[#D6FF4B]/[0.05] p-5 backdrop-blur sm:p-7" data-testid="share-card">
-      <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D6FF4B]"><Share2 size={15} aria-hidden/> Share card generator</p>
+    <div className="rounded-[28px] border border-[#E0A93E]/30 bg-[#E0A93E]/[0.05] p-5 backdrop-blur sm:p-7" data-testid="share-card">
+      <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#E0A93E]"><Share2 size={15} aria-hidden/> Share card generator</p>
       <p className="mt-2 text-sm text-white/60">Generate a PNG proving you survived FARHAN.OS{score>0?<> — with your <b className="text-white">{score} pts</b> game score</>:""}.</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name (optional)" aria-label="Your name for share card"
           className="min-w-[200px] flex-1 rounded-full border border-white/25 bg-black/40 px-5 py-3 text-white placeholder:text-white/40" />
-        <button data-testid="share-download" onClick={download} className="inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-6 py-3 font-semibold text-black transition hover:scale-105">
+        <button data-testid="share-download" onClick={download} className="inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-6 py-3 font-semibold text-black transition hover:scale-105">
           <Download size={16} aria-hidden/> Download PNG
         </button>
-        <button data-testid="share-copy" onClick={copyScore} className="rounded-full border border-white/30 px-6 py-3 font-medium transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">
+        <button data-testid="share-copy" onClick={copyScore} className="rounded-full border border-white/30 px-6 py-3 font-medium transition hover:border-[#E0A93E] hover:text-[#E0A93E]">
           {copied?"Copied ✓":"Copy share text"}
         </button>
       </div>

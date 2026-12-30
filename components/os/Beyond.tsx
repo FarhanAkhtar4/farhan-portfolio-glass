@@ -7,10 +7,10 @@ import { unlockQuest } from "./Round4";
 import { haptic } from "./MiniApps";
 
 const card = "rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7";
-const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#D6FF4B]";
-const btn = "inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-5 py-2.5 font-semibold text-black transition hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50";
-const ghost = "inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 font-medium transition hover:border-[#D6FF4B] hover:text-[#D6FF4B] disabled:opacity-50";
-const inputCls = "min-w-0 flex-1 rounded-full border border-white/20 bg-black/50 px-5 py-3 outline-none placeholder:text-white/30 focus:border-[#D6FF4B]";
+const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0A93E]";
+const btn = "inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-5 py-2.5 font-semibold text-black transition hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50";
+const ghost = "inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 font-medium transition hover:border-[#E0A93E] hover:text-[#E0A93E] disabled:opacity-50";
+const inputCls = "min-w-0 flex-1 rounded-full border border-white/20 bg-black/50 px-5 py-3 outline-none placeholder:text-white/30 focus:border-[#E0A93E]";
 
 function scrollToId(id: string) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
 function clickTestId(id: string) { document.querySelector<HTMLElement>(`[data-testid="${id}"]`)?.click(); }
@@ -86,17 +86,17 @@ function VoiceCenter() {
         <input id="voice-cmd" value={typed} onChange={(e) => setTyped(e.target.value)} data-testid="voice-input" className={inputCls}
           placeholder="open projects · dark mode · download resume…" autoComplete="off" />
         <button type="button" onClick={listen} data-testid="voice-listen" aria-pressed={listening} aria-label={listening ? "Stop listening" : "Start voice command"}
-          className={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition active:scale-95 ${listening ? "animate-pulse bg-red-500 text-white" : "bg-[#D6FF4B] text-black hover:scale-105"}`}>
+          className={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition active:scale-95 ${listening ? "animate-pulse bg-red-500 text-white" : "bg-[#E0A93E] text-black hover:scale-105"}`}>
           {listening ? <MicOff size={19} aria-hidden /> : <Mic size={19} aria-hidden />}
         </button>
         <button type="submit" data-testid="voice-run" className={btn}>Run</button>
       </form>
       <div className="mt-3 flex flex-wrap gap-2" aria-label="Example commands">
         {["open projects", "dark mode", "play music", "boss fight", "desktop mode", "recruiter mode"].map((c) => (
-          <button key={c} onClick={() => exec(c)} className="rounded-full border border-white/18 px-3.5 py-1.5 font-mono text-[12px] text-white/70 transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">{c}</button>
+          <button key={c} onClick={() => exec(c)} className="rounded-full border border-white/18 px-3.5 py-1.5 font-mono text-[12px] text-white/70 transition hover:border-[#E0A93E] hover:text-[#E0A93E]">{c}</button>
         ))}
       </div>
-      <div className="mt-4 rounded-2xl bg-black/60 px-5 py-4 font-mono text-[13px] leading-[1.9] text-[#B8FF9E]" data-testid="voice-log" aria-live="polite">
+      <div className="mt-4 rounded-2xl bg-black/60 px-5 py-4 font-mono text-[13px] leading-[1.9] text-[#8FE3D4]" data-testid="voice-log" aria-live="polite">
         {log.map((l, i) => <p key={i} className={i > 1 ? "opacity-55" : ""}>{l}</p>)}
       </div>
     </div>
@@ -138,12 +138,12 @@ function CodeLab() {
         {Object.entries(PRESETS).map(([id, p]) => (
           <button key={id} data-testid={`code-preset-${id}`} aria-pressed={preset === id}
             onClick={() => { setPreset(id); setCode(p.code); }}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${preset === id ? "bg-[#D6FF4B] text-black" : "border border-white/20 text-white/70 hover:border-[#D6FF4B]"}`}>{p.label}</button>
+            className={`rounded-full px-4 py-2 text-sm font-medium transition ${preset === id ? "bg-[#E0A93E] text-black" : "border border-white/20 text-white/70 hover:border-[#E0A93E]"}`}>{p.label}</button>
         ))}
       </div>
       <label className="sr-only" htmlFor="code-editor">JavaScript editor</label>
       <textarea id="code-editor" value={code} onChange={(e) => setCode(e.target.value)} data-testid="code-editor" rows={10} spellCheck={false}
-        className="mt-4 w-full resize-y rounded-2xl border border-white/12 bg-black/70 p-4 font-mono text-[13px] leading-[1.7] text-[#E8F5D8] outline-none focus:border-[#D6FF4B]"
+        className="mt-4 w-full resize-y rounded-2xl border border-white/12 bg-black/70 p-4 font-mono text-[13px] leading-[1.7] text-[#E8F5D8] outline-none focus:border-[#E0A93E]"
         onKeyDown={(e) => { if (e.key === "Tab") { e.preventDefault(); const t = e.currentTarget; const s = t.selectionStart;
           setCode(code.slice(0, s) + "  " + code.slice(t.selectionEnd)); requestAnimationFrame(() => { t.selectionStart = t.selectionEnd = s + 2; }); } }} />
       <div className="mt-3 flex items-center gap-3">
@@ -152,7 +152,7 @@ function CodeLab() {
         </button>
         <span className="font-mono text-[11px] text-white/40">Web Worker · 2s limit · edit freely</span>
       </div>
-      <div className="mt-4 min-h-[96px] rounded-2xl bg-black/60 px-5 py-4 font-mono text-[13px] leading-[1.85] text-[#B8FF9E]" data-testid="code-output" aria-live="polite">
+      <div className="mt-4 min-h-[96px] rounded-2xl bg-black/60 px-5 py-4 font-mono text-[13px] leading-[1.85] text-[#8FE3D4]" data-testid="code-output" aria-live="polite">
         {out.map((l, i) => <p key={i} className="whitespace-pre-wrap break-words">{l}</p>)}
       </div>
     </div>
@@ -195,7 +195,7 @@ function SqlLab() {
   }), [diet, allergy, maxPrice, openOnly]);
   const passed = rows.filter((r) => r.ok);
   const sql = `SELECT name, price FROM dishes\nWHERE diet IN (${DIET_OK[diet].map((d) => `'${d}'`).join(", ")})${allergy !== "none" ? `\n  AND allergens IS NOT NULL  -- fail-closed\n  AND NOT allergens @> ARRAY['${allergy}']` : ""}${openOnly ? "\n  AND restaurant_open = TRUE" : ""}\n  AND price <= ${maxPrice};`;
-  const sel = "rounded-full border border-white/20 bg-black/60 px-4 py-2.5 text-sm outline-none focus:border-[#D6FF4B]";
+  const sel = "rounded-full border border-white/20 bg-black/60 px-4 py-2.5 text-sm outline-none focus:border-[#E0A93E]";
   return (
     <div className={`${card} xl:col-span-2`} data-testid="sql-lab">
       <p className={kicker}><Database size={13} className="mr-1 inline" aria-hidden /> SQL Guardrail Lab — simulation, verified rules</p>
@@ -216,17 +216,17 @@ function SqlLab() {
           </select></label>
         <label className="flex flex-col gap-1.5 text-xs text-white/55">Max price ₹{maxPrice}
           <input type="range" min={99} max={400} step={10} value={maxPrice} onChange={(e) => setMaxPrice(+e.target.value)}
-            data-testid="sql-price" aria-label="Maximum price in rupees" className="w-44 accent-[#D6FF4B]" /></label>
+            data-testid="sql-price" aria-label="Maximum price in rupees" className="w-44 accent-[#E0A93E]" /></label>
         <button onClick={() => setOpenOnly((o) => !o)} role="switch" aria-checked={openOnly} data-testid="sql-open"
-          className={`rounded-full px-4 py-2.5 text-sm font-medium transition ${openOnly ? "bg-[#D6FF4B] text-black" : "border border-white/25 text-white/70"}`}>
+          className={`rounded-full px-4 py-2.5 text-sm font-medium transition ${openOnly ? "bg-[#E0A93E] text-black" : "border border-white/25 text-white/70"}`}>
           Open restaurants only {openOnly ? "✓" : ""}
         </button>
-        <span className="ml-auto font-mono text-sm tabular-nums text-[#D6FF4B]" data-testid="sql-count" aria-live="polite">
+        <span className="ml-auto font-mono text-sm tabular-nums text-[#E0A93E]" data-testid="sql-count" aria-live="polite">
           {passed.length} pass · {rows.length - passed.length} blocked
         </span>
       </div>
       <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <pre className="overflow-x-auto rounded-2xl bg-black/70 p-5 font-mono text-[12.5px] leading-[1.85] text-[#B8FF9E]" data-testid="sql-query">{sql}</pre>
+        <pre className="overflow-x-auto rounded-2xl bg-black/70 p-5 font-mono text-[12.5px] leading-[1.85] text-[#8FE3D4]" data-testid="sql-query">{sql}</pre>
         <div className="overflow-x-auto rounded-2xl border border-white/10">
           <table className="w-full min-w-[520px] text-left text-[13.5px]">
             <thead><tr className="border-b border-white/10 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/45">
@@ -240,7 +240,7 @@ function SqlLab() {
                   <td className="px-4 py-2.5 font-mono text-xs">{d.diet}</td>
                   <td className="px-4 py-2.5 font-mono text-xs">{d.allergens === null ? <span className="text-red-300">NULL</span> : d.allergens.join(", ") || "—"}</td>
                   <td className="px-4 py-2.5 tabular-nums">{d.price}</td>
-                  <td className="px-4 py-2.5">{ok ? <span className="font-semibold text-[#D6FF4B]">✓ pass</span>
+                  <td className="px-4 py-2.5">{ok ? <span className="font-semibold text-[#E0A93E]">✓ pass</span>
                     : <span className="text-[12px] text-red-200/90">⛔ {reasons[0]}</span>}</td>
                 </tr>
               ))}
@@ -337,7 +337,7 @@ function CrossTabPwa() {
       <h3 className="mt-2 text-3xl font-bold tracking-tight">Two tabs. One OS.</h3>
       <p className="mt-2 text-[14px] leading-relaxed text-white/60">
         Open FARHAN.OS in a second tab: XP, mode and music sync live via BroadcastChannel.
-        <span className="mt-1 block font-mono text-[12px] text-[#D6FF4B]" data-testid="crosstab-peers" aria-live="polite">
+        <span className="mt-1 block font-mono text-[12px] text-[#E0A93E]" data-testid="crosstab-peers" aria-live="polite">
           {peers ? `● ${peers} other tab${peers > 1 ? "s" : ""} connected` : "○ no other tab yet — open one!"}
         </span>
       </p>
@@ -346,7 +346,7 @@ function CrossTabPwa() {
         <input id="portal-msg" value={msg} onChange={(e) => setMsg(e.target.value)} data-testid="portal-input" className={inputCls} placeholder="Send a message through the portal…" />
         <button type="submit" data-testid="portal-send" className={btn}>🌀 Send</button>
       </form>
-      {incoming && <p className="mt-3 rounded-2xl border border-[#D6FF4B]/40 bg-[#D6FF4B]/[0.06] px-4 py-3 text-sm" data-testid="portal-incoming" aria-live="polite">{incoming}</p>}
+      {incoming && <p className="mt-3 rounded-2xl border border-[#E0A93E]/40 bg-[#E0A93E]/[0.06] px-4 py-3 text-sm" data-testid="portal-incoming" aria-live="polite">{incoming}</p>}
       <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
         <button onClick={install} data-testid="pwa-install" className={ghost} disabled={installed}>
           📲 {installed ? "Installed ✓" : installable ? "Install FARHAN.OS" : "Install / Add to Home Screen"}
@@ -365,7 +365,7 @@ function QrCard() {
   const url = target === "site" ? "https://farhan-portfolio-glass.vercel.app/" : "https://farhan-portfolio-glass.vercel.app/resume";
   useEffect(() => {
     if (!ref.current) return;
-    QRCode.toCanvas(ref.current, url, { width: 232, margin: 2, color: { dark: "#0B0B09", light: "#F4F3EC" } })
+    QRCode.toCanvas(ref.current, url, { width: 232, margin: 2, color: { dark: "#0A0F1E", light: "#F4F3EC" } })
       .then(() => setErr("")).catch(() => setErr("QR render failed in this browser."));
   }, [url]);
   const download = () => { const a = document.createElement("a"); a.href = ref.current!.toDataURL("image/png"); a.download = `farhanos-qr-${target}.png`; a.click(); haptic(15); };
@@ -376,7 +376,7 @@ function QrCard() {
       <div className="mt-4 flex gap-2" role="group" aria-label="QR target">
         {(["site", "resume"] as const).map((t) => (
           <button key={t} onClick={() => setTarget(t)} aria-pressed={target === t} data-testid={`qr-target-${t}`}
-            className={`rounded-full px-4 py-2 text-sm font-medium capitalize transition ${target === t ? "bg-[#D6FF4B] text-black" : "border border-white/20 text-white/70 hover:border-[#D6FF4B]"}`}>{t}</button>
+            className={`rounded-full px-4 py-2 text-sm font-medium capitalize transition ${target === t ? "bg-[#E0A93E] text-black" : "border border-white/20 text-white/70 hover:border-[#E0A93E]"}`}>{t}</button>
         ))}
       </div>
       <div className="mt-4 inline-block rounded-[20px] bg-[#F4F3EC] p-3">
@@ -401,7 +401,7 @@ function StyleLab() {
   const drawSample = useCallback(() => {
     const c = ref.current; if (!c) return; const ctx = c.getContext("2d")!;
     const g = ctx.createLinearGradient(0, 0, c.width, c.height);
-    g.addColorStop(0, "#1a2408"); g.addColorStop(0.55, "#0B0B09"); g.addColorStop(1, "#2b1708");
+    g.addColorStop(0, "#1a2408"); g.addColorStop(0.55, "#0A0F1E"); g.addColorStop(1, "#2b1708");
     ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
     for (let i = 0; i < 90; i++) { ctx.beginPath();
       ctx.arc(Math.random() * c.width, Math.random() * c.height, 2 + Math.random() * 26, 0, Math.PI * 2);
@@ -450,7 +450,7 @@ function StyleLab() {
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Style filters">
         {(["posterize", "edge", "glow", "duotone"] as StyleKind[]).map((s) => (
           <button key={s} onClick={() => pick(s)} aria-pressed={style === s} data-testid={`style-${s}`}
-            className={`rounded-full px-4 py-2 text-sm font-medium capitalize transition ${style === s ? "bg-[#D6FF4B] text-black" : "border border-white/20 text-white/70 hover:border-[#D6FF4B]"}`}>{s}</button>
+            className={`rounded-full px-4 py-2 text-sm font-medium capitalize transition ${style === s ? "bg-[#E0A93E] text-black" : "border border-white/20 text-white/70 hover:border-[#E0A93E]"}`}>{s}</button>
         ))}
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -526,7 +526,7 @@ function EndlessDebug() {
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Difficulty">
         {(["normal", "hard", "nightmare"] as const).map((d) => (
           <button key={d} onClick={() => setDiff(d)} aria-pressed={diff === d} data-testid={`endless-diff-${d}`} disabled={state === "playing"}
-            className={`rounded-full px-4 py-2 text-sm font-semibold capitalize transition disabled:opacity-50 ${diff === d ? "bg-[#D6FF4B] text-black" : "border border-white/20 text-white/70 hover:border-[#D6FF4B]"}`}>
+            className={`rounded-full px-4 py-2 text-sm font-semibold capitalize transition disabled:opacity-50 ${diff === d ? "bg-[#E0A93E] text-black" : "border border-white/20 text-white/70 hover:border-[#E0A93E]"}`}>
             {d === "nightmare" ? "💀 nightmare" : d}
           </button>
         ))}
@@ -552,13 +552,13 @@ function EndlessDebug() {
                   <button type="submit" data-testid="endless-save" className={btn}>Save score</button>
                 </form>
               )}
-              {saved && <p className="mt-3 font-semibold text-[#D6FF4B]" data-testid="endless-saved">🏆 Saved to leaderboard below.</p>}
-              <button data-testid="endless-start" onClick={start} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-6 py-3 font-semibold text-black transition hover:scale-105">
+              {saved && <p className="mt-3 font-semibold text-[#E0A93E]" data-testid="endless-saved">🏆 Saved to leaderboard below.</p>}
+              <button data-testid="endless-start" onClick={start} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-6 py-3 font-semibold text-black transition hover:scale-105">
                 {state === "over" ? <RotateCcw size={16} aria-hidden /> : <Play size={16} aria-hidden />}{state === "over" ? "Run it back" : "Start endless"}
               </button>
             </div>
           </div>)}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 border-t border-dashed border-[#D6FF4B]/50 py-1 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-[#D6FF4B]/80">production</div>
+        <div aria-hidden className="absolute inset-x-0 bottom-0 border-t border-dashed border-[#E0A93E]/50 py-1 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-[#E0A93E]/80">production</div>
       </div>
       <div className="mt-5" data-testid="endless-board">
         <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/50"><Trophy size={13} aria-hidden /> Local leaderboard (this device)</p>
@@ -566,7 +566,7 @@ function EndlessDebug() {
           <ol className="mt-2 divide-y divide-white/[0.07]">
             {board.map((r, i) => (
               <li key={i} className="flex items-center gap-3 py-2 text-sm">
-                <span className="w-7 font-mono tabular-nums text-[#D6FF4B]">#{i + 1}</span>
+                <span className="w-7 font-mono tabular-nums text-[#E0A93E]">#{i + 1}</span>
                 <span className="min-w-0 flex-1 truncate font-medium">{r.name}</span>
                 <span className="font-mono text-xs capitalize text-white/45">{r.diff} · wave {r.wave}</span>
                 <span className="font-mono font-bold tabular-nums">{r.score}</span>
@@ -591,9 +591,9 @@ export function BeyondSection() {
       <StyleLab />
       <EndlessDebug />
       <div className={`${card} flex flex-col items-start justify-center xl:col-span-2`} data-testid="beyond-footer">
-        <p className={kicker}>💎 $100M Edition</p>
+        <p className={kicker}>Playground notes</p>
         <h3 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
-          Imagine the budget. <span className="font-display font-normal italic text-[#D6FF4B]">This is the satisfaction.</span>
+          Built for fun. <span className="font-display font-normal italic text-[#E0A93E]">Kept honest.</span>
         </h3>
         <p className="mt-3 max-w-3xl text-[15px] leading-[1.75] text-white/60">
           Voice commands, a sandboxed code lab, real guardrail SQL logic, a desktop OS with Paint &amp; Minesweeper,

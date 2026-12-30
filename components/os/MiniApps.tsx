@@ -11,7 +11,7 @@ export function PaintApp() {
   const ref = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const last = useRef<{ x: number; y: number } | null>(null);
-  const [color, setColor] = useState("#D6FF4B");
+  const [color, setColor] = useState("#E0A93E");
   const [size, setSize] = useState(5);
   useEffect(() => {
     const c = ref.current; if (!c) return;
@@ -40,15 +40,15 @@ export function PaintApp() {
         onPointerDown={(e) => { drawing.current = true; last.current = pos(e); (e.target as HTMLElement).setPointerCapture(e.pointerId); stroke(e); }}
         onPointerMove={stroke} onPointerUp={() => { drawing.current = false; last.current = null; }} onPointerCancel={() => { drawing.current = false; }} />
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {["#D6FF4B", "#FF7A29", "#7DD3FC", "#F472B6", "#FFFFFF"].map((c) => (
+        {["#E0A93E", "#FF7A29", "#7DD3FC", "#F472B6", "#FFFFFF"].map((c) => (
           <button key={c} onClick={() => setColor(c)} aria-label={`Brush colour ${c}`} aria-pressed={color === c}
             className={`h-8 w-8 rounded-full border-2 transition hover:scale-110 ${color === c ? "border-white" : "border-white/25"}`} style={{ background: c }} />
         ))}
         <label className="ml-1 flex items-center gap-2 text-xs text-white/60">Brush
-          <input type="range" min={2} max={24} value={size} onChange={(e) => setSize(+e.target.value)} aria-label="Brush size" className="w-24 accent-[#D6FF4B]" />
+          <input type="range" min={2} max={24} value={size} onChange={(e) => setSize(+e.target.value)} aria-label="Brush size" className="w-24 accent-[#E0A93E]" />
         </label>
         <button onClick={clear} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-sm hover:border-red-400 hover:text-red-300"><Eraser size={14} aria-hidden /> Clear</button>
-        <button onClick={download} data-testid="paint-download" className="rounded-full bg-[#D6FF4B] px-4 py-2 text-sm font-semibold text-black">Save PNG</button>
+        <button onClick={download} data-testid="paint-download" className="rounded-full bg-[#E0A93E] px-4 py-2 text-sm font-semibold text-black">Save PNG</button>
       </div>
     </div>
   );
@@ -93,16 +93,16 @@ export function MinesweeperApp() {
           {state === "won" ? "🏆 Cleared! Guardrails held." : state === "lost" ? "💥 Boom. Fail-open detected." : `💣 ${MINES} mines · ${board.filter((c) => c.flag).length} flagged`}
         </p>
         <button onClick={() => setFlagMode((f) => !f)} aria-pressed={flagMode} data-testid="mines-flag-mode"
-          className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${flagMode ? "bg-[#D6FF4B] text-black" : "border border-white/25 hover:border-[#D6FF4B]"}`}>
+          className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${flagMode ? "bg-[#E0A93E] text-black" : "border border-white/25 hover:border-[#E0A93E]"}`}>
           <Flag size={14} aria-hidden /> Flag mode
         </button>
-        <button onClick={reset} data-testid="mines-reset" className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-sm hover:border-[#D6FF4B]"><RotateCcw size={14} aria-hidden /> New game</button>
+        <button onClick={reset} data-testid="mines-reset" className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-sm hover:border-[#E0A93E]"><RotateCcw size={14} aria-hidden /> New game</button>
       </div>
       <div className="mt-3 grid grid-cols-9 gap-1" role="grid" aria-label="Minesweeper board">
         {board.map((c, i) => (
           <button key={i} onClick={() => open(i)} data-testid={i === 40 ? "mines-center" : undefined}
             aria-label={`Cell ${i + 1}${c.open ? (c.mine ? ", mine" : `, ${c.n} adjacent mines`) : c.flag ? ", flagged" : ""}`}
-            className={`grid aspect-square place-items-center rounded-md font-mono text-sm font-bold transition ${c.open ? (c.mine ? "bg-red-500/80 text-white" : "bg-white/[0.08] text-[#D6FF4B]") : "bg-white/[0.16] hover:bg-[#D6FF4B]/35"}`}>
+            className={`grid aspect-square place-items-center rounded-md font-mono text-sm font-bold transition ${c.open ? (c.mine ? "bg-red-500/80 text-white" : "bg-white/[0.08] text-[#E0A93E]") : "bg-white/[0.16] hover:bg-[#E0A93E]/35"}`}>
             {c.open ? (c.mine ? <Bomb size={15} aria-hidden /> : c.n || "") : c.flag ? "🚩" : ""}
           </button>
         ))}
@@ -140,7 +140,7 @@ export function CalculatorApp() {
       <div className="mt-3 grid grid-cols-4 gap-2">
         {keys.map((k) => (
           <button key={k} onClick={() => press(k)} data-testid={`calc-${k === "=" ? "eq" : k}`}
-            className={`rounded-xl py-3.5 font-mono text-lg font-semibold transition active:scale-95 ${k === "=" ? "col-span-4 bg-[#D6FF4B] text-black" : "bg-white/[0.08] hover:bg-white/[0.16]"}`}>{k}</button>
+            className={`rounded-xl py-3.5 font-mono text-lg font-semibold transition active:scale-95 ${k === "=" ? "col-span-4 bg-[#E0A93E] text-black" : "bg-white/[0.08] hover:bg-white/[0.16]"}`}>{k}</button>
         ))}
       </div>
     </div>
@@ -163,7 +163,7 @@ export function NotesApp() {
       <label className="sr-only" htmlFor="os-notes">Notes, saved on this device</label>
       <textarea id="os-notes" value={text} onChange={(e) => setText(e.target.value)} data-testid="notes-input" rows={9}
         placeholder={"Ideas, interview prep, things to ask Farhan…\nSaved only on this device."}
-        className="w-full resize-y rounded-2xl border border-white/12 bg-[#17150e] p-4 leading-[1.7] text-[#F5EFD8] outline-none placeholder:text-white/30 focus:border-[#D6FF4B]" />
+        className="w-full resize-y rounded-2xl border border-white/12 bg-[#17150e] p-4 leading-[1.7] text-[#F5EFD8] outline-none placeholder:text-white/30 focus:border-[#E0A93E]" />
       <p className="mt-2 flex justify-between font-mono text-[11px] text-white/45">
         <span data-testid="notes-saved" aria-live="polite">{saved}</span><span className="tabular-nums">{text.length} chars</span>
       </p>

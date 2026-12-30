@@ -10,7 +10,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: 
 
 
 const SITE = "https://farhan-portfolio-glass.vercel.app";
-export const viewport: Viewport = { themeColor: "#0B0B09", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0A0F1E", width: "device-width", initialScale: 1 };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: `${profile.name} — ${profile.headline}`, template: `%s · ${profile.name}` },

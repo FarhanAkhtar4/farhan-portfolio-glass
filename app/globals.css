@@ -71,3 +71,15 @@ html.lenis, html.lenis body { height: auto; }
 .os-root[data-mode="hacker"] { background: #020604; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .os-root[data-mode="hacker"] section, .os-root[data-mode="hacker"] footer { filter: saturate(0.55) hue-rotate(38deg); }
 .os-root[data-mode="creator"] { background: radial-gradient(1100px 520px at 85% -5%, rgba(255,122,41,.14), transparent 60%), radial-gradient(900px 500px at 0% 30%, rgba(75,214,255,.10), transparent 60%), #0B0B09; }
+
+/* FARHAN.OS reality-bend */
+@keyframes realityFloat { 0%,100% { transform: rotate(var(--rb-rot,0deg)) translateY(0); } 50% { transform: rotate(var(--rb-rot,0deg)) translateY(-14px); } }
+@keyframes realityGlitch { 0%,92%,100% { text-shadow: none; } 93% { text-shadow: 3px 0 #ff004c, -3px 0 #00e5ff; } 96% { text-shadow: -3px 0 #ff004c, 3px 0 #00e5ff; } }
+html.reality-bent .os-root > section, html.reality-bent .os-root > footer { animation: realityFloat 5s ease-in-out infinite; }
+html.reality-bent .os-root > section:nth-of-type(odd) { --rb-rot: -0.7deg; }
+html.reality-bent .os-root > section:nth-of-type(even) { --rb-rot: 0.7deg; animation-delay: -2.5s; }
+html.reality-bent .os-root h1, html.reality-bent .os-root h2 { animation: realityGlitch 2.6s steps(1) infinite; }
+html.reality-bent .os-root { filter: hue-rotate(24deg) saturate(1.25); }
+@media (prefers-reduced-motion: reduce) {
+  html.reality-bent .os-root > section, html.reality-bent .os-root > footer, html.reality-bent .os-root h1, html.reality-bent .os-root h2 { animation: none !important; }
+}

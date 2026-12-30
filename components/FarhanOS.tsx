@@ -11,6 +11,8 @@ import { useShell } from "./SiteShell";
 import AgentConsole from "./os/AgentConsole";
 import { AgentTrace, CrazyFX, FluidShader, GuardrailPlayground, HorizontalShowcase, Scramble, Skew, TiltCard } from "./os/Crazy";
 import { ModeSwitcher, Greeting, PhysicsPlayground, DebugGame, TimeMachine, GitHubPulse, NeuralSphere, ShareCard, type OsMode } from "./os/Round3";
+import { QuestSystem, Round4Section } from "./os/Round4";
+import { Round5Section } from "./os/Round5";
 
 function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -161,7 +163,7 @@ export default function FarhanOS() {
 
   return (
     <div data-mode={mode} data-testid="os-root" className="os-root relative overflow-x-clip bg-[#0B0B09] text-[#EDECE8]">
-      <Boot /><CursorRing /><CrazyFX openProject={openProject} />
+      <Boot /><CursorRing /><CrazyFX openProject={openProject} /><QuestSystem />
 
       {/* HERO — agent console */}
       <section ref={heroRef} id="index" className="relative overflow-hidden px-5 pb-20 pt-28 sm:px-10">
@@ -329,6 +331,25 @@ export default function FarhanOS() {
           <Reveal><GitHubPulse /></Reveal>
           <Reveal delay={0.08}><ShareCard score={gameScore} /></Reveal>
         </div>
+      </section>
+
+      {/* ROUND 4 — QUESTS, BOSS, MUSIC, ASCII, GUESTBOOK, SPEEDRUN */}
+      <section id="round4" className="chaos mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-10">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">Round 4 — quests, boss fights &amp; signatures</p>
+          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl">Level up, <span className="font-display font-normal italic">explorer</span></h2>
+          <p className="mt-3 max-w-2xl text-white/60">Every interaction earns XP — check the ⚔️ quest log bottom-right. Then fight the boss, sign the wall, hunt the orbs.</p>
+        </Reveal>
+        <div className="mt-10"><Round4Section /></div>
+      </section>
+
+      {/* ROUND 5 — REALITY BEND, CLONES, SANDBOX, UNIVERSE MAP, LORE */}
+      <section id="round5" className="chaos mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-10">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">Round 5 — reality is optional</p>
+          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl">Bend it. <span className="font-display font-normal italic">Build it. Map it.</span></h2>
+        </Reveal>
+        <div className="mt-10"><Round5Section /></div>
       </section>
 
       {/* UNIVERSE */}

@@ -1,10 +1,13 @@
 "use client";
+import { useState } from "react";
 import { profile } from "@/data/portfolio";
 import { ResumeSheet, copyText } from "./shared";
 import { useShell } from "./SiteShell";
+import RpgSheet from "./os/RpgSheet";
 
 export default function ResumeHub() {
   const { toast, theme, toggleTheme } = useShell();
+  const [rpg, setRpg] = useState(false);
   return (
     <main>
       <section id="resume" aria-labelledby="resume-h">
@@ -15,6 +18,7 @@ export default function ResumeHub() {
             <p className="mt-3 max-w-xl leading-[1.65] text-muted">{profile.availability}. Based in {profile.location}.</p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <button onClick={() => setRpg((v) => !v)} data-testid="rpg-toggle" aria-pressed={rpg} className="font-semibold text-muted hover:text-ink">{rpg ? "📄 Classic Resume" : "⚔️ RPG Character Sheet"}</button>
             <button onClick={toggleTheme} className="text-muted hover:text-ink">{theme === "dark" ? "Paper Light" : "Dark Graphite"}</button>
             <button onClick={async () => { await copyText(profile.email); toast("Email copied to clipboard"); }} className="text-muted hover:text-ink">Copy Email</button>
             <button onClick={() => window.print()} className="text-muted hover:text-ink">Print</button>
@@ -22,7 +26,10 @@ export default function ResumeHub() {
           </div>
         </div>
         <div className="mt-8">
-          <ResumeSheet />
+          {rpg && <RpgSheet />}
+          <div className={rpg ? "hidden print:block" : undefined}>
+            <ResumeSheet />
+          </div>
         </div>
       </section>
     </main>

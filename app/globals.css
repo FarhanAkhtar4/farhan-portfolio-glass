@@ -83,3 +83,17 @@ html.reality-bent .os-root { filter: hue-rotate(24deg) saturate(1.25); }
 @media (prefers-reduced-motion: reduce) {
   html.reality-bent .os-root > section, html.reality-bent .os-root > footer, html.reality-bent .os-root h1, html.reality-bent .os-root h2 { animation: none !important; }
 }
+
+/* ===== $100M polish: focus, selection, scrollbar, reduced motion ===== */
+:focus-visible { outline: 2px solid #D6FF4B; outline-offset: 3px; border-radius: 6px; }
+::selection { background: #D6FF4B; color: #0B0B09; }
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0B0B09; }
+::-webkit-scrollbar-thumb { background: #33331f; border-radius: 8px; border: 2px solid #0B0B09; }
+::-webkit-scrollbar-thumb:hover { background: #D6FF4B; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

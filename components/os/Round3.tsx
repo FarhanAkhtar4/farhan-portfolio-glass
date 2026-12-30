@@ -121,6 +121,7 @@ export function DebugGame({ onScore }: { onScore: (s:number)=>void }) {
   },[state,end]);
   const start=()=>{ setScore(0);setLives(3);setTime(60);setItems([]);setState("playing"); };
   const hit=(t:Threat)=>{ setItems(v=>v.filter(i=>i.id!==t.id));
+    try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(t.bad ? 18 : 70); } catch {}
     if(t.bad) setScore(s=>s+20); else { setScore(s=>Math.max(0,s-15)); setLives(l=>Math.max(0,l-1)); } };
   return (
     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7" data-testid="debug-game">

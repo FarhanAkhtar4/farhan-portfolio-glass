@@ -43,6 +43,7 @@ export function QuestSystem() {
     const next = [...unlockedRef.current, id];
     unlockedRef.current = next; setUnlocked(next);
     try { localStorage.setItem("farhanos-quests", JSON.stringify(next)); } catch {}
+    try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([18, 40, 18]); } catch {}
     const key = Date.now() + Math.random();
     setToasts((t) => [...t.slice(-2), { key, title: q.title, xp: q.xp, icon: q.icon }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.key !== key)), 4200);
@@ -61,9 +62,13 @@ export function QuestSystem() {
       else if (tid === "desktop-mode-open") unlock("desktop");
       else if (el.tagName === "A" && el.hasAttribute("download")) unlock("resume");
     };
+    const onSync = (e: Event) => { const arr = (e as CustomEvent<string[]>).detail;
+      if (Array.isArray(arr)) { const merged = Array.from(new Set([...unlockedRef.current, ...arr]));
+        unlockedRef.current = merged; setUnlocked(merged); } };
+    window.addEventListener("farhanos-sync-quests", onSync);
     window.addEventListener("farhanos-quest", onQuest);
     document.addEventListener("click", onClick, true);
-    return () => { clearTimeout(boot); window.removeEventListener("farhanos-quest", onQuest); document.removeEventListener("click", onClick, true); };
+    return () => { clearTimeout(boot); window.removeEventListener("farhanos-sync-quests", onSync); window.removeEventListener("farhanos-quest", onQuest); document.removeEventListener("click", onClick, true); };
   }, [unlock]);
   const xp = QUESTS.filter((q) => unlocked.includes(q.id)).reduce((a, q) => a + q.xp, 0);
   const level = Math.floor(xp / 75) + 1;

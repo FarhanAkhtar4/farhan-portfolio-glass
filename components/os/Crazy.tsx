@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
-import { Bot, Download, FolderOpen, Monitor, Play, RotateCcw, ShieldCheck, ShieldX, TerminalSquare, Volume2, VolumeX, X } from "lucide-react";
+import { Bot, Calculator, Download, FolderOpen, Monitor, NotebookPen, Paintbrush, Play, RotateCcw, ShieldCheck, ShieldX, TerminalSquare, Bomb, Volume2, VolumeX, X } from "lucide-react";
+import { PaintApp, MinesweeperApp, CalculatorApp, NotesApp } from "./MiniApps";
 import { profile, projects, type Project } from "@/data/portfolio";
 
 /* ================= 1. WebGL fluid shader hero ================= */
@@ -361,13 +362,17 @@ export function HorizontalShowcase({ openProject }: { openProject: (p: Project) 
 }
 
 /* ================= 2+5. Desktop mode, cursor trail, easter egg, sound ================= */
-type WinId = "agent" | "terminal" | "projects" | "resume";
+type WinId = "agent" | "terminal" | "projects" | "resume" | "paint" | "mines" | "calc" | "notes";
 type WinState = { x: number; y: number; z: number; open: boolean; min: boolean };
 const WIN_META: Record<WinId, { title: string; icon: typeof Bot; w: number }> = {
   agent: { title: "farhan.agent", icon: Bot, w: 400 },
   terminal: { title: "terminal — zsh", icon: TerminalSquare, w: 460 },
   projects: { title: "projects — finder", icon: FolderOpen, w: 420 },
   resume: { title: "resume.pdf", icon: Download, w: 440 },
+  paint: { title: "paint — farhan.os", icon: Paintbrush, w: 520 },
+  mines: { title: "minesweeper", icon: Bomb, w: 420 },
+  calc: { title: "calculator", icon: Calculator, w: 340 },
+  notes: { title: "notes — local", icon: NotebookPen, w: 440 },
 };
 
 function DesktopMode({ onClose, openProject }: { onClose: () => void; openProject: (p: Project) => void }) {
@@ -376,6 +381,10 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
     terminal: { x: 480, y: 120, z: 3, open: true, min: false },
     projects: { x: 240, y: 300, z: 2, open: true, min: false },
     resume: { x: 700, y: 260, z: 1, open: false, min: false },
+    paint: { x: 120, y: 90, z: 1, open: false, min: false },
+    mines: { x: 560, y: 80, z: 1, open: false, min: false },
+    calc: { x: 820, y: 120, z: 1, open: false, min: false },
+    notes: { x: 380, y: 200, z: 1, open: false, min: false },
   });
   const zTop = useRef(4);
   const [answer, setAnswer] = useState("Ask me — I retrieve from Farhan's verified data.");
@@ -457,6 +466,10 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
         ))}
       </ul>
     );
+    if (id === "paint") return <PaintApp />;
+    if (id === "mines") return <MinesweeperApp />;
+    if (id === "calc") return <CalculatorApp />;
+    if (id === "notes") return <NotesApp />;
     return (
       <div className="p-4">
         <iframe src={profile.resumePath} title="Farhan Akhtar Makandar resume PDF" className="h-[300px] w-full rounded-xl border border-white/10 bg-white" />
@@ -474,7 +487,7 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
       style={{ background: "radial-gradient(100% 100% at 80% 0%, #2a340f 0%, #0B0B09 55%), radial-gradient(80% 80% at 0% 100%, #2b1708 0%, transparent 55%)" }}>
       <div className="flex items-center gap-3 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
         <span className="font-bold text-white">farhan.os</span><span>Desktop Mode</span>
-        <span className="hidden sm:inline text-white/35">drag windows · resize from corner · esc exits</span>
+        <span className="hidden sm:inline text-white/35">drag windows · Paint · Minesweeper · Calculator · Notes in dock · esc exits</span>
         <button onClick={onClose} data-testid="desktop-exit" className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-1.5 text-white transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">
           <X size={13} aria-hidden /> Exit desktop
         </button>
@@ -500,7 +513,7 @@ function DesktopMode({ onClose, openProject }: { onClose: () => void; openProjec
         );
       })}
       {/* taskbar / dock */}
-      <nav aria-label="Desktop dock" className="absolute bottom-4 left-1/2 z-[95] flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/15 bg-black/60 p-2 backdrop-blur-xl">
+      <nav aria-label="Desktop dock" className="absolute bottom-4 left-1/2 z-[95] flex max-w-[calc(100vw-16px)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-black/60 p-2 backdrop-blur-xl">
         {(Object.keys(WIN_META) as WinId[]).map((id) => {
           const meta = WIN_META[id], w = wins[id];
           return (

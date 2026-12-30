@@ -13,6 +13,16 @@ import { AgentTrace, CrazyFX, FluidShader, GuardrailPlayground, HorizontalShowca
 import { ModeSwitcher, Greeting, PhysicsPlayground, DebugGame, TimeMachine, GitHubPulse, NeuralSphere, ShareCard, type OsMode } from "./os/Round3";
 import { QuestSystem, Round4Section } from "./os/Round4";
 import { Round5Section } from "./os/Round5";
+import dynamic from "next/dynamic";
+import { ChangelogButton } from "./os/Changelog";
+const BeyondSection = dynamic(() => import("./os/Beyond").then((m) => m.BeyondSection), {
+  ssr: false,
+  loading: () => (
+    <div className="grid gap-6 xl:grid-cols-2" aria-label="Loading Round 5 labs" aria-busy="true">
+      {[0,1,2,3].map((i) => <div key={i} className="h-[340px] animate-pulse rounded-[28px] border border-white/10 bg-white/[0.04]" />)}
+    </div>
+  ),
+});
 
 function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -142,7 +152,10 @@ export default function FarhanOS() {
   const [uni, setUni] = useState<UniProject | null>(null);
   const [mode, setModeState] = useState<OsMode>("creator");
   const [gameScore, setGameScore] = useState(0);
-  useEffect(() => { try { const m = localStorage.getItem("farhanos-mode"); if (m === "recruiter" || m === "hacker" || m === "creator") setModeState(m); } catch {} }, []);
+  useEffect(() => { try { const m = localStorage.getItem("farhanos-mode"); if (m === "recruiter" || m === "hacker" || m === "creator") setModeState(m); } catch {}
+    const onMode = (e: Event) => { const m = (e as CustomEvent<string>).detail;
+      if (m === "recruiter" || m === "hacker" || m === "creator") { setModeState(m); try { localStorage.setItem("farhanos-mode", m); } catch {} } };
+    window.addEventListener("farhanos-mode", onMode); return () => window.removeEventListener("farhanos-mode", onMode); }, []);
   const setMode = (m: OsMode) => { setModeState(m); try { localStorage.setItem("farhanos-mode", m); } catch {} };
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
@@ -352,6 +365,16 @@ export default function FarhanOS() {
         <div className="mt-10"><Round5Section /></div>
       </section>
 
+      {/* ROUND 5 BEYOND — VOICE, CODE/SQL LABS, PORTAL, PWA, QR, STYLE, ENDLESS */}
+      <section id="beyond" className="chaos mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-10">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">Round 5 — beyond crazy · $100M Edition</p>
+          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl">Speak. Code. <span className="font-display font-normal italic">Install the OS.</span></h2>
+          <p className="mt-3 max-w-2xl text-white/60">Voice commands, sandboxed code, guardrail SQL, cross-tab portals, offline PWA — plus Paint &amp; Minesweeper waiting in Desktop Mode (bottom-left).</p>
+        </Reveal>
+        <div className="mt-10"><BeyondSection /></div>
+      </section>
+
       {/* UNIVERSE */}
       <section id="universe" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-10">
         <Reveal>
@@ -509,8 +532,9 @@ export default function FarhanOS() {
               <a href="https://huggingface.co/FarhanAkhtar11" target="_blank" rel="noreferrer" className="hover:text-[#D6FF4B]">🤗 HuggingFace @FarhanAkhtar11</a>
               <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="hover:text-[#D6FF4B]">{profile.phone}</a>
             </div>
-            <p className="mt-14 flex flex-wrap justify-between gap-2 border-t border-white/10 pt-6 font-mono text-[11px] tabular-nums text-white/40">
-              <span>© {new Date().getFullYear()} {profile.name} · farhan.os v3</span>
+            <div className="mt-12 flex justify-center"><ChangelogButton /></div>
+            <p className="mt-10 flex flex-wrap justify-between gap-2 border-t border-white/10 pt-6 font-mono text-[11px] tabular-nums text-white/40">
+              <span>© {new Date().getFullYear()} {profile.name} · FARHAN.OS v5.0 $100M Edition</span>
               <span>Bengaluru, Karnataka, India · Press ⌘K anywhere</span>
             </p>
           </Reveal>

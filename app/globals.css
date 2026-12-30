@@ -64,3 +64,10 @@ html.lenis, html.lenis body { height: auto; }
   .print-sheet div { margin-top: 4px !important; }
   @page { size: A4; margin: 10mm; }
 }
+
+/* FARHAN.OS modes */
+.os-root[data-mode="recruiter"] .chaos, .os-root[data-mode="recruiter"] [data-chaos="true"] { display: none !important; }
+.os-root[data-mode="recruiter"] { background: #101010; }
+.os-root[data-mode="hacker"] { background: #020604; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.os-root[data-mode="hacker"] section, .os-root[data-mode="hacker"] footer { filter: saturate(0.55) hue-rotate(38deg); }
+.os-root[data-mode="creator"] { background: radial-gradient(1100px 520px at 85% -5%, rgba(255,122,41,.14), transparent 60%), radial-gradient(900px 500px at 0% 30%, rgba(75,214,255,.10), transparent 60%), #0B0B09; }

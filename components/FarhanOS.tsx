@@ -10,6 +10,7 @@ import { TwiggyWalkthrough, copyText } from "./shared";
 import { useShell } from "./SiteShell";
 import AgentConsole from "./os/AgentConsole";
 import { AgentTrace, CrazyFX, FluidShader, GuardrailPlayground, HorizontalShowcase, Scramble, Skew, TiltCard } from "./os/Crazy";
+import { ModeSwitcher, Greeting, PhysicsPlayground, DebugGame, TimeMachine, GitHubPulse, NeuralSphere, ShareCard, type OsMode } from "./os/Round3";
 
 function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -137,6 +138,10 @@ export default function FarhanOS() {
   const [cat, setCat] = useState("All");
   const [tech, setTech] = useState<string | null>(null);
   const [uni, setUni] = useState<UniProject | null>(null);
+  const [mode, setModeState] = useState<OsMode>("creator");
+  const [gameScore, setGameScore] = useState(0);
+  useEffect(() => { try { const m = localStorage.getItem("farhanos-mode"); if (m === "recruiter" || m === "hacker" || m === "creator") setModeState(m); } catch {} }, []);
+  const setMode = (m: OsMode) => { setModeState(m); try { localStorage.setItem("farhanos-mode", m); } catch {} };
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const yTitle = useTransform(scrollYProgress, [0, 1], [0, 110]);
@@ -155,7 +160,7 @@ export default function FarhanOS() {
   }, []);
 
   return (
-    <div className="relative overflow-x-clip bg-[#0B0B09] text-[#EDECE8]">
+    <div data-mode={mode} data-testid="os-root" className="os-root relative overflow-x-clip bg-[#0B0B09] text-[#EDECE8]">
       <Boot /><CursorRing /><CrazyFX openProject={openProject} />
 
       {/* HERO — agent console */}
@@ -170,6 +175,7 @@ export default function FarhanOS() {
               <span className="relative flex h-2 w-2"><span className="absolute h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-70" /><span className="h-2 w-2 rounded-full bg-[#22C55E]" /></span>
               Open to opportunities · Bengaluru, India
             </motion.p>
+            <div className="mt-4 space-y-3"><Greeting /><ModeSwitcher mode={mode} setMode={setMode} /></div>
             <motion.h1 style={{ y: yTitle }} className="mt-6 font-bold uppercase leading-[0.88] tracking-[-0.03em]">
               {["Farhan", "Akhtar"].map((w, i) => (
                 <span key={w} className="block overflow-hidden pb-1">
@@ -210,8 +216,16 @@ export default function FarhanOS() {
         </motion.div>
       </section>
 
+      {mode === "recruiter" && (
+        <section data-testid="recruiter-banner" className="mx-auto max-w-7xl px-5 pb-4 sm:px-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#D6FF4B]/40 bg-white/[0.04] p-6">
+            <div><p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6FF4B]">Recruiter Mode — the short version</p>
+            <p className="mt-2 max-w-2xl text-white/75">AI/ML &amp; Python Software Engineer, Bengaluru, immediately available. Flagships: Twiggy Genie (Live, 91/91 tests), ClipForge AI (Live v0.1), AgentOS, PaceCheck. Chaos hidden — resume first.</p></div>
+            <a href={profile.resumePath} download="Farhan_Akhtar_Makandar_Resume.pdf" className="inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-6 py-3 font-semibold text-black"><Download size={16} aria-hidden /> Download Resume</a>
+          </div>
+        </section>)}
       {/* MARQUEE */}
-      <div aria-hidden className="relative -rotate-1 border-y border-black bg-[#D6FF4B] py-3 text-black">
+      <div aria-hidden className="chaos relative -rotate-1 border-y border-black bg-[#D6FF4B] py-3 text-black">
         <div className="marquee-track flex w-max items-center gap-6 pr-6">
           {[...MARQUEE, ...MARQUEE].map((m, i) => (
             <span key={i} className="flex items-center gap-6 whitespace-nowrap text-lg font-bold uppercase tracking-tight">{m} <Asterisk size={20} aria-hidden /></span>
@@ -290,7 +304,7 @@ export default function FarhanOS() {
       <HorizontalShowcase openProject={openProject} />
 
       {/* AGENT TRACE + GUARDRAIL PLAYGROUND */}
-      <section id="lab" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-10">
+      <section id="lab" data-chaos="true" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">The Lab — touch the systems</p>
           <Skew><h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl"><Scramble text="RUN IT." /> <span className="font-display font-normal italic">Break it. It holds.</span></h2></Skew>
@@ -298,6 +312,22 @@ export default function FarhanOS() {
         <div className="mt-10 grid gap-6 xl:grid-cols-2">
           <Reveal><AgentTrace /></Reveal>
           <Reveal delay={0.08}><GuardrailPlayground /></Reveal>
+        </div>
+      </section>
+
+      {/* ROUND 3 LAB */}
+      <section id="round3" className="chaos mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-10">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">Round 3 — maximum chaos, still verified</p>
+          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl">Play with <span className="font-display font-normal italic">the system</span></h2>
+        </Reveal>
+        <div className="mt-10 grid gap-6 xl:grid-cols-2">
+          <Reveal><PhysicsPlayground onSkill={(s) => { setTech(s); setCat("All"); document.getElementById("universe")?.scrollIntoView({ behavior: "smooth" }); }} /></Reveal>
+          <Reveal delay={0.08}><NeuralSphere /></Reveal>
+          <Reveal><DebugGame onScore={setGameScore} /></Reveal>
+          <Reveal delay={0.08}><TimeMachine /></Reveal>
+          <Reveal><GitHubPulse /></Reveal>
+          <Reveal delay={0.08}><ShareCard score={gameScore} /></Reveal>
         </div>
       </section>
 

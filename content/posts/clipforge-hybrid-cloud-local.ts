@@ -2,9 +2,10 @@ import type { Post } from "./types";
 
 export const post: Post = {
   slug: "clipforge-hybrid-cloud-local",
-  title: "Designing a Hybrid Cloud-Local Video Pipeline (ClipForge AI)",
+  title: "Hybrid Cloud-Local Video Processing on 4 GB VRAM (ClipForge AI)",
   description:
     "A cloud control plane for accounts and jobs, paired with an outbound-only local processing agent — designed around an RTX 2050 with 4 GB of VRAM.",
+  date: "2026-12-30",
   tags: ["Architecture", "Backend", "Media"],
   blocks: [
     { type: "h2", text: "Split the control plane from the heavy lifting" },

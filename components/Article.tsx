@@ -1,32 +1,31 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Copy, Link2, Moon, Sun } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Copy, Link2 } from "lucide-react";
 import { headingId, posts, readingMinutes, type Post } from "@/content/posts";
 import { copyText } from "./shared";
 import { useShell } from "./SiteShell";
 
-function CodeBlock({ lang, code, paper }: { lang: string; code: string; paper: boolean }) {
+function CodeBlock({ lang, code }: { lang: string; code: string }) {
   const [done, setDone] = useState(false);
   return (
-    <div className={`relative my-6 overflow-hidden rounded-2xl border ${paper ? "border-slate-300 bg-slate-100" : "border-white/10 bg-black/40"}`}>
-      <div className={`flex items-center justify-between px-4 py-2 font-mono text-[11px] ${paper ? "text-slate-600" : "text-muted"}`}>
+    <div className="my-7 border border-hairline bg-surface">
+      <div className="flex items-center justify-between border-b border-hairline px-4 py-2 font-mono text-[11px] text-muted">
         <span>{lang}</span>
         <button data-testid="code-copy" aria-label="Copy code"
           onClick={async () => { await copyText(code); setDone(true); setTimeout(() => setDone(false), 2000); }}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${paper ? "border-slate-400 text-slate-800 hover:bg-white" : "border-white/15 text-slate-200 hover:bg-white/[0.07]"}`}>
+          className="inline-flex items-center gap-1.5 hover:text-ink">
           {done ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />} {done ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre className={`overflow-x-auto px-4 pb-4 font-mono text-[13px] leading-relaxed ${paper ? "text-slate-900" : "text-slate-200"}`}>{code}</pre>
+      <pre className="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed">{code}</pre>
     </div>
   );
 }
 
 export default function Article({ post }: { post: Post }) {
-  const { toast } = useShell();
+  const { toast, theme, toggleTheme } = useShell();
   const [progress, setProgress] = useState(0);
-  const [paper, setPaper] = useState(false);
   const [activeId, setActiveId] = useState("");
   const [tocOpen, setTocOpen] = useState(false);
   const articleRef = useRef<HTMLElement>(null);
@@ -35,13 +34,6 @@ export default function Article({ post }: { post: Post }) {
   const idx = posts.findIndex((p) => p.slug === post.slug);
   const prev = idx > 0 ? posts[idx - 1] : null;
   const next = idx < posts.length - 1 ? posts[idx + 1] : null;
-
-  useEffect(() => {
-    setPaper(localStorage.getItem("reading-mode") === "paper");
-    const onMode = (e: Event) => setPaper((e as CustomEvent).detail === "paper");
-    window.addEventListener("reading-mode", onMode);
-    return () => window.removeEventListener("reading-mode", onMode);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -66,28 +58,14 @@ export default function Article({ post }: { post: Post }) {
     return () => obs.disconnect();
   }, [headings]);
 
-  const setMode = (p: boolean) => {
-    setPaper(p);
-    localStorage.setItem("reading-mode", p ? "paper" : "glass");
-  };
-
-  const sheet = paper
-    ? "bg-white text-slate-900 border-slate-200"
-    : "glass text-slate-200";
-  const muted = paper ? "text-slate-700" : "text-muted";
-  const accent = paper ? "text-sky-800" : "text-accent";
-  const body = paper ? "text-slate-800" : "text-slate-300";
-
   const toc = (
-    <ul className="space-y-1">
+    <ul className="space-y-1 border-l border-hairline">
       {headings.map((h) => (
         <li key={h}>
           <a href={`#${headingId(h)}`} onClick={() => setTocOpen(false)}
             aria-current={activeId === headingId(h) ? "true" : undefined}
-            className={`block rounded-xl px-3 py-2 text-sm leading-snug transition-colors ${
-              activeId === headingId(h)
-                ? paper ? "bg-slate-100 font-semibold text-sky-900" : "bg-white/[0.08] font-semibold text-ink"
-                : paper ? "text-slate-700 hover:bg-slate-100" : "text-slate-300 hover:bg-white/[0.05]"
+            className={`-ml-px block border-l py-1.5 pl-4 text-sm leading-snug ${
+              activeId === headingId(h) ? "border-ink font-medium" : "border-transparent text-muted hover:text-ink"
             }`}>
             {h}
           </a>
@@ -98,75 +76,75 @@ export default function Article({ post }: { post: Post }) {
 
   return (
     <>
-      <div className="no-print fixed inset-x-0 top-0 z-[60] h-[3px] bg-white/[0.06]" aria-hidden>
-        <div data-testid="reading-progress" className="h-full bg-accent transition-[width] duration-100" style={{ width: `${progress * 100}%` }} />
+      <div className="no-print fixed inset-x-0 top-0 z-[60] h-[2px] bg-hairline" aria-hidden>
+        <div data-testid="reading-progress" className="h-full bg-ink transition-[width] duration-100" style={{ width: `${progress * 100}%` }} />
       </div>
-      <main className="mx-auto max-w-shell px-4 pb-24 pt-32 sm:px-6 sm:pt-40">
-        <Link href="/writing" className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-ink">
-          <ArrowLeft size={15} aria-hidden /> All Field Notes
+      <main>
+        <Link href="/writing" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+          <ArrowLeft size={14} aria-hidden /> All Field Notes
         </Link>
-        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[240px_1fr]">
-          {/* TOC: sticky desktop, accordion mobile */}
-          <aside className={`no-print rounded-3xl border p-4 lg:sticky lg:top-28 ${paper ? "border-slate-200 bg-white" : "glass"}`} aria-label="Table of contents">
-            <button className="flex w-full items-center justify-between font-mono text-xs uppercase tracking-widest lg:pointer-events-none"
-              onClick={() => setTocOpen((v) => !v)} aria-expanded={tocOpen} data-testid="toc-toggle">
-              <span className={accent}>Contents</span>
-              <ChevronDown size={15} className={`lg:hidden ${tocOpen ? "rotate-180" : ""}`} aria-hidden />
+
+        <article ref={articleRef} data-testid="article-sheet" className="mt-8 min-w-0">
+          <p className="font-mono text-[11px] tabular-nums text-muted">
+            {new Date(`${post.date}T00:00:00`).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
+            {" · "}{post.tags.join(" · ")}{" · "}{readingMinutes(post)} min read
+          </p>
+          <h1 className="mt-4 font-display text-[40px] leading-[1.12] sm:text-[48px]">{post.title}</h1>
+          <p className="mt-4 text-lg leading-[1.65] text-muted">{post.description}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-hairline py-3.5 text-sm">
+            <button data-testid="reading-toggle" onClick={toggleTheme} aria-pressed={theme === "light"} className="text-muted hover:text-ink">
+              {theme === "dark" ? "Paper Light" : "Graphite Dark"}
             </button>
-            <nav className={`mt-3 ${tocOpen ? "block" : "hidden"} lg:block`} aria-label="Article sections">{toc}</nav>
-          </aside>
+            <button data-testid="copy-link" onClick={async () => { await copyText(window.location.href); toast("Link copied to clipboard"); }}
+              className="inline-flex items-center gap-1.5 text-muted hover:text-ink">
+              <Link2 size={13} aria-hidden /> Copy Link
+            </button>
+          </div>
 
-          <article ref={articleRef} data-testid="article-sheet" className={`min-w-0 rounded-3xl border p-6 sm:p-10 ${sheet}`}>
-            <div className="flex flex-wrap gap-1.5">
-              {post.tags.map((t) => (
-                <span key={t} className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${paper ? "border-sky-800/40 text-sky-800" : "border-accent/30 text-accent"}`}>{t}</span>
-              ))}
-            </div>
-            <h1 className={`mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl ${paper ? "text-slate-900" : "text-ink"}`}>{post.title}</h1>
-            <p className={`mt-3 text-lg leading-relaxed ${body}`}>{post.description}</p>
-            <div className={`mt-6 flex flex-wrap items-center gap-2.5 border-y py-4 ${paper ? "border-slate-200" : "border-white/10"}`}>
-              <span className={`font-mono text-xs ${muted}`}>{readingMinutes(post)} min read · Field Notes</span>
-              <span className="flex-1" />
-              <button data-testid="reading-toggle" onClick={() => setMode(!paper)} aria-pressed={paper}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm ${paper ? "border-slate-400 text-slate-900 hover:bg-slate-100" : "border-white/15 text-slate-200 hover:bg-white/[0.07]"}`}>
-                {paper ? <Moon size={14} aria-hidden /> : <Sun size={14} aria-hidden />}
-                {paper ? "Glass Dark" : "Paper Light"}
-              </button>
-              <button data-testid="copy-link" onClick={async () => { await copyText(window.location.href); toast("Link copied to clipboard"); }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm ${paper ? "border-slate-400 text-slate-900 hover:bg-slate-100" : "border-white/15 text-slate-200 hover:bg-white/[0.07]"}`}>
-                <Link2 size={14} aria-hidden /> Copy Link
-              </button>
+          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_180px]">
+            <div className="min-w-0">
+              {post.blocks.map((b, i) => {
+                if (b.type === "h2") return (
+                  <h2 key={i} id={headingId(b.text)} className="mt-10 scroll-mt-10 font-display text-[28px] leading-tight">{b.text}</h2>
+                );
+                if (b.type === "p") return <p key={i} className="mt-4 leading-[1.65] text-muted [&>strong]:text-ink">{b.text}</p>;
+                if (b.type === "list") return (
+                  <ul key={i} className="mt-4 list-disc space-y-2.5 pl-5 leading-[1.65] text-muted">
+                    {b.items.map((it) => <li key={it.slice(0, 32)}>{it}</li>)}
+                  </ul>
+                );
+                return <CodeBlock key={i} lang={b.lang} code={b.code} />;
+              })}
             </div>
 
-            {post.blocks.map((b, i) => {
-              if (b.type === "h2") return (
-                <h2 key={i} id={headingId(b.text)} className={`mt-10 scroll-mt-32 text-2xl font-bold tracking-tight ${paper ? "text-slate-900" : "text-ink"}`}>{b.text}</h2>
-              );
-              if (b.type === "p") return <p key={i} className={`mt-4 leading-[1.85] ${body}`}>{b.text}</p>;
-              if (b.type === "list") return (
-                <ul key={i} className={`mt-4 list-disc space-y-2.5 pl-6 leading-[1.75] ${body}`}>
-                  {b.items.map((it) => <li key={it.slice(0, 32)}>{it}</li>)}
-                </ul>
-              );
-              return <CodeBlock key={i} lang={b.lang} code={b.code} paper={paper} />;
-            })}
+            {/* TOC: sticky desktop, glass sheet accordion mobile */}
+            <aside className="no-print order-first lg:sticky lg:top-16 lg:order-none" aria-label="Table of contents">
+              <div className="glass rounded-xl p-4 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+                <button className="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-muted lg:pointer-events-none"
+                  onClick={() => setTocOpen((v) => !v)} aria-expanded={tocOpen} data-testid="toc-toggle">
+                  Contents
+                  <ChevronDown size={14} className={`lg:hidden ${tocOpen ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                <nav className={`mt-3 ${tocOpen ? "block" : "hidden"} lg:block`} aria-label="Article sections">{toc}</nav>
+              </div>
+            </aside>
+          </div>
 
-            <nav aria-label="More Field Notes" className={`mt-14 grid gap-4 border-t pt-8 sm:grid-cols-2 ${paper ? "border-slate-200" : "border-white/10"}`}>
-              {prev ? (
-                <Link href={`/writing/${prev.slug}`} className={`rounded-2xl border p-5 ${paper ? "border-slate-300 hover:bg-slate-50" : "border-white/10 hover:bg-white/[0.05]"}`}>
-                  <span className={`inline-flex items-center gap-1 font-mono text-xs ${muted}`}><ArrowLeft size={13} aria-hidden /> Previous Note</span>
-                  <span className={`mt-2 block font-semibold leading-snug ${paper ? "text-slate-900" : "text-ink"}`}>{prev.title}</span>
-                </Link>
-              ) : <span />}
-              {next && (
-                <Link href={`/writing/${next.slug}`} className={`rounded-2xl border p-5 text-right ${paper ? "border-slate-300 hover:bg-slate-50" : "border-white/10 hover:bg-white/[0.05]"}`}>
-                  <span className={`inline-flex items-center gap-1 font-mono text-xs ${muted}`}>Next Note <ArrowRight size={13} aria-hidden /></span>
-                  <span className={`mt-2 block font-semibold leading-snug ${paper ? "text-slate-900" : "text-ink"}`}>{next.title}</span>
-                </Link>
-              )}
-            </nav>
-          </article>
-        </div>
+          <nav aria-label="More Field Notes" className="mt-16 grid gap-6 border-t border-hairline pt-8 sm:grid-cols-2">
+            {prev ? (
+              <Link href={`/writing/${prev.slug}`} className="group">
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"><ArrowLeft size={12} aria-hidden /> Previous Note</span>
+                <span className="mt-2 block font-display text-[21px] leading-snug group-hover:underline group-hover:underline-offset-4">{prev.title}</span>
+              </Link>
+            ) : <span />}
+            {next && (
+              <Link href={`/writing/${next.slug}`} className="group text-right">
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Next Note <ArrowRight size={12} aria-hidden /></span>
+                <span className="mt-2 block font-display text-[21px] leading-snug group-hover:underline group-hover:underline-offset-4">{next.title}</span>
+              </Link>
+            )}
+          </nav>
+        </article>
       </main>
     </>
   );

@@ -2,9 +2,10 @@ import type { Post } from "./types";
 
 export const post: Post = {
   slug: "pacecheck-pre-edit-linter",
-  title: "Pre-Edit Video Linting vs. Editing: PaceCheck V1 Architecture",
+  title: "Why PaceCheck Is a Video Linter, Not an Editor",
   description:
     "PaceCheck is deliberately not a video editor. It is a structural linter for talking-head Shorts that flags pacing problems before the edit begins.",
+  date: "2026-12-30",
   tags: ["Architecture", "Product"],
   blocks: [
     { type: "h2", text: "Lint first, edit second" },

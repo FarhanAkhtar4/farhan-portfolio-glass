@@ -5,6 +5,7 @@ export const post: Post = {
   title: "Why I Built Fail-Closed SQL Guardrails in Twiggy Genie",
   description:
     "An MCP food-ordering agent where allergen and diet safety lives in SQL predicates, not in the prompt — and where unknown data is excluded, never assumed safe.",
+  date: "2026-12-30",
   tags: ["AI Agents", "Backend", "MCP"],
   blocks: [
     { type: "h2", text: "The problem with prompt-level safety" },

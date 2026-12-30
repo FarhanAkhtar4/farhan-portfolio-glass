@@ -14,7 +14,7 @@ export const viewport: Viewport = { themeColor: "#0B0B09", width: "device-width"
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: `FARHAN.OS — ${profile.name} · ML Systems Engineer`, template: "%s · FARHAN.OS" },
-  description: "FARHAN.OS v5.0 $100M Edition — an interactive portfolio OS by Farhan Akhtar Makandar, ML Systems Engineer in Bengaluru. Voice commands, code lab, SQL guardrails, desktop apps, quests, boss fights. Twiggy Genie (Live, 91/91 tests), ClipForge AI (Live v0.1), AgentOS, PaceCheck.",
+  description: "FARHAN.OS v6.0 Billion Edition — an interactive portfolio OS by Farhan Akhtar Makandar, ML Systems Engineer in Bengaluru. Voice commands, code lab, SQL guardrails, desktop apps, quests, boss fights. Twiggy Genie (Live, 91/91 tests), ClipForge AI (Live v0.1), AgentOS, PaceCheck.",
   keywords: ["AI/ML Engineer", "ML Systems Engineer", "Python", "FastAPI", "Next.js", "Agentic AI", "RAG", "MCP", "Transformers", "PyTorch", "Bengaluru", "Farhan Akhtar Makandar"],
   authors: [{ name: profile.name, url: profile.links.github }],
   creator: profile.name,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { title: "FARHAN.OS — Farhan Akhtar Makandar", description: "Don't read this portfolio. Interrogate it. Voice, code lab, SQL guardrails, desktop OS, boss fights — by an ML Systems Engineer in Bengaluru.",
     url: SITE, siteName: "FARHAN.OS", type: "website", locale: "en_IN",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "FARHAN.OS v5.0 — Farhan Akhtar Makandar, ML Systems Engineer" }] },
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "FARHAN.OS v6.0 — Farhan Akhtar Makandar, ML Systems Engineer" }] },
   twitter: { card: "summary_large_image", title: "FARHAN.OS — Farhan Akhtar Makandar",
     description: "An interactive portfolio OS: voice commands, code lab, guardrail SQL, desktop apps, quests. ML Systems Engineer, Bengaluru.",
     images: ["/og.png"] },

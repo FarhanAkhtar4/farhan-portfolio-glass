@@ -5,8 +5,9 @@ import { X } from "lucide-react";
 import { copyText } from "../shared";
 const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#D6FF4B]";
 const btn = "inline-flex items-center gap-2 rounded-full bg-[#D6FF4B] px-5 py-2.5 font-semibold text-black transition hover:scale-105 active:scale-95";
-/* ================= Changelog / $100M Edition ================= */
+/* ================= Changelog / Billion Edition ================= */
 const CHANGELOG: [string, string][] = [
+  ["v6.0 — Billion Edition", "Cinematic intro film · AI avatar with voice · visitor globe · real in-browser neural training · RAG simulator with citations · multi-agent city · portfolio stock ticker (simulation) · time capsule · accessibility suite + ? shortcuts · EN/Hindi/Kannada/Urdu i18n."],
   ["v5.0 — $100M Edition", "Voice Command Center · Live Code Lab · SQL Guardrail Lab · Desktop mini-apps (Paint/Minesweeper/Calculator/Notes) · cross-tab portal sync · PWA offline + install · QR portal · Neural Style canvas · Endless Debug + leaderboard · haptics · a11y/perf/SEO polish · in-universe 404."],
   ["v4.x — Reality optional", "Quest/XP · Interview Boss Fight · generative lo-fi · ASCII hero · RPG resume · guestbook · speed-run · reality-bend · portals · clone arena · agent sandbox · universe star map · secret lore."],
   ["v3.x — The Lab", "Physics playground · Recruiter/Hacker/Creator modes · Debug the Agent · Time Machine · live GitHub Pulse · neural sphere · share cards."],
@@ -24,7 +25,7 @@ export function ChangelogButton() {
     <>
       <button onClick={() => setOpen(true)} data-testid="changelog-open"
         className="rounded-full border border-[#D6FF4B]/60 bg-[#D6FF4B]/10 px-4 py-2 font-mono text-[12px] font-semibold text-[#D6FF4B] transition hover:bg-[#D6FF4B] hover:text-black">
-        FARHAN.OS v5.0 · $100M Edition — changelog
+        FARHAN.OS v6.0 · Billion Edition — changelog
       </button>
       <AnimatePresence>
         {open && (
@@ -37,8 +38,8 @@ export function ChangelogButton() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className={kicker}>Changelog</p>
-                  <h3 className="mt-1.5 text-3xl font-bold tracking-tight text-white">FARHAN.OS <span className="text-[#D6FF4B]">v5.0</span></h3>
-                  <p className="font-display text-lg italic text-white/60">the $100M Edition — imagine the budget, ship the satisfaction.</p>
+                  <h3 className="mt-1.5 text-3xl font-bold tracking-tight text-white">FARHAN.OS <span className="text-[#D6FF4B]">v6.0</span></h3>
+                  <p className="font-display text-lg italic text-white/60">the Billion Edition — budget: unlimited. Satisfaction: shipped.</p>
                 </div>
                 <button onClick={() => setOpen(false)} data-testid="changelog-close" aria-label="Close changelog"
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]"><X size={17} aria-hidden /></button>
@@ -51,7 +52,7 @@ export function ChangelogButton() {
                   </div>
                 ))}
               </div>
-              <button onClick={async () => { await copyText("FARHAN.OS v5.0 $100M Edition — voice commands, code lab, SQL guardrails, desktop OS, PWA, endless boss. farhan-portfolio-glass.vercel.app"); }}
+              <button onClick={async () => { await copyText("FARHAN.OS v6.0 Billion Edition — cinematic film, AI avatar, neural training, RAG, agent city, stock ticker, time capsule, 4 languages. farhan-portfolio-glass.vercel.app"); }}
                 className={`${btn} mt-7`}>Copy release notes</button>
             </motion.div>
           </motion.div>

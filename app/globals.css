@@ -97,3 +97,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ===== Round 6 accessibility suite ===== */
+html.a11y-dyslexia body { letter-spacing: 0.06em; word-spacing: 0.14em; line-height: 1.85; }
+html.a11y-dyslexia p, html.a11y-dyslexia li { line-height: 1.9 !important; }
+html.a11y-large { font-size: 118%; }
+html.a11y-contrast .os-root { filter: contrast(1.22) brightness(1.06); }
+html.a11y-contrast .os-root p, html.a11y-contrast .os-root li, html.a11y-contrast .os-root span { color: #fff; }
+html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

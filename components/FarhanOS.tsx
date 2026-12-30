@@ -15,6 +15,14 @@ import { QuestSystem, Round4Section } from "./os/Round4";
 import { Round5Section } from "./os/Round5";
 import dynamic from "next/dynamic";
 import { ChangelogButton } from "./os/Changelog";
+const Round6Section = dynamic(() => import("./os/Round6").then((m) => m.Round6Section), {
+  ssr: false,
+  loading: () => (
+    <div className="grid gap-6 xl:grid-cols-2" aria-label="Loading Round 6 billion-dollar labs" aria-busy="true">
+      {[0,1,2,3].map((i) => <div key={i} className="h-[340px] animate-pulse rounded-[28px] border border-white/10 bg-white/[0.04]" />)}
+    </div>
+  ),
+});
 const BeyondSection = dynamic(() => import("./os/Beyond").then((m) => m.BeyondSection), {
   ssr: false,
   loading: () => (
@@ -375,6 +383,16 @@ export default function FarhanOS() {
         <div className="mt-10"><BeyondSection /></div>
       </section>
 
+      {/* ROUND 6 — BILLION EDITION */}
+      <section id="round6" className="chaos mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-10">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">Round 6 — Billion Edition 💰</p>
+          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl">A billion-dollar <span className="font-display font-normal italic">operating system</span></h2>
+          <p className="mt-3 max-w-2xl text-white/60">Cinematic film, talking avatar, spinning globe, a neural net training live, RAG retrieval, an agent city, a stock exchange, a time capsule — in four languages, accessible to everyone.</p>
+        </Reveal>
+        <div className="mt-10"><Round6Section /></div>
+      </section>
+
       {/* UNIVERSE */}
       <section id="universe" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-10">
         <Reveal>
@@ -534,7 +552,7 @@ export default function FarhanOS() {
             </div>
             <div className="mt-12 flex justify-center"><ChangelogButton /></div>
             <p className="mt-10 flex flex-wrap justify-between gap-2 border-t border-white/10 pt-6 font-mono text-[11px] tabular-nums text-white/40">
-              <span>© {new Date().getFullYear()} {profile.name} · FARHAN.OS v5.0 $100M Edition</span>
+              <span>© {new Date().getFullYear()} {profile.name} · FARHAN.OS v6.0 Billion Edition</span>
               <span>Bengaluru, Karnataka, India · Press ⌘K anywhere</span>
             </p>
           </Reveal>

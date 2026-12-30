@@ -39,6 +39,7 @@ export type Project = {
   featured?: boolean;
   summary: string;
   stack: string[];
+  tags: string[];
   links?: { label: string; href: string }[];
   architecture: string[];
 };
@@ -46,6 +47,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "twiggy-genie",
+    tags: ["AI Agents", "Backend", "MCP"],
     name: "Twiggy Genie",
     badge: "Live · AccioJob India AI Open R2",
     live: true,
@@ -66,6 +68,7 @@ export const projects: Project[] = [
   },
   {
     id: "agentos",
+    tags: ["AI Agents", "Backend"],
     name: "AgentOS",
     badge: "Featured",
     summary: "Multi-agent SaaS platform featuring 5 workflow modules and 12 REST APIs.",
@@ -77,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     id: "clipforge",
+    tags: ["Architecture", "Backend", "Media"],
     name: "ClipForge AI",
     badge: "Live · v0.1",
     live: true,
@@ -91,6 +95,7 @@ export const projects: Project[] = [
   },
   {
     id: "pacecheck",
+    tags: ["Architecture", "Product"],
     name: "PaceCheck",
     badge: "V1 Architecture",
     summary:

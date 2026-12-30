@@ -105,6 +105,48 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   const copyEmail = async () => { await copyText(profile.email); toast("Email copied to clipboard"); };
 
+  // Lenis smooth scroll (skipped for reduced motion)
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0; let lenis: { raf: (t: number) => void; destroy: () => void } | null = null;
+    import("lenis").then(({ default: Lenis }) => {
+      lenis = new Lenis({ lerp: 0.09, anchors: true });
+      const loop = (t: number) => { lenis?.raf(t); raf = requestAnimationFrame(loop); };
+      raf = requestAnimationFrame(loop);
+    }).catch(() => {});
+    return () => { cancelAnimationFrame(raf); lenis?.destroy(); };
+  }, []);
+
+  if (pathname === "/") {
+    return (
+      <Ctx.Provider value={{ openProject, toast, theme, toggleTheme }}>
+        <Toast msg={toastMsg} />
+        <Drawer project={drawer} onClose={() => setDrawer(null)} />
+        {palette && <Palette actions={actions} onClose={() => setPalette(false)} />}
+        <header className="no-print fixed inset-x-0 top-0 z-[60]">
+          <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
+            <Link href="/" aria-label="Farhan Akhtar Makandar — home"
+              className="rounded-full border border-white/15 bg-black/45 px-4 py-2 font-display text-lg italic text-[#F4F3EC] backdrop-blur-xl">
+              Farhan<span className="text-[#D6FF4B]">✳</span>
+            </Link>
+            <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/45 p-1.5 text-sm text-white/75 backdrop-blur-xl md:flex">
+              {[["Work", "/#work"], ["Writing", "/writing"], ["Experience", "/#experience"], ["Resume", "/resume"]].map(([l, h]) => (
+                <Link key={l} href={h} className="rounded-full px-3.5 py-1.5 transition hover:bg-white/10 hover:text-white">{l}</Link>
+              ))}
+            </nav>
+            <div className="flex items-center gap-2">
+              <button onClick={() => setPalette(true)} aria-label="Open command palette (Command K)"
+                className="rounded-full border border-white/15 bg-black/45 px-4 py-2 font-mono text-xs text-white/80 backdrop-blur-xl transition hover:border-[#D6FF4B] hover:text-[#D6FF4B]">⌘K</button>
+              <a href={profile.resumePath} download="Farhan_Akhtar_Makandar_Resume.pdf"
+                className="rounded-full bg-[#D6FF4B] px-4 py-2 text-sm font-semibold text-black transition hover:scale-[1.04]">PDF ↓</a>
+            </div>
+          </div>
+        </header>
+        {children}
+      </Ctx.Provider>
+    );
+  }
+
   return (
     <Ctx.Provider value={{ openProject, toast, theme, toggleTheme }}>
       <Toast msg={toastMsg} />

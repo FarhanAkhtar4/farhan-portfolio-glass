@@ -1,5 +1,5 @@
-import Portfolio from "@/components/Portfolio";
+import InteractiveHome from "@/components/InteractiveHome";
 
 export default function Page() {
-  return <Portfolio />;
+  return <InteractiveHome />;
 }

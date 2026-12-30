@@ -1,5 +1,5 @@
-import InteractiveHome from "@/components/InteractiveHome";
+import FarhanOS from "@/components/FarhanOS";
 
 export default function Page() {
-  return <InteractiveHome />;
+  return <FarhanOS />;
 }

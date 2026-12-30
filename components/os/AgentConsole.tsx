@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Bot, Download, Mail, Send, Sparkles, TerminalSquare, Waypoints, ArrowUpRight } from "lucide-react";
+import { Bot, Download, Mail, Mic, Send, Sparkles, TerminalSquare, Volume2, VolumeX, Waypoints, ArrowUpRight } from "lucide-react";
 import { profile, projects } from "@/data/portfolio";
 import { universe, certs } from "@/data/universe";
 import { copyText } from "../shared";
@@ -80,6 +80,36 @@ export default function AgentConsole() {
   const [msgs, setMsgs] = useState<Msg[]>([{ role: "agent", text: "System online. I'm Farhan's portfolio agent — ask me anything, or tap a prompt. Every answer is retrieved from his real work." }]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
+  const [speak, setSpeak] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceIn, setVoiceIn] = useState(false);
+  useEffect(() => {
+    const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
+    setVoiceIn(!!(w.SpeechRecognition || w.webkitSpeechRecognition));
+  }, []);
+  const speakText = (text: string) => {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 1.04;
+      window.speechSynthesis.speak(u);
+    } catch { /* speech unavailable */ }
+  };
+  const listen = () => {
+    const w = window as unknown as {
+      SpeechRecognition?: new () => { lang: string; interimResults: boolean; onresult: ((e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; start: () => void };
+      webkitSpeechRecognition?: new () => { lang: string; interimResults: boolean; onresult: ((e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; start: () => void };
+    };
+    const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!Ctor) return;
+    const rec = new Ctor();
+    rec.lang = "en-IN"; rec.interimResults = false;
+    setListening(true);
+    rec.onresult = (e) => { const t = e.results[0][0].transcript; setListening(false); ask(t); };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    try { rec.start(); } catch { setListening(false); }
+  };
   const scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }, [msgs, reduce]);
 
@@ -88,6 +118,7 @@ export default function AgentConsole() {
     const full = answerFor(q);
     setMsgs((m) => [...m, { role: "user", text: q }, { role: "agent", text: "" }]);
     setInput("");
+    if (speak) speakText(full.text);
     if (reduce) { setMsgs((m) => [...m.slice(0, -1), full]); return; }
     setStreaming(true);
     let i = 0;
@@ -209,6 +240,17 @@ export default function AgentConsole() {
               <input value={input} onChange={(e) => setInput(e.target.value)} data-testid="agent-input"
                 placeholder="Ask about projects, skills, experience…" aria-label="Ask Farhan's agent"
                 className="min-w-0 flex-1 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#D6FF4B]/60 focus:outline-none" />
+              {voiceIn && (
+                <button type="button" onClick={listen} data-testid="agent-mic" aria-label="Ask by voice" aria-pressed={listening}
+                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition hover:scale-105 active:scale-95 ${listening ? "animate-pulse border-red-400 bg-red-400/20 text-red-300" : "border-white/20 text-white/75 hover:border-[#D6FF4B] hover:text-[#D6FF4B]"}`}>
+                  <Mic size={16} aria-hidden />
+                </button>
+              )}
+              <button type="button" data-testid="agent-speak-toggle" aria-pressed={speak} aria-label="Toggle spoken answers"
+                onClick={() => { const next = !speak; setSpeak(next); if (!next) { try { window.speechSynthesis.cancel(); } catch { /* noop */ } } }}
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition hover:scale-105 active:scale-95 ${speak ? "border-[#D6FF4B] bg-[#D6FF4B]/15 text-[#D6FF4B]" : "border-white/20 text-white/75 hover:border-[#D6FF4B] hover:text-[#D6FF4B]"}`}>
+                {speak ? <Volume2 size={16} aria-hidden /> : <VolumeX size={16} aria-hidden />}
+              </button>
               <button type="submit" aria-label="Send" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D6FF4B] text-black transition hover:scale-105 active:scale-95"><Send size={16} aria-hidden /></button>
             </form>
             <p className="px-4 pb-3 font-mono text-[10px] text-white/35">Interactive portfolio agent — client-side retrieval over verified data. Not a hosted LLM.</p>

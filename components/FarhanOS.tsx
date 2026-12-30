@@ -9,6 +9,7 @@ import { posts, readingMinutes } from "@/content/posts";
 import { TwiggyWalkthrough, copyText } from "./shared";
 import { useShell } from "./SiteShell";
 import AgentConsole from "./os/AgentConsole";
+import { AgentTrace, CrazyFX, FluidShader, GuardrailPlayground, HorizontalShowcase, Scramble, Skew, TiltCard } from "./os/Crazy";
 
 function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -155,11 +156,11 @@ export default function FarhanOS() {
 
   return (
     <div className="relative overflow-x-clip bg-[#0B0B09] text-[#EDECE8]">
-      <Boot /><CursorRing />
+      <Boot /><CursorRing /><CrazyFX openProject={openProject} />
 
       {/* HERO — agent console */}
       <section ref={heroRef} id="index" className="relative overflow-hidden px-5 pb-20 pt-28 sm:px-10">
-        <ParticleCanvas />
+        <FluidShader /><ParticleCanvas />
         <div aria-hidden className="absolute -left-40 top-1/4 h-[480px] w-[480px] rounded-full bg-[#D6FF4B]/[0.07] blur-[120px]" />
         <div aria-hidden className="absolute -right-40 bottom-0 h-[420px] w-[420px] rounded-full bg-[#FF7A29]/[0.06] blur-[120px]" />
         <motion.div style={{ opacity: fade }} className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
@@ -237,14 +238,15 @@ export default function FarhanOS() {
       <section id="work" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-8 pt-10 sm:px-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">01 — Flagships, live now</p>
-          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl">Systems in <span className="font-display font-normal italic text-[#D6FF4B]">production</span></h2>
+          <Skew><h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl"><Scramble text="SYSTEMS IN" /> <span className="font-display font-normal italic text-[#D6FF4B]">production</span></h2></Skew>
         </Reveal>
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {projects.map((p, i) => {
             const art = CARD_ART[p.id] ?? CARD_ART.agentos;
             return (
-              <Reveal key={p.id} delay={(i % 2) * 0.08}>
-                <article className="group relative overflow-hidden rounded-[28px] border border-white/10 transition-transform duration-300 hover:-translate-y-1.5" style={{ background: art.grad }}>
+              <Reveal key={p.id} delay={(i % 2) * 0.08} className="h-full">
+                <TiltCard className="h-full">
+                <article className="group relative h-full overflow-hidden rounded-[28px] border border-white/10" style={{ background: art.grad }}>
                   <div aria-hidden className="absolute -right-4 top-6 select-none text-[110px] leading-none opacity-25 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">{art.glyph}</div>
                   <div className="relative flex min-h-[340px] flex-col p-7 sm:p-9">
                     <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
@@ -269,6 +271,7 @@ export default function FarhanOS() {
                     </div>
                   </div>
                 </article>
+                </TiltCard>
               </Reveal>
             );
           })}
@@ -283,11 +286,26 @@ export default function FarhanOS() {
         </Reveal>
       </section>
 
+      {/* HORIZONTAL REEL */}
+      <HorizontalShowcase openProject={openProject} />
+
+      {/* AGENT TRACE + GUARDRAIL PLAYGROUND */}
+      <section id="lab" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-10">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">The Lab — touch the systems</p>
+          <Skew><h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl"><Scramble text="RUN IT." /> <span className="font-display font-normal italic">Break it. It holds.</span></h2></Skew>
+        </Reveal>
+        <div className="mt-10 grid gap-6 xl:grid-cols-2">
+          <Reveal><AgentTrace /></Reveal>
+          <Reveal delay={0.08}><GuardrailPlayground /></Reveal>
+        </div>
+      </section>
+
       {/* UNIVERSE */}
       <section id="universe" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6FF4B]">02 — Project Universe</p>
-          <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl">13+ builds. <span className="font-display font-normal italic">One orbit.</span></h2>
+          <Skew><h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl"><Scramble text="13+ BUILDS." /> <span className="font-display font-normal italic">One orbit.</span></h2></Skew>
           <p className="mt-4 max-w-2xl text-white/60">From seismic prediction with Temporal Fusion Transformers to multi-agent SaaS platforms — each project solves a real problem with production-grade architecture.</p>
         </Reveal>
         <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">

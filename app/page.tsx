@@ -1,5 +1,2 @@
-import FarhanOS from "@/components/FarhanOS";
-
-export default function Page() {
-  return <FarhanOS />;
-}
+import EgorHome from "@/components/egor/EgorHome";
+export default function Page() { return <EgorHome />; }

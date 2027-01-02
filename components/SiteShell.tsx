@@ -6,7 +6,6 @@ import { ArrowRight, Search } from "lucide-react";
 import { profile, projects, type Project } from "@/data/portfolio";
 import { posts } from "@/content/posts";
 import { Drawer, Toast, copyText } from "./shared";
-import { LiquidHeader } from "./liquid/LiquidGlass";
 
 type Theme = "dark" | "light";
 type ShellCtx = { openProject: (p: Project) => void; toast: (m: string) => void; theme: Theme; toggleTheme: () => void };
@@ -124,7 +123,6 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         <Toast msg={toastMsg} />
         <Drawer project={drawer} onClose={() => setDrawer(null)} />
         {palette && <Palette actions={actions} onClose={() => setPalette(false)} />}
-        <LiquidHeader active={active} actions={actions} />
         {children}
       </Ctx.Provider>
     );

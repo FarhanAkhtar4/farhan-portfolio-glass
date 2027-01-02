@@ -11,6 +11,7 @@ const CASES = [
   { name: "AgentOS", desc: "Multi-agent platform — 5 workflow modules behind 12 REST APIs.", year: "2026", badge: "Featured", href: profile.links.github, color: "#b97a12", glow: "rgba(233,163,25,.4)", wide: false, glyph: "⬡" },
   { name: "PaceCheck", desc: "Pre-edit structural linter for talking-head Shorts. Silence & static flags → JSON / Premiere XML.", year: "2026", badge: "V1 Architecture", href: "/writing", color: "#155e9c", glow: "rgba(56,150,255,.4)", wide: true, glyph: "≋" },
   { name: "Book2Buy", desc: "Travel + commerce frontend (Next.js) built with a collaborator owning the backend.", year: "2026", badge: "In progress", href: "https://book2buy-web.vercel.app", color: "#9c2b4e", glow: "rgba(244,114,182,.35)", wide: false, glyph: "✈" },
+  { name: "DiagnoLink", desc: "Clinic dashboard — production deployment on Railway, actively in progress.", year: "2027", badge: "In progress", href: "https://clinic-dashboard-production-b632a3e9.up.railway.app/", color: "#0e7490", glow: "rgba(34,211,238,.4)", wide: true, glyph: "✚" },
   { name: "Grounded or Not", desc: "Deterministic checker: verdicts each AI claim against a policy. 16 tests, stdlib only.", year: "2027", badge: "Open source", href: "https://github.com/FarhanAkhtar4/grounded-or-not", color: "#2e7d32", glow: "rgba(74,222,128,.35)", wide: false, glyph: "✓" },
 ];
 

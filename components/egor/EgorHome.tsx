@@ -150,46 +150,6 @@ function GitHub() {
   </section>;
 }
 
-function CheckerDemo() {
-  const [ans, setAns] = useState("Final-sale items and gift cards are refundable and can be returned.");
-  const [out, setOut] = useState("");
-  const run = () => {
-    const a = ans.toLowerCase();
-    const neg = /non-refundable|cannot|never|not /.test(a);
-    const contra = (a.includes("refundable") && !neg) || /\b60 days\b/.test(a);
-    const supported = a.includes("30 days") || a.includes("non-refundable");
-    setOut(contra ? "CONTRADICTED — policy says final-sale items & gift cards are non-refundable."
-      : supported ? "SUPPORTED — matches the reference policy."
-      : "UNSUPPORTED — not backed by the reference policy. (Toy demo; full checker on GitHub.)");
-  };
-  return <div className="egor-demo">
-    <label htmlFor="chk">Try the grounded checker</label>
-    <textarea id="chk" value={ans} onChange={e => setAns(e.target.value)} rows={3} />
-    <button className="egor-btn" onClick={run}>Check claim</button>
-    {out && <p role="status" className="egor-verdict">{out}</p>}
-  </div>;
-}
-
-function OrbitToy() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const cv = ref.current; if (!cv) return;
-    const ctx = cv.getContext("2d"); if (!ctx) return;
-    let raf = 0, t = 0;
-    const draw = () => { t += .008; const { width: w, height: h } = cv;
-      ctx.clearRect(0, 0, w, h);
-      for (let ring = 1; ring <= 3; ring++) { ctx.beginPath();
-        ctx.ellipse(w / 2, h / 2, ring * 34, ring * 13, -.4, 0, 7);
-        ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.stroke();
-        for (let i = 0; i < ring * 4; i++) { const a = t * (1.4 - ring * .3) + i * 6.28 / (ring * 4);
-          ctx.beginPath(); ctx.arc(w / 2 + Math.cos(a) * ring * 34 * .92, h / 2 + Math.sin(a) * ring * 13, 2.4, 0, 7);
-          ctx.fillStyle = "#fff"; ctx.fill(); } }
-      raf = requestAnimationFrame(draw); };
-    draw(); return () => cancelAnimationFrame(raf);
-  }, []);
-  return <canvas ref={ref} width={260} height={150} className="egor-orbit" aria-label="Orbiting particle toy" />;
-}
-
 export default function EgorHome() {
   const [hover, setHover] = useState<number | null>(null);
   const [openExp, setOpenExp] = useState(0);
@@ -283,21 +243,6 @@ export default function EgorHome() {
       </div>)}
     </section>
 
-    <section className="egor-sec">
-      <p className="egor-idx">05 — Experiments</p>
-      <div className="egor-expgrid">
-        <article className="egor-exp"><h3>Grounded checker, live</h3><CheckerDemo />
-          <a className="egor-open" href="https://github.com/FarhanAkhtar4/grounded-or-not" target="_blank" rel="noreferrer">Open ↗</a></article>
-        <article className="egor-exp"><h3>Orbit toy</h3><OrbitToy />
-          <p className="egor-muted">Canvas particles — the playground corner.</p></article>
-        <article className="egor-exp"><h3>CurioVoid</h3>
-          <p className="egor-muted">Original AI facts & mysteries Shorts — “One mystery. Every day.”</p>
-          <a className="egor-open" href="https://www.youtube.com/@CurioVoidShorts" target="_blank" rel="noreferrer">Open ↗</a></article>
-        <article className="egor-exp"><h3>Field Notes</h3>
-          <p className="egor-muted">Writing on agent guardrails, hybrid clipping, and video linting.</p>
-          <Link className="egor-open" href="/writing">Open ↗</Link></article>
-      </div>
-    </section>
 
     <footer className="egor-footer">
       <div className="egor-foot-obj" aria-hidden>◉</div>

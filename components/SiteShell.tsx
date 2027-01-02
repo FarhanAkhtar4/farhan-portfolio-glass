@@ -6,6 +6,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { profile, projects, type Project } from "@/data/portfolio";
 import { posts } from "@/content/posts";
 import { Drawer, Toast, copyText } from "./shared";
+import { LiquidHeader } from "./liquid/LiquidGlass";
 
 type Theme = "dark" | "light";
 type ShellCtx = { openProject: (p: Project) => void; toast: (m: string) => void; theme: Theme; toggleTheme: () => void };
@@ -58,7 +59,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((v) => !v); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && window.location.pathname !== "/") { e.preventDefault(); setPalette((v) => !v); }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -123,25 +124,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         <Toast msg={toastMsg} />
         <Drawer project={drawer} onClose={() => setDrawer(null)} />
         {palette && <Palette actions={actions} onClose={() => setPalette(false)} />}
-        <header className="no-print fixed inset-x-0 top-0 z-[60]">
-          <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
-            <Link href="/" aria-label="Farhan Akhtar Makandar — home"
-              className="rounded-md border border-white/15 bg-[#0A0F1E]/85 px-4 py-2 font-display text-lg italic text-[#F2EFE6] backdrop-blur">
-              Farhan<span className="text-[#E0A93E]">.</span>
-            </Link>
-            <nav aria-label="Primary" className="hidden items-center gap-1 rounded-md border border-white/15 bg-[#0A0F1E]/85 p-1.5 text-sm text-white/75 backdrop-blur md:flex">
-              {[["Work", "/#work"], ["Writing", "/writing"], ["Experience", "/#experience"], ["Resume", "/resume"]].map(([l, h]) => (
-                <Link key={l} href={h} className="rounded px-3.5 py-1.5 transition hover:bg-white/10 hover:text-white">{l}</Link>
-              ))}
-            </nav>
-            <div className="flex items-center gap-2">
-              <button onClick={() => setPalette(true)} aria-label="Open command palette (Command K)"
-                className="rounded-md border border-white/15 bg-[#0A0F1E]/85 px-4 py-2 font-mono text-xs text-white/75 backdrop-blur transition hover:border-[#E0A93E] hover:text-white">⌘K</button>
-              <a href={profile.resumePath} download="Farhan_Akhtar_Makandar_Resume.pdf"
-                className="rounded-md bg-[#E0A93E] px-4 py-2 text-sm font-semibold text-[#0A0F1E] transition hover:bg-[#EFC26B]">PDF ↓</a>
-            </div>
-          </div>
-        </header>
+        <LiquidHeader active={active} actions={actions} />
         {children}
       </Ctx.Provider>
     );

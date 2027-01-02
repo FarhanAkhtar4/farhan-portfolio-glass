@@ -9,7 +9,8 @@ import { posts, readingMinutes } from "@/content/posts";
 import { TwiggyWalkthrough, copyText } from "./shared";
 import { useShell } from "./SiteShell";
 import AgentConsole from "./os/AgentConsole";
-import { AgentTrace, CrazyFX, FluidShader, GuardrailPlayground, HorizontalShowcase, Scramble, Skew, TiltCard } from "./os/Crazy";
+import { AgentTrace, CrazyFX, FluidShader, GuardrailPlayground, Scramble, Skew, TiltCard } from "./os/Crazy";
+import { HoldToCopyEmail, MomentumRail } from "./liquid/LiquidGlass";
 import { ModeSwitcher, Greeting, PhysicsPlayground, DebugGame, TimeMachine, GitHubPulse, NeuralSphere, ShareCard, type OsMode } from "./os/Round3";
 import { QuestSystem, Round4Section } from "./os/Round4";
 import { Round5Section } from "./os/Round5";
@@ -222,6 +223,7 @@ export default function FarhanOS() {
                 <a href={profile.links.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-[#E0A93E] hover:underline"><Github size={16} aria-hidden /> GitHub</a>
                 <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-[#E0A93E] hover:underline"><Linkedin size={16} aria-hidden /> LinkedIn</a>
                 <button onClick={copyEmail} className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-[#E0A93E] hover:underline"><Mail size={16} aria-hidden /> {profile.email}</button>
+                <HoldToCopyEmail />
               </p>
             </motion.div>
           </div>
@@ -316,7 +318,7 @@ export default function FarhanOS() {
       </section>
 
       {/* HORIZONTAL REEL */}
-      <HorizontalShowcase openProject={openProject} />
+      <MomentumRail openProject={openProject} />
 
       {/* UNIVERSE */}
       <section id="universe" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-10">

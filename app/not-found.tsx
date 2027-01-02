@@ -5,12 +5,12 @@ export const metadata: Metadata = { title: "404 — Sector not found · FARHAN.O
 
 export default function NotFound() {
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#0A0F1E] px-5 py-24 text-center text-[#EDECE8]">
-      <div aria-hidden className="absolute left-1/2 top-1/3 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#E0A93E]/[0.09] blur-[130px]" />
+    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#07332F] px-5 py-24 text-center text-[#F7EFDC]">
+      <div aria-hidden className="absolute left-1/2 top-1/3 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#0E5A52]/[0.09] blur-[130px]" />
       <div className="relative max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#E0A93E]">farhan.os · kernel panic (friendly)</p>
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#0E5A52]">farhan.os · kernel panic (friendly)</p>
         <h1 className="mt-5 text-[26vw] font-bold leading-none tracking-[-0.04em] sm:text-[180px]">
-          4<span className="text-[#E0A93E]">0</span>4
+          4<span className="text-[#0E5A52]">0</span>4
         </h1>
         <p className="font-display text-3xl italic text-white/85">This sector of the universe doesn&apos;t exist.</p>
         <p className="mx-auto mt-4 max-w-md leading-[1.75] text-white/60">
@@ -18,13 +18,13 @@ export default function NotFound() {
           The real systems — Twiggy Genie, ClipForge, AgentOS — are one portal away.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link href="/" className="inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-7 py-3.5 font-semibold text-black transition hover:scale-105 active:scale-95">
+          <Link href="/" className="inline-flex items-center gap-2 rounded-full bg-[#E9A319] px-7 py-3.5 font-semibold text-black transition hover:scale-105 active:scale-95">
             🌀 Portal home
           </Link>
-          <Link href="/writing" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-medium transition hover:border-[#E0A93E] hover:text-[#E0A93E]">
+          <Link href="/writing" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-medium transition hover:border-[#0E5A52] hover:text-[#0E5A52]">
             Field Notes
           </Link>
-          <Link href="/resume" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-medium transition hover:border-[#E0A93E] hover:text-[#E0A93E]">
+          <Link href="/resume" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-medium transition hover:border-[#0E5A52] hover:text-[#0E5A52]">
             Resume
           </Link>
         </div>

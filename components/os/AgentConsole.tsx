@@ -191,16 +191,16 @@ export default function AgentConsole() {
   ];
 
   return (
-    <div className="relative overflow-hidden rounded-[26px] border border-white/12 bg-black/55 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+    <div className="relative overflow-hidden rounded-[26px] border border-white/12 bg-black/55 shadow-[0_30px_90px_rgba(7,51,47,0.55)] backdrop-blur-xl">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" aria-hidden /><span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" aria-hidden /><span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" aria-hidden />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#17806F]" aria-hidden /><span className="h-2.5 w-2.5 rounded-full bg-[#0E5A52]" aria-hidden /><span className="h-2.5 w-2.5 rounded-full bg-[#17806F]" aria-hidden />
         <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">farhan.os — agent console</span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#E0A93E]"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22C55E]" aria-hidden /> online</span>
+        <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#0E5A52]"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#17806F]" aria-hidden /> online</span>
       </div>
       <div className="flex gap-1.5 px-3 pt-3" role="tablist" aria-label="Console mode">
         {TABS.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} data-testid={`console-tab-${t.id}`} onClick={() => setTab(t.id)}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition ${tab === t.id ? "bg-[#E0A93E] text-black" : "border border-white/15 text-white/65 hover:text-white"}`}>
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition ${tab === t.id ? "bg-[#E9A319] text-black" : "border border-white/15 text-white/65 hover:text-white"}`}>
             <t.icon size={14} aria-hidden /> {t.label}
           </button>
         ))}
@@ -213,14 +213,14 @@ export default function AgentConsole() {
               {msgs.map((m, i) => (
                 <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                   <div className={m.role === "user"
-                    ? "max-w-[85%] rounded-2xl rounded-br-md bg-[#E0A93E] px-4 py-2.5 text-[14px] font-medium leading-relaxed text-black"
+                    ? "max-w-[85%] rounded-2xl rounded-br-md bg-[#0E5A52] px-4 py-2.5 text-[14px] font-medium leading-relaxed text-[#F7EFDC]"
                     : "max-w-[92%] rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.05] px-4 py-3 text-[14px] leading-[1.65] text-white/85"}>
-                    {m.role === "agent" && <p className="mb-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E0A93E]"><Sparkles size={11} aria-hidden /> farhan.agent</p>}
+                    {m.role === "agent" && <p className="mb-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0E5A52]"><Sparkles size={11} aria-hidden /> farhan.agent</p>}
                     <p data-testid={m.role === "agent" && i === msgs.length - 1 ? "agent-answer" : undefined}>{m.text}{streaming && i === msgs.length - 1 && m.role === "agent" ? "▍" : ""}</p>
                     {m.actions && (
                       <span className="mt-2.5 flex flex-wrap gap-2">
                         {m.actions.map((a) => (
-                          <button key={a.label} onClick={a.run} className="inline-flex items-center gap-1 rounded-full border border-[#E0A93E]/50 px-3 py-1 text-[12.5px] font-medium text-[#E0A93E] transition hover:bg-[#E0A93E] hover:text-black">
+                          <button key={a.label} onClick={a.run} className="inline-flex items-center gap-1 rounded-full border border-[#0E5A52]/50 px-3 py-1 text-[12.5px] font-medium text-[#0E5A52] transition hover:bg-[#E9A319] hover:text-black">
                             {a.label} <ArrowUpRight size={12} aria-hidden />
                           </button>
                         ))}
@@ -233,25 +233,25 @@ export default function AgentConsole() {
             <div className="flex flex-wrap gap-2 px-4 pb-3">
               {SUGGESTED.map((s) => (
                 <button key={s} data-testid={`agent-prompt-${s.toLowerCase().replace(/[^a-z]+/g, "-")}`} onClick={() => ask(s)}
-                  className="rounded-full border border-white/15 px-3 py-1.5 text-[12.5px] text-white/70 transition hover:border-[#E0A93E] hover:text-[#E0A93E]">{s}</button>
+                  className="rounded-full border border-white/15 px-3 py-1.5 text-[12.5px] text-white/70 transition hover:border-[#0E5A52] hover:text-[#0E5A52]">{s}</button>
               ))}
             </div>
             <form className="flex items-center gap-2 border-t border-white/10 px-3 py-3" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
               <input value={input} onChange={(e) => setInput(e.target.value)} data-testid="agent-input"
                 placeholder="Ask about projects, skills, experience…" aria-label="Ask Farhan's agent"
-                className="min-w-0 flex-1 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#E0A93E]/60 focus:outline-none" />
+                className="min-w-0 flex-1 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#0E5A52]/60 focus:outline-none" />
               {voiceIn && (
                 <button type="button" onClick={listen} data-testid="agent-mic" aria-label="Ask by voice" aria-pressed={listening}
-                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition hover:scale-105 active:scale-95 ${listening ? "animate-pulse border-red-400 bg-red-400/20 text-red-300" : "border-white/20 text-white/75 hover:border-[#E0A93E] hover:text-[#E0A93E]"}`}>
+                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition hover:scale-105 active:scale-95 ${listening ? "animate-pulse border-[#0E5A52] bg-[#0E5A52]/20 text-[#0E5A52]" : "border-white/20 text-white/75 hover:border-[#0E5A52] hover:text-[#0E5A52]"}`}>
                   <Mic size={16} aria-hidden />
                 </button>
               )}
               <button type="button" data-testid="agent-speak-toggle" aria-pressed={speak} aria-label="Toggle spoken answers"
                 onClick={() => { const next = !speak; setSpeak(next); if (!next) { try { window.speechSynthesis.cancel(); } catch { /* noop */ } } }}
-                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition hover:scale-105 active:scale-95 ${speak ? "border-[#E0A93E] bg-[#E0A93E]/15 text-[#E0A93E]" : "border-white/20 text-white/75 hover:border-[#E0A93E] hover:text-[#E0A93E]"}`}>
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition hover:scale-105 active:scale-95 ${speak ? "border-[#0E5A52] bg-[#0E5A52]/15 text-[#0E5A52]" : "border-white/20 text-white/75 hover:border-[#0E5A52] hover:text-[#0E5A52]"}`}>
                 {speak ? <Volume2 size={16} aria-hidden /> : <VolumeX size={16} aria-hidden />}
               </button>
-              <button type="submit" aria-label="Send" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#E0A93E] text-black transition hover:scale-105 active:scale-95"><Send size={16} aria-hidden /></button>
+              <button type="submit" aria-label="Send" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#E9A319] text-black transition hover:scale-105 active:scale-95"><Send size={16} aria-hidden /></button>
             </form>
             <p className="px-4 pb-3 font-mono text-[10px] text-white/35">Interactive portfolio agent — client-side retrieval over verified data. Not a hosted LLM.</p>
           </motion.div>
@@ -264,19 +264,19 @@ export default function AgentConsole() {
                 const A = nodeById(a), B = nodeById(b);
                 const hot = sel === a || sel === b;
                 return <line key={`${a}-${b}`} x1={A.x} y1={A.y} x2={B.x} y2={B.y}
-                  stroke={hot ? "#E0A93E" : "rgba(255,255,255,0.13)"} strokeWidth={hot ? 0.55 : 0.3}
+                  stroke={hot ? "#0E5A52" : "rgba(247,239,220,0.13)"} strokeWidth={hot ? 0.55 : 0.3}
                   style={{ transition: "stroke .3s" }} />;
               })}
               {nodes.map((n) => (
                 <g key={n.id} data-testid={`graph-node-${n.id}`} onClick={() => clickNode(n.id)} className="cursor-pointer" role="button" aria-label={n.label}>
-                  <circle cx={n.x} cy={n.y} r={n.r / 4.2} fill={sel === n.id ? "#E0A93E" : n.kind === "core" ? "#EDECE8" : "rgba(255,255,255,0.14)"}
-                    stroke={sel === n.id ? "#E0A93E" : "rgba(255,255,255,0.4)"} strokeWidth={0.35} style={{ transition: "fill .3s" }} />
-                  {sel === n.id && <circle cx={n.x} cy={n.y} r={n.r / 4.2 + 1.6} fill="none" stroke="#E0A93E" strokeWidth={0.3} opacity={0.6}>
+                  <circle cx={n.x} cy={n.y} r={n.r / 4.2} fill={sel === n.id ? "#0E5A52" : n.kind === "core" ? "#F7EFDC" : "rgba(247,239,220,0.14)"}
+                    stroke={sel === n.id ? "#0E5A52" : "rgba(247,239,220,0.4)"} strokeWidth={0.35} style={{ transition: "fill .3s" }} />
+                  {sel === n.id && <circle cx={n.x} cy={n.y} r={n.r / 4.2 + 1.6} fill="none" stroke="#0E5A52" strokeWidth={0.3} opacity={0.6}>
                     {!reduce && <animate attributeName="r" values={`${n.r / 4.2 + 0.8};${n.r / 4.2 + 2.6}`} dur="1.6s" repeatCount="indefinite" />}
                     {!reduce && <animate attributeName="opacity" values="0.7;0" dur="1.6s" repeatCount="indefinite" />}
                   </circle>}
                   <text x={n.x} y={n.y + n.r / 4.2 + 3.4} textAnchor="middle" fontSize={n.kind === "core" ? 3.4 : 2.7}
-                    fill={sel === n.id ? "#E0A93E" : "rgba(255,255,255,0.72)"} fontFamily="monospace" fontWeight={n.kind === "core" ? 700 : 400}>{n.label}</text>
+                    fill={sel === n.id ? "#0E5A52" : "rgba(247,239,220,0.72)"} fontFamily="monospace" fontWeight={n.kind === "core" ? 700 : 400}>{n.label}</text>
                 </g>
               ))}
             </svg>
@@ -286,27 +286,27 @@ export default function AgentConsole() {
 
         {tab === "terminal" && (
           <motion.div key="terminal" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="px-4 py-4">
-            <div className="h-[300px] overflow-y-auto rounded-2xl border border-white/10 bg-black/70 p-4 font-mono text-[13px] leading-[1.75] text-[#8FE3D4]" data-testid="terminal-output">
+            <div className="h-[300px] overflow-y-auto rounded-2xl border border-white/10 bg-black/70 p-4 font-mono text-[13px] leading-[1.75] text-[#17806F]" data-testid="terminal-output">
               {term.map((l, i) => <p key={i} className="whitespace-pre-wrap break-words">{l}</p>)}
               <form className="mt-1 flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); runTerm(termInput); }}>
-                <span aria-hidden className="text-[#E0A93E]">farhan@os:~$</span>
+                <span aria-hidden className="text-[#0E5A52]">farhan@os:~$</span>
                 <input value={termInput} onChange={(e) => setTermInput(e.target.value)} data-testid="terminal-input"
                   aria-label="Terminal command" placeholder="help" autoComplete="off" spellCheck={false}
-                  className="min-w-0 flex-1 bg-transparent text-[#EDECE8] placeholder:text-white/25 focus:outline-none" />
+                  className="min-w-0 flex-1 bg-transparent text-[#F7EFDC] placeholder:text-white/25 focus:outline-none" />
               </form>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {["help", "whoami", "projects", "skills", "contact"].map((c) => (
                 <button key={c} data-testid={`term-cmd-${c}`} onClick={() => runTerm(c)}
-                  className="rounded-full border border-white/15 px-3 py-1 font-mono text-[12px] text-white/65 transition hover:border-[#E0A93E] hover:text-[#E0A93E]">{c}</button>
+                  className="rounded-full border border-white/15 px-3 py-1 font-mono text-[12px] text-white/65 transition hover:border-[#0E5A52] hover:text-[#0E5A52]">{c}</button>
               ))}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
       <div className="flex flex-wrap gap-2 border-t border-white/10 px-4 py-3">
-        <button onClick={download} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-black transition hover:bg-[#E0A93E]"><Download size={14} aria-hidden /> Resume PDF</button>
-        <button onClick={copyEmail} className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-[13px] text-white/80 transition hover:border-[#E0A93E] hover:text-[#E0A93E]"><Mail size={14} aria-hidden /> {profile.email}</button>
+        <button onClick={download} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-black transition hover:bg-[#E9A319]"><Download size={14} aria-hidden /> Resume PDF</button>
+        <button onClick={copyEmail} className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-[13px] text-white/80 transition hover:border-[#0E5A52] hover:text-[#0E5A52]"><Mail size={14} aria-hidden /> {profile.email}</button>
       </div>
     </div>
   );

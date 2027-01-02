@@ -95,7 +95,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       id: `post-${p.slug}`, label: p.title, hint: "Field Note",
       run: () => router.push(`/writing/${p.slug}`),
     })),
-    { id: "theme", label: "Toggle Dark Graphite / Paper Light theme", hint: "Theme", run: toggleTheme },
+    { id: "theme", label: "Locked palette: ivory / lake teal / marigold buttons", hint: "Theme", run: toggleTheme },
     { id: "email", label: "Copy email address", hint: profile.email, run: async () => { await copyText(profile.email); toast("Email copied to clipboard"); } },
     { id: "download", label: "Download Resume PDF", hint: "Farhan_Akhtar_Makandar_Resume.pdf", run: () => {
       const a = document.createElement("a");
@@ -168,7 +168,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               <span className="font-mono text-xs">⌘K</span> Search
             </button>
             <button onClick={toggleTheme} data-testid="theme-toggle" aria-label="Toggle theme" className="text-muted hover:text-ink">
-              {theme === "dark" ? "Paper Light" : "Dark Graphite"}
+              {"Ivory · Teal · Marigold"}
             </button>
             <a href={profile.links.github} target="_blank" rel="noreferrer" className="text-muted hover:text-ink">GitHub</a>
             <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="text-muted hover:text-ink">LinkedIn</a>

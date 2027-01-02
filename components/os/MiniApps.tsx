@@ -11,13 +11,13 @@ export function PaintApp() {
   const ref = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const last = useRef<{ x: number; y: number } | null>(null);
-  const [color, setColor] = useState("#E0A93E");
+  const [color, setColor] = useState("#0E5A52");
   const [size, setSize] = useState(5);
   useEffect(() => {
     const c = ref.current; if (!c) return;
     const ctx = c.getContext("2d"); if (!ctx) return;
-    ctx.fillStyle = "#0d0d0b"; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.font = "600 22px sans-serif";
+    ctx.fillStyle = "#07332F"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "rgba(247,239,220,.35)"; ctx.font = "600 22px sans-serif";
     ctx.fillText("paint here ✦", 24, 42);
   }, []);
   const pos = (e: React.PointerEvent) => {
@@ -31,24 +31,24 @@ export function PaintApp() {
     ctx.beginPath(); ctx.moveTo(last.current?.x ?? p.x, last.current?.y ?? p.y); ctx.lineTo(p.x, p.y); ctx.stroke();
     last.current = p;
   };
-  const clear = () => { const c = ref.current!, ctx = c.getContext("2d")!; ctx.fillStyle = "#0d0d0b"; ctx.fillRect(0, 0, c.width, c.height); };
+  const clear = () => { const c = ref.current!, ctx = c.getContext("2d")!; ctx.fillStyle = "#07332F"; ctx.fillRect(0, 0, c.width, c.height); };
   const download = () => { const a = document.createElement("a"); a.href = ref.current!.toDataURL("image/png"); a.download = "farhanos-paint.png"; a.click(); };
   return (
     <div className="p-4" data-testid="app-paint">
       <canvas ref={ref} width={640} height={380} data-testid="paint-canvas" aria-label="Paint canvas — draw with mouse or finger"
-        className="h-[240px] w-full touch-none rounded-xl border border-white/12 bg-[#0d0d0b]"
+        className="h-[240px] w-full touch-none rounded-xl border border-white/12 bg-[#07332F]"
         onPointerDown={(e) => { drawing.current = true; last.current = pos(e); (e.target as HTMLElement).setPointerCapture(e.pointerId); stroke(e); }}
         onPointerMove={stroke} onPointerUp={() => { drawing.current = false; last.current = null; }} onPointerCancel={() => { drawing.current = false; }} />
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {["#E0A93E", "#FF7A29", "#7DD3FC", "#F472B6", "#FFFFFF"].map((c) => (
+        {["#0E5A52", "#17806F", "#17806F", "#17806F", "#F7EFDC"].map((c) => (
           <button key={c} onClick={() => setColor(c)} aria-label={`Brush colour ${c}`} aria-pressed={color === c}
             className={`h-8 w-8 rounded-full border-2 transition hover:scale-110 ${color === c ? "border-white" : "border-white/25"}`} style={{ background: c }} />
         ))}
         <label className="ml-1 flex items-center gap-2 text-xs text-white/60">Brush
-          <input type="range" min={2} max={24} value={size} onChange={(e) => setSize(+e.target.value)} aria-label="Brush size" className="w-24 accent-[#E0A93E]" />
+          <input type="range" min={2} max={24} value={size} onChange={(e) => setSize(+e.target.value)} aria-label="Brush size" className="w-24 accent-[#0E5A52]" />
         </label>
-        <button onClick={clear} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-sm hover:border-red-400 hover:text-red-300"><Eraser size={14} aria-hidden /> Clear</button>
-        <button onClick={download} data-testid="paint-download" className="rounded-full bg-[#E0A93E] px-4 py-2 text-sm font-semibold text-black">Save PNG</button>
+        <button onClick={clear} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-sm hover:border-[#0E5A52] hover:text-[#0E5A52]"><Eraser size={14} aria-hidden /> Clear</button>
+        <button onClick={download} data-testid="paint-download" className="rounded-full bg-[#E9A319] px-4 py-2 text-sm font-semibold text-black">Save PNG</button>
       </div>
     </div>
   );
@@ -93,16 +93,16 @@ export function MinesweeperApp() {
           {state === "won" ? "🏆 Cleared! Guardrails held." : state === "lost" ? "💥 Boom. Fail-open detected." : `💣 ${MINES} mines · ${board.filter((c) => c.flag).length} flagged`}
         </p>
         <button onClick={() => setFlagMode((f) => !f)} aria-pressed={flagMode} data-testid="mines-flag-mode"
-          className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${flagMode ? "bg-[#E0A93E] text-black" : "border border-white/25 hover:border-[#E0A93E]"}`}>
+          className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${flagMode ? "bg-[#E9A319] text-black" : "border border-white/25 hover:border-[#0E5A52]"}`}>
           <Flag size={14} aria-hidden /> Flag mode
         </button>
-        <button onClick={reset} data-testid="mines-reset" className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-sm hover:border-[#E0A93E]"><RotateCcw size={14} aria-hidden /> New game</button>
+        <button onClick={reset} data-testid="mines-reset" className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-sm hover:border-[#0E5A52]"><RotateCcw size={14} aria-hidden /> New game</button>
       </div>
       <div className="mt-3 grid grid-cols-9 gap-1" role="grid" aria-label="Minesweeper board">
         {board.map((c, i) => (
           <button key={i} onClick={() => open(i)} data-testid={i === 40 ? "mines-center" : undefined}
             aria-label={`Cell ${i + 1}${c.open ? (c.mine ? ", mine" : `, ${c.n} adjacent mines`) : c.flag ? ", flagged" : ""}`}
-            className={`grid aspect-square place-items-center rounded-md font-mono text-sm font-bold transition ${c.open ? (c.mine ? "bg-red-500/80 text-white" : "bg-white/[0.08] text-[#E0A93E]") : "bg-white/[0.16] hover:bg-[#E0A93E]/35"}`}>
+            className={`grid aspect-square place-items-center rounded-md font-mono text-sm font-bold transition ${c.open ? (c.mine ? "bg-[#0E5A52]/80 text-white" : "bg-white/[0.08] text-[#0E5A52]") : "bg-white/[0.16] hover:bg-[#0E5A52]/35"}`}>
             {c.open ? (c.mine ? <Bomb size={15} aria-hidden /> : c.n || "") : c.flag ? "🚩" : ""}
           </button>
         ))}
@@ -140,7 +140,7 @@ export function CalculatorApp() {
       <div className="mt-3 grid grid-cols-4 gap-2">
         {keys.map((k) => (
           <button key={k} onClick={() => press(k)} data-testid={`calc-${k === "=" ? "eq" : k}`}
-            className={`rounded-xl py-3.5 font-mono text-lg font-semibold transition active:scale-95 ${k === "=" ? "col-span-4 bg-[#E0A93E] text-black" : "bg-white/[0.08] hover:bg-white/[0.16]"}`}>{k}</button>
+            className={`rounded-xl py-3.5 font-mono text-lg font-semibold transition active:scale-95 ${k === "=" ? "col-span-4 bg-[#E9A319] text-black" : "bg-white/[0.08] hover:bg-white/[0.16]"}`}>{k}</button>
         ))}
       </div>
     </div>
@@ -163,7 +163,7 @@ export function NotesApp() {
       <label className="sr-only" htmlFor="os-notes">Notes, saved on this device</label>
       <textarea id="os-notes" value={text} onChange={(e) => setText(e.target.value)} data-testid="notes-input" rows={9}
         placeholder={"Ideas, interview prep, things to ask Farhan…\nSaved only on this device."}
-        className="w-full resize-y rounded-2xl border border-white/12 bg-[#17150e] p-4 leading-[1.7] text-[#F5EFD8] outline-none placeholder:text-white/30 focus:border-[#E0A93E]" />
+        className="w-full resize-y rounded-2xl border border-white/12 bg-[#07332F] p-4 leading-[1.7] text-[#F7EFDC] outline-none placeholder:text-white/30 focus:border-[#0E5A52]" />
       <p className="mt-2 flex justify-between font-mono text-[11px] text-white/45">
         <span data-testid="notes-saved" aria-live="polite">{saved}</span><span className="tabular-nums">{text.length} chars</span>
       </p>

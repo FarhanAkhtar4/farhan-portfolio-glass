@@ -172,7 +172,7 @@ function PillNav({ active, collapsed, liquidOn, testId }: {
               tabIndex={hidden ? -1 : undefined} aria-hidden={hidden || undefined}
               onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
               className={`relative z-10 block whitespace-nowrap rounded-full px-2.5 py-2.5 text-[13px] sm:py-2 transition-colors sm:px-4 sm:text-sm ${
-                (active === n.id || (active === "index" && n.id === "work")) ? "font-semibold text-[#EFC26B]" : "text-white/80 hover:text-white"}`}>
+                (active === n.id || (active === "index" && n.id === "work")) ? "font-semibold text-[#0E5A52]" : "text-white/80 hover:text-white"}`}>
               <BendingLabel pillCenter={pillCenter} center={boxes[i]?.c ?? 0}>
                 <n.Icon size={15} aria-hidden className="hidden min-[430px]:block" />{n.label}
               </BendingLabel>
@@ -197,7 +197,7 @@ export function SquashToggle({ checked, onChange, label }: {
       className="flex w-full items-center justify-between gap-4 rounded-2xl px-3 py-2.5 text-left text-sm text-white/85 transition hover:bg-white/[0.06]">
       <span>{label}</span>
       <span aria-hidden className={`relative h-[30px] w-[54px] shrink-0 rounded-full border transition-colors duration-300 ${
-        checked ? "border-[#35C4B5]/60 bg-[#35C4B5]/25" : "border-white/20 bg-white/[0.06]"}`}>
+        checked ? "border-[#17806F]/60 bg-[#17806F]/25" : "border-white/20 bg-white/[0.06]"}`}>
         <motion.span key={squashKey}
           initial={false}
           animate={reduce
@@ -277,15 +277,15 @@ export function LiquidHeader({ active, actions }: { active: string; actions: Liq
               backdropFilter: `blur(${l.blur}px) saturate(1.4)`,
               WebkitBackdropFilter: `blur(${l.blur}px) saturate(1.4)`,
               maskImage: l.mask, WebkitMaskImage: l.mask,
-              background: "linear-gradient(to bottom, rgba(10,15,30,0.55), rgba(10,15,30,0))",
+              background: "linear-gradient(to bottom, rgba(7,51,47,0.55), rgba(7,51,47,0))",
             }} />
           ))}
         </div>
 
         <div className="relative mx-auto mt-3 flex max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
           <Link href="/" aria-label="Farhan Akhtar Makandar — home"
-            className="liquid-glass shrink-0 rounded-full px-4 py-2 font-display text-lg italic text-[#F2EFE6]">
-            Farhan<span className="text-[#E0A93E]">.</span>
+            className="liquid-glass shrink-0 rounded-full px-4 py-2 font-display text-lg italic text-[#F7EFDC]">
+            Farhan<span className="text-[#0E5A52]">.</span>
           </Link>
 
           {/* 1 + 3: pill nav shrinks to the active tab while search expands */}
@@ -301,7 +301,7 @@ export function LiquidHeader({ active, actions }: { active: string; actions: Liq
               className="liquid-glass relative overflow-visible rounded-full">
               {searchOpen ? (
                 <div className="flex items-center gap-2 px-4 py-2">
-                  <Search size={16} className="shrink-0 text-[#E0A93E]" aria-hidden />
+                  <Search size={16} className="shrink-0 text-[#0E5A52]" aria-hidden />
                   <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === "ArrowDown") { e.preventDefault(); setIdx((i) => Math.min(i + 1, filtered.length - 1)); }
@@ -343,7 +343,7 @@ export function LiquidHeader({ active, actions }: { active: string; actions: Liq
                             <span className="block truncate text-sm font-medium text-white">{a.label}</span>
                             <span className="block truncate font-mono text-[11px] text-white/55">{a.hint}</span>
                           </span>
-                          {idx === i && <ArrowUpRight size={14} className="shrink-0 text-[#E0A93E]" aria-hidden />}
+                          {idx === i && <ArrowUpRight size={14} className="shrink-0 text-[#0E5A52]" aria-hidden />}
                         </button>
                       </li>
                     ))}
@@ -356,7 +356,7 @@ export function LiquidHeader({ active, actions }: { active: string; actions: Liq
             </motion.div>
 
             <a href={profile.resumePath} download="Farhan_Akhtar_Makandar_Resume.pdf"
-              className="hidden shrink-0 rounded-full bg-[#E0A93E] px-4 py-2 text-sm font-semibold text-[#0A0F1E] transition hover:bg-[#EFC26B] sm:block">
+              className="hidden shrink-0 rounded-full bg-[#E9A319] px-4 py-2 text-sm font-semibold text-[#07332F] transition hover:bg-[#E9A319] sm:block">
               PDF ↓
             </a>
 
@@ -387,7 +387,7 @@ export function LiquidHeader({ active, actions }: { active: string; actions: Liq
                         {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                         onClick={() => setMenuOpen(false)}
                         className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/[0.06] hover:text-white">
-                        <Icon size={16} className="text-[#E0A93E]" aria-hidden /> {label}
+                        <Icon size={16} className="text-[#0E5A52]" aria-hidden /> {label}
                       </Link>
                     ))}
                     <div className="my-2 border-t border-white/10" aria-hidden />
@@ -396,7 +396,7 @@ export function LiquidHeader({ active, actions }: { active: string; actions: Liq
                     {tiltNeedsPermission && (
                       <button onClick={requestTilt}
                         className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm text-white/85 transition hover:bg-white/[0.06]">
-                        <Sparkles size={16} className="text-[#35C4B5]" aria-hidden /> Enable tilt highlight
+                        <Sparkles size={16} className="text-[#17806F]" aria-hidden /> Enable tilt highlight
                       </button>
                     )}
                     <p className="px-3 pb-2 pt-1 text-[12px] leading-relaxed text-white/50">
@@ -491,9 +491,9 @@ export function MomentumRail({ openProject }: { openProject: (p: Project) => voi
   return (
     <section aria-label="Flagship reel" className="relative py-16" data-testid="momentum-rail-section">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-10">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E0A93E]">Flick — the flagship reel</p>
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#0E5A52]">Flick — the flagship reel</p>
         <h2 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl">
-          SIDEWAYS <span className="font-display font-normal italic text-[#E0A93E]">through production</span>
+          SIDEWAYS <span className="font-display font-normal italic text-[#0E5A52]">through production</span>
         </h2>
         <p className="mt-3 max-w-xl text-white/60">
           Drag or flick the cards — the rail projects your momentum to the landing card,
@@ -520,20 +520,20 @@ export function MomentumRail({ openProject }: { openProject: (p: Project) => voi
                 {String(i + 1).padStart(2, "0")}
               </p>
               <p className="relative flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
-                {p.live && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22C55E]" aria-hidden />}{p.badge}
+                {p.live && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#17806F]" aria-hidden />}{p.badge}
               </p>
               <h3 className="relative mt-16 text-4xl font-bold tracking-tight sm:text-5xl">{p.name}</h3>
               <p className="relative mt-4 max-w-md leading-[1.65] text-white/70">{p.summary}</p>
               <p className="relative mt-4 font-mono text-[11px] text-white/45">{p.stack.slice(0, 5).join(" · ")}</p>
               <button onClick={() => openProject(p)} data-testid={`rail-open-${p.id}`}
-                className="relative mt-8 rounded-full bg-[#E0A93E] px-5 py-2.5 text-sm font-semibold text-black transition hover:scale-[1.04] active:scale-95">
+                className="relative mt-8 rounded-full bg-[#E9A319] px-5 py-2.5 text-sm font-semibold text-black transition hover:scale-[1.04] active:scale-95">
                 Open case study
               </button>
             </article>
           ))}
-          <article className="flex w-[82vw] shrink-0 flex-col justify-center rounded-[28px] border border-dashed border-[#E0A93E]/40 p-8 sm:w-[420px]">
+          <article className="flex w-[82vw] shrink-0 flex-col justify-center rounded-[28px] border border-dashed border-[#0E5A52]/40 p-8 sm:w-[420px]">
             <p className="font-display text-4xl italic leading-tight">More builds below ↓</p>
-            <a href="#universe" className="mt-6 w-max rounded-full border border-[#E0A93E] px-5 py-2.5 text-sm font-medium text-[#E0A93E] transition hover:bg-[#E0A93E] hover:text-black">
+            <a href="#universe" className="mt-6 w-max rounded-full border border-[#0E5A52] px-5 py-2.5 text-sm font-medium text-[#0E5A52] transition hover:bg-[#E9A319] hover:text-black">
               Other builds
             </a>
           </article>
@@ -541,7 +541,7 @@ export function MomentumRail({ openProject }: { openProject: (p: Project) => voi
       </div>
       <div className="mx-auto mt-6 flex max-w-7xl items-center gap-2 px-5 sm:px-10" aria-hidden>
         {bounds.offsets.map((_, i) => (
-          <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-8 bg-[#E0A93E]" : "w-1.5 bg-white/25"}`} />
+          <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-8 bg-[#0E5A52]" : "w-1.5 bg-white/25"}`} />
         ))}
         <span className="ml-3 font-mono text-[11px] tabular-nums text-white/50">{index + 1} / {bounds.offsets.length}</span>
       </div>
@@ -605,9 +605,9 @@ export function HoldToCopyEmail() {
         onContextMenu={(e) => e.preventDefault()}
         className="liquid-glass relative inline-flex touch-none select-none items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium text-white">
         <span aria-hidden data-testid="hold-fill"
-          className="absolute inset-0 origin-left bg-[#E0A93E]"
+          className="absolute inset-0 origin-left bg-[#E9A319]"
           style={{ transform: `scaleX(${progress})` }} />
-        <span className={`relative inline-flex items-center gap-2 ${progress > 0.45 ? "text-[#0A0F1E]" : ""}`}>
+        <span className={`relative inline-flex items-center gap-2 ${progress > 0.45 ? "text-[#07332F]" : ""}`}>
           <Copy size={15} aria-hidden />
           {progress > 0 && progress < 1 ? "Keep holding…" : "Hold to copy email"}
         </span>
@@ -625,7 +625,7 @@ export function HoldToCopyEmail() {
             transition={reduce ? { duration: 0.01 } : { type: "spring", stiffness: 340, damping: 30 }}
             className="liquid-glass liquid-solid fixed left-0 right-0 top-20 z-[90] mx-auto overflow-hidden">
             <div className="flex h-full items-center gap-3 px-5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#22C55E]/20 text-[#4ADE80]">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#17806F]/20 text-[#17806F]">
                 <Check size={17} aria-hidden />
               </span>
               <span className="min-w-0">
@@ -639,7 +639,7 @@ export function HoldToCopyEmail() {
               </span>
               {island === "card" && (
                 <a href={`mailto:${profile.email}`} aria-label="Write an email now"
-                  className="ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E0A93E] text-[#0A0F1E]">
+                  className="ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E9A319] text-[#07332F]">
                   <Mail size={16} aria-hidden />
                 </a>
               )}

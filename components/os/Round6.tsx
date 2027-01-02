@@ -4,10 +4,10 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Play, Pause, RotateCcw, SkipForward, X, Globe2, Brain, Database, Building2, TrendingUp, Hourglass, Accessibility, Languages, Volume2, Download, Trash2 } from "lucide-react";
 
 const card = "rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-7";
-const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0A93E]";
-const btn = "inline-flex items-center gap-2 rounded-full bg-[#E0A93E] px-4 py-2 text-sm font-semibold text-black transition hover:scale-[1.03] active:scale-95 disabled:opacity-50";
-const ghost = "inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 transition hover:border-[#E0A93E] hover:text-[#E0A93E] disabled:opacity-50";
-const input = "w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#E0A93E] focus:outline-none";
+const kicker = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#0E5A52]";
+const btn = "inline-flex items-center gap-2 rounded-full bg-[#E9A319] px-4 py-2 text-sm font-semibold text-black transition hover:scale-[1.03] active:scale-95 disabled:opacity-50";
+const ghost = "inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 transition hover:border-[#0E5A52] hover:text-[#0E5A52] disabled:opacity-50";
+const input = "w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#0E5A52] focus:outline-none";
 function Head({ icon, title, sub }: { icon: React.ReactNode; title: string; sub: string }) {
   return <div><p className={`${kicker} flex items-center gap-2`}>{icon}{title}</p><p className="mt-2 text-sm leading-relaxed text-white/60">{sub}</p></div>;
 }
@@ -40,16 +40,16 @@ export function CinematicIntro() {
     const draw = (now: number) => {
       const w = cv.width = cv.clientWidth; const h = cv.height = cv.clientHeight;
       const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.max(w, h) * 0.7);
-      g.addColorStop(0, "#1a2408"); g.addColorStop(0.55, "#0b0b09"); g.addColorStop(1, "#000");
+      g.addColorStop(0, "#07332F"); g.addColorStop(0.55, "#07332F"); g.addColorStop(1, "#07332F");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       for (const s of stars) {
         const x = ((s.x + now / 90000 * s.z) % 1) * w; const y = s.y * h;
         ctx.beginPath(); ctx.arc(x, y, s.z * 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(224,169,62,${0.25 + s.z * 0.6})`; ctx.fill();
+        ctx.fillStyle = `rgba(247,239,220,${0.25 + s.z * 0.6})`; ctx.fill();
       }
       // horizon ring
       ctx.beginPath(); ctx.ellipse(w / 2, h * 0.82, w * 0.42, h * 0.1, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(224,169,62,0.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = "rgba(14,90,82,0.35)"; ctx.lineWidth = 1.5; ctx.stroke();
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw); return () => cancelAnimationFrame(raf);
@@ -67,7 +67,7 @@ export function CinematicIntro() {
             <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
               <AnimatePresence mode="wait">
                 <motion.div key={ch} initial={{ opacity: 0, y: 30, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.7 }}>
-                  <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#E0A93E]">{CHAPTERS[ch].t}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#0E5A52]">{CHAPTERS[ch].t}</p>
                   <h3 className="mt-4 text-5xl font-bold tracking-tight text-white sm:text-7xl">{CHAPTERS[ch].h}</h3>
                   <p className="mx-auto mt-4 max-w-xl text-white/70">{CHAPTERS[ch].b}</p>
                 </motion.div>
@@ -77,7 +77,7 @@ export function CinematicIntro() {
               <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2">
                 {CHAPTERS.map((c, i) => (
                   <button key={c.t} onClick={() => setCh(i)} aria-label={`Go to ${c.t}`} data-testid={`cinematic-ch-${i}`}
-                    className={`h-1.5 rounded-full transition-all ${i === ch ? "w-14 bg-[#E0A93E]" : "w-7 bg-white/30 hover:bg-white/60"}`} />
+                    className={`h-1.5 rounded-full transition-all ${i === ch ? "w-14 bg-[#0E5A52]" : "w-7 bg-white/30 hover:bg-white/60"}`} />
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-center gap-2.5">
@@ -125,24 +125,24 @@ export function AiAvatar() {
       <Head icon={<Volume2 size={14} aria-hidden />} title="AI Avatar — Farhan.exe" sub="Animated SVG avatar with lip-sync-ish mouth, blinking, and expressions per mode. Speech uses your browser's voice; nothing is recorded." />
       <div className="mt-5 flex flex-col items-center gap-5 sm:flex-row">
         <svg viewBox="0 0 200 200" className="h-44 w-44 shrink-0" role="img" aria-label={`Animated avatar of Farhan in ${mode} mode`}>
-          <circle cx="100" cy="100" r="96" fill="#141a06" stroke="#E0A93E" strokeOpacity="0.35" />
-          <circle cx="100" cy="104" r="62" fill="#E8B98A" />
-          <path d="M38 96 Q40 38 100 36 Q160 38 162 96 Q150 58 100 56 Q50 58 38 96Z" fill="#171512" />
-          <path d={brow} stroke="#171512" strokeWidth="4" fill="none" strokeLinecap="round" />
-          {blink ? <><path d="M64 98 H90 M110 98 H136" stroke="#171512" strokeWidth="4" strokeLinecap="round" /></>
-            : <><circle cx="77" cy="98" r="6" fill="#171512" /><circle cx="123" cy="98" r="6" fill="#171512" />
-              <circle cx="79" cy="96" r="2" fill="#fff" /><circle cx="125" cy="96" r="2" fill="#fff" /></>}
-          <path d="M100 104 Q94 118 100 122" stroke="#c98d5a" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <ellipse cx="100" cy="140" rx={speaking ? 12 + mouth * 6 : 13} ry={speaking ? 3 + mouth * 9 : 3.5} fill="#7a3b2e" data-testid="avatar-mouth" />
-          {mode === "hacker" && <><rect x="52" y="86" width="96" height="20" rx="9" fill="#0b0b09" opacity="0.92" /><path d="M60 96 H140" stroke="#E0A93E" strokeWidth="2" /></>}
-          {mode === "recruiter" && <path d="M84 168 L100 184 L116 168 L108 200 H92Z" fill="#E0A93E" />}
-          <circle cx="158" cy="150" r="7" fill={speaking ? "#22C55E" : "#555"} />
+          <circle cx="100" cy="100" r="96" fill="#07332F" stroke="#0E5A52" strokeOpacity="0.35" />
+          <circle cx="100" cy="104" r="62" fill="#17806F" />
+          <path d="M38 96 Q40 38 100 36 Q160 38 162 96 Q150 58 100 56 Q50 58 38 96Z" fill="#07332F" />
+          <path d={brow} stroke="#07332F" strokeWidth="4" fill="none" strokeLinecap="round" />
+          {blink ? <><path d="M64 98 H90 M110 98 H136" stroke="#07332F" strokeWidth="4" strokeLinecap="round" /></>
+            : <><circle cx="77" cy="98" r="6" fill="#07332F" /><circle cx="123" cy="98" r="6" fill="#07332F" />
+              <circle cx="79" cy="96" r="2" fill="#F7EFDC" /><circle cx="125" cy="96" r="2" fill="#F7EFDC" /></>}
+          <path d="M100 104 Q94 118 100 122" stroke="#17806F" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <ellipse cx="100" cy="140" rx={speaking ? 12 + mouth * 6 : 13} ry={speaking ? 3 + mouth * 9 : 3.5} fill="#0E5A52" data-testid="avatar-mouth" />
+          {mode === "hacker" && <><rect x="52" y="86" width="96" height="20" rx="9" fill="#07332F" opacity="0.92" /><path d="M60 96 H140" stroke="#0E5A52" strokeWidth="2" /></>}
+          {mode === "recruiter" && <path d="M84 168 L100 184 L116 168 L108 200 H92Z" fill="#0E5A52" />}
+          <circle cx="158" cy="150" r="7" fill={speaking ? "#17806F" : "#0E5A52"} />
         </svg>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Avatar mode">
             {(Object.keys(AVATAR_LINES) as (keyof typeof AVATAR_LINES)[]).map((m) => (
               <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m} data-testid={`avatar-mode-${m}`}
-                className={`rounded-full px-3.5 py-1.5 text-sm capitalize transition ${mode === m ? "bg-[#E0A93E] font-semibold text-black" : "border border-white/20 text-white/70 hover:border-[#E0A93E]"}`}>{m}</button>
+                className={`rounded-full px-3.5 py-1.5 text-sm capitalize transition ${mode === m ? "bg-[#E9A319] font-semibold text-black" : "border border-white/20 text-white/70 hover:border-[#0E5A52]"}`}>{m}</button>
             ))}
           </div>
           <p className="mt-4 rounded-2xl border border-white/10 bg-black/40 p-4 text-[15px] leading-relaxed text-white/80" data-testid="avatar-line" aria-live="polite">“{AVATAR_LINES[mode]}”</p>
@@ -173,16 +173,16 @@ export function VisitorGlobe() {
       const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.42;
       ctx.clearRect(0, 0, w, h);
       const g = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.4, R * 0.1, cx, cy, R);
-      g.addColorStop(0, "#22300e"); g.addColorStop(1, "#070907");
+      g.addColorStop(0, "#07332F"); g.addColorStop(1, "#07332F");
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-      ctx.strokeStyle = "rgba(224,169,62,0.4)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = "rgba(14,90,82,0.4)"; ctx.lineWidth = 2; ctx.stroke();
       // dot lattice sphere
       for (let lat = -75; lat <= 75; lat += 7.5) for (let lon = 0; lon < 360; lon += 7.5) {
         const la = lat * Math.PI / 180, lo = (lon + rot.current * 57.3) * Math.PI / 180;
         const x = Math.cos(la) * Math.sin(lo), y = Math.sin(la), z = Math.cos(la) * Math.cos(lo);
         if (z < 0.08) continue;
         ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, 1.6 + z * 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(237,236,232,${0.1 + z * 0.3})`; ctx.fill();
+        ctx.fillStyle = `rgba(247,239,220,${0.1 + z * 0.3})`; ctx.fill();
       }
       for (const c of CITIES) {
         const la = c.lat * Math.PI / 180, lo = (c.lon + rot.current * 57.3) * Math.PI / 180;
@@ -190,9 +190,9 @@ export function VisitorGlobe() {
         if (z < 0.05) continue;
         const px = cx + x * R, py = cy - y * R;
         ctx.beginPath(); ctx.arc(px, py, c.home ? 7 : 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = c.home ? "#E0A93E" : "#FF7A29"; ctx.fill();
-        if (c.home) { ctx.beginPath(); ctx.arc(px, py, 14 + Math.sin(Date.now() / 300) * 4, 0, Math.PI * 2); ctx.strokeStyle = "rgba(224,169,62,0.7)"; ctx.lineWidth = 2; ctx.stroke(); }
-        ctx.font = "600 19px ui-monospace, monospace"; ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fillText(c.n, px + 11, py + 5);
+        ctx.fillStyle = c.home ? "#0E5A52" : "#17806F"; ctx.fill();
+        if (c.home) { ctx.beginPath(); ctx.arc(px, py, 14 + Math.sin(Date.now() / 300) * 4, 0, Math.PI * 2); ctx.strokeStyle = "rgba(14,90,82,0.7)"; ctx.lineWidth = 2; ctx.stroke(); }
+        ctx.font = "600 19px ui-monospace, monospace"; ctx.fillStyle = "rgba(247,239,220,0.85)"; ctx.fillText(c.n, px + 11, py + 5);
       }
       if (!reduce && !drag) rot.current += 0.0016;
       raf = requestAnimationFrame(draw);
@@ -249,13 +249,13 @@ export function NeuralTrainer() {
     for (let px = 0; px < w; px += cell) for (let py = 0; py < h; py += cell) {
       const x = (px / w) * 2.4 - 1.2, y = 1.2 - (py / h) * 2.4;
       const { p } = forward(net, x, y);
-      ctx.fillStyle = p > 0.5 ? `rgba(224,169,62,${0.08 + (p - 0.5) * 0.5})` : `rgba(255,122,41,${0.08 + (0.5 - p) * 0.5})`;
+      ctx.fillStyle = p > 0.5 ? `rgba(247,239,220,${0.08 + (p - 0.5) * 0.5})` : `rgba(247,239,220,${0.08 + (0.5 - p) * 0.5})`;
       ctx.fillRect(px, py, cell, cell);
     }
     for (const pt of data) {
       const px = ((pt.x + 1.2) / 2.4) * w, py = ((1.2 - pt.y) / 2.4) * h;
       ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
-      ctx.fillStyle = pt.c ? "#E0A93E" : "#FF7A29"; ctx.fill(); ctx.strokeStyle = "#000"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = pt.c ? "#0E5A52" : "#17806F"; ctx.fill(); ctx.strokeStyle = "#07332F"; ctx.lineWidth = 1.5; ctx.stroke();
     }
   };
   useEffect(draw, [data, epoch]);
@@ -295,13 +295,13 @@ export function NeuralTrainer() {
             className={`rounded-full px-3.5 py-1.5 text-sm capitalize ${kind === k ? "bg-white font-semibold text-black" : "border border-white/20 text-white/70"}`}>{k}</button>
         ))}
         <label className="ml-auto flex items-center gap-2 font-mono text-[11px] text-white/55">LR {lr.toFixed(2)}
-          <input type="range" min={0.05} max={1} step={0.05} value={lr} onChange={(e) => setLr(+e.target.value)} aria-label="Learning rate" className="w-24 accent-[#E0A93E]" /></label>
+          <input type="range" min={0.05} max={1} step={0.05} value={lr} onChange={(e) => setLr(+e.target.value)} aria-label="Learning rate" className="w-24 accent-[#0E5A52]" /></label>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs tabular-nums text-white/60">
         <span data-testid="nn-epoch">epoch {epoch}</span>
         <span data-testid="nn-acc">accuracy {acc}%</span>
         <span data-testid="nn-loss">loss {loss.length ? loss[loss.length - 1].toFixed(3) : "—"}</span>
-        <svg viewBox="0 0 100 36" className="h-9 w-36" aria-hidden><polyline points={lossPath} fill="none" stroke="#E0A93E" strokeWidth="2" /></svg>
+        <svg viewBox="0 0 100 36" className="h-9 w-36" aria-hidden><polyline points={lossPath} fill="none" stroke="#0E5A52" strokeWidth="2" /></svg>
       </div>
     </div>
   );
@@ -353,7 +353,7 @@ export function RagSimulator() {
       </form>
       <div className="mt-3 flex flex-wrap gap-2">
         {["allergen guardrails", "video shorts pipeline", "seismic accuracy", "languages and certifications"].map((s) => (
-          <button key={s} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/60 hover:border-[#E0A93E] hover:text-[#E0A93E]"
+          <button key={s} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/60 hover:border-[#0E5A52] hover:text-[#0E5A52]"
             onClick={() => setQ(s)}>{s}</button>
         ))}
       </div>
@@ -361,13 +361,13 @@ export function RagSimulator() {
         <div className="mt-4 space-y-2" data-testid="rag-results">
           {results.map((r, i) => (
             <div key={r.doc.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5">
-              <span className="font-mono text-[11px] text-[#E0A93E]">[{i + 1}]</span>
+              <span className="font-mono text-[11px] text-[#0E5A52]">[{i + 1}]</span>
               <span className="min-w-0 flex-1 truncate text-sm text-white/80">{r.doc.title}</span>
-              <span className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10"><span className="block h-full bg-[#E0A93E]" style={{ width: `${Math.max(2, r.score * 100)}%` }} /></span>
+              <span className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10"><span className="block h-full bg-[#0E5A52]" style={{ width: `${Math.max(2, r.score * 100)}%` }} /></span>
               <span className="font-mono text-[11px] tabular-nums text-white/55">{r.score.toFixed(3)}</span>
             </div>
           ))}
-          <p className="rounded-xl border border-[#E0A93E]/30 bg-[#E0A93E]/[0.06] p-4 text-sm leading-relaxed text-white/85" data-testid="rag-answer" aria-live="polite">{answer}</p>
+          <p className="rounded-xl border border-[#0E5A52]/30 bg-[#0E5A52]/[0.06] p-4 text-sm leading-relaxed text-white/85" data-testid="rag-answer" aria-live="polite">{answer}</p>
         </div>
       )}
     </div>
@@ -376,8 +376,8 @@ export function RagSimulator() {
 
 /* ============ 6. Multi-agent city ============ */
 const CITY_AGENTS = [
-  { n: "Router", c: "#E0A93E", e: "🧭" }, { n: "Research", c: "#4BD6FF", e: "🔎" }, { n: "Code", c: "#FF7A29", e: "💻" },
-  { n: "Guardrail", c: "#FF4B8A", e: "🛡️" }, { n: "Memory", c: "#B44BFF", e: "🧠" },
+  { n: "Router", c: "#0E5A52", e: "🧭" }, { n: "Research", c: "#17806F", e: "🔎" }, { n: "Code", c: "#17806F", e: "💻" },
+  { n: "Guardrail", c: "#17806F", e: "🛡️" }, { n: "Memory", c: "#17806F", e: "🧠" },
 ];
 const CITY_TASKS = ["search_restaurants", "embed docs", "lint silence >300ms", "check allergen NULL", "render 9:16", "confirm ₹2,450", "index RAG chunk", "track_order"];
 export function AgentCity() {
@@ -390,17 +390,17 @@ export function AgentCity() {
     const draw = () => {
       const w = cv.width = cv.clientWidth * 2, h = cv.height = cv.clientHeight * 2;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#0a0f06"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#07332F"; ctx.fillRect(0, 0, w, h);
       // buildings
       for (let i = 0; i < 9; i++) {
         const bw = w / 9, bh = h * (0.25 + ((i * 37) % 40) / 100);
-        ctx.fillStyle = i % 2 ? "#141a10" : "#10150c"; ctx.fillRect(i * bw + 6, h * 0.78 - bh, bw - 12, bh);
-        ctx.fillStyle = "rgba(224,169,62,0.55)";
+        ctx.fillStyle = i % 2 ? "#07332F" : "#07332F"; ctx.fillRect(i * bw + 6, h * 0.78 - bh, bw - 12, bh);
+        ctx.fillStyle = "rgba(14,90,82,0.55)";
         for (let wy = 0; wy < 5; wy++) for (let wx = 0; wx < 3; wx++)
           if ((i * 7 + wy * 3 + wx) % 3) ctx.fillRect(i * bw + 16 + wx * (bw / 3.4), h * 0.78 - bh + 14 + wy * (bh / 6), 9, 12);
       }
-      ctx.fillStyle = "#1c2413"; ctx.fillRect(0, h * 0.78, w, h * 0.22);
-      ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.setLineDash([26, 22]); ctx.lineWidth = 3;
+      ctx.fillStyle = "#07332F"; ctx.fillRect(0, h * 0.78, w, h * 0.22);
+      ctx.strokeStyle = "rgba(247,239,220,0.25)"; ctx.setLineDash([26, 22]); ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(0, h * 0.89); ctx.lineTo(w, h * 0.89); ctx.stroke(); ctx.setLineDash([]);
       for (const a of state.current) {
         if (running) {
@@ -417,8 +417,8 @@ export function AgentCity() {
         const px = a.x * w, py = a.y * h;
         ctx.beginPath(); ctx.arc(px, py, 17, 0, Math.PI * 2); ctx.fillStyle = a.c; ctx.fill();
         ctx.font = "22px serif"; ctx.textAlign = "center"; ctx.fillText(a.e, px, py + 8);
-        ctx.font = "600 18px ui-monospace, monospace"; ctx.fillStyle = "#fff"; ctx.fillText(a.n, px, py - 28);
-        if (a.task) { ctx.font = "15px ui-monospace, monospace"; ctx.fillStyle = "rgba(255,255,255,0.6)"; ctx.fillText(a.task, px, py + 38); }
+        ctx.font = "600 18px ui-monospace, monospace"; ctx.fillStyle = "#F7EFDC"; ctx.fillText(a.n, px, py - 28);
+        if (a.task) { ctx.font = "15px ui-monospace, monospace"; ctx.fillStyle = "rgba(247,239,220,0.6)"; ctx.fillText(a.task, px, py + 38); }
       }
       raf = requestAnimationFrame(draw);
     };
@@ -468,7 +468,7 @@ export function StockTicker() {
           {STOCKS.map((s, i) => {
             const row = series[i]; const chg = ((row[row.length - 1] / row[0]) - 1) * 100;
             return <span key={s.s} className="whitespace-nowrap text-white/75">{s.s} <span className="text-white">{row[row.length - 1].toFixed(0)}</span>{" "}
-              <span className={chg >= 0 ? "text-[#22C55E]" : "text-[#FF4B4B]"}>{chg >= 0 ? "▲" : "▼"} {Math.abs(chg).toFixed(1)}%</span></span>;
+              <span className={chg >= 0 ? "text-[#17806F]" : "text-[#17806F]"}>{chg >= 0 ? "▲" : "▼"} {Math.abs(chg).toFixed(1)}%</span></span>;
           })}
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3">
@@ -482,7 +482,7 @@ export function StockTicker() {
                   <span className="font-mono text-sm tabular-nums text-white/70">{row[row.length - 1].toFixed(0)}</span></p>
                 <p className="text-xs text-white/45">{s.n}</p>
                 <svg viewBox="0 0 100 34" className="mt-2 h-10 w-full" aria-hidden>
-                  <polyline points={pts} fill="none" stroke={up ? "#22C55E" : "#FF4B4B"} strokeWidth="2" />
+                  <polyline points={pts} fill="none" stroke={up ? "#17806F" : "#17806F"} strokeWidth="2" />
                 </svg>
               </div>
             );
@@ -522,7 +522,7 @@ export function TimeCapsule() {
         <button className={btn} onClick={seal} data-testid="capsule-seal">Seal capsule</button>
         <button className={ghost} onClick={exportAll} disabled={!capsules.length} data-testid="capsule-export"><Download size={14} aria-hidden /> Export</button>
       </div>
-      {note && <p className="mt-3 text-sm text-[#E0A93E]" aria-live="polite">{note}</p>}
+      {note && <p className="mt-3 text-sm text-[#0E5A52]" aria-live="polite">{note}</p>}
       <ul className="mt-4 space-y-2" data-testid="capsule-list">
         {capsules.map((c) => {
           const unlocked = c.unlock <= today;
@@ -534,7 +534,7 @@ export function TimeCapsule() {
                 <span className="font-mono text-[11px] tabular-nums text-white/45">sealed {c.created} · unlocks {c.unlock}</span>
               </span>
               <button onClick={() => save(capsules.filter((x) => x.id !== c.id))} aria-label="Delete capsule"
-                className="text-white/40 transition hover:text-[#FF4B4B]"><Trash2 size={15} aria-hidden /></button>
+                className="text-white/40 transition hover:text-[#17806F]"><Trash2 size={15} aria-hidden /></button>
             </li>
           );
         })}
@@ -583,9 +583,9 @@ export function AccessibilitySuite() {
       <div className="mt-4 space-y-2.5">
         {A11Y.map((a) => (
           <button key={a.id} onClick={() => toggle(a.id)} aria-pressed={!!on[a.id]} data-testid={a.id}
-            className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left transition ${on[a.id] ? "border-[#E0A93E] bg-[#E0A93E]/[0.08]" : "border-white/12 bg-black/30 hover:border-white/35"}`}>
+            className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left transition ${on[a.id] ? "border-[#0E5A52] bg-[#0E5A52]/[0.08]" : "border-white/12 bg-black/30 hover:border-white/35"}`}>
             <span><span className="block font-medium text-white">{a.label}</span><span className="text-sm text-white/55">{a.desc}</span></span>
-            <span aria-hidden className={`relative h-6 w-11 shrink-0 rounded-full transition ${on[a.id] ? "bg-[#E0A93E]" : "bg-white/20"}`}>
+            <span aria-hidden className={`relative h-6 w-11 shrink-0 rounded-full transition ${on[a.id] ? "bg-[#0E5A52]" : "bg-white/20"}`}>
               <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-black transition-all ${on[a.id] ? "left-[22px]" : "left-0.5 bg-white"}`} />
             </span>
           </button>
@@ -597,15 +597,15 @@ export function AccessibilitySuite() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} data-testid="shortcuts-modal"
             className="fixed inset-0 z-[98] grid place-items-center bg-black/75 p-4 backdrop-blur-sm" onClick={() => setHelp(false)}>
             <motion.div initial={{ y: 24 }} animate={{ y: 0 }} exit={{ y: 16, opacity: 0 }} role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"
-              className="w-full max-w-md rounded-[28px] border border-white/15 bg-[#0d0d0b] p-6 sm:p-8" onClick={(e) => e.stopPropagation()}>
+              className="w-full max-w-md rounded-[28px] border border-white/15 bg-[#07332F] p-6 sm:p-8" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-start justify-between">
                 <h3 className="text-2xl font-bold text-white">Keyboard shortcuts</h3>
-                <button onClick={() => setHelp(false)} aria-label="Close shortcuts" className="grid h-9 w-9 place-items-center rounded-full border border-white/20 text-white hover:border-[#E0A93E]"><X size={16} aria-hidden /></button>
+                <button onClick={() => setHelp(false)} aria-label="Close shortcuts" className="grid h-9 w-9 place-items-center rounded-full border border-white/20 text-white hover:border-[#0E5A52]"><X size={16} aria-hidden /></button>
               </div>
               <dl className="mt-5 space-y-3">
                 {SHORTCUTS.map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between gap-4">
-                    <dt><kbd className="rounded-lg border border-white/25 bg-white/[0.06] px-2.5 py-1 font-mono text-[12px] text-[#E0A93E]">{k}</kbd></dt>
+                    <dt><kbd className="rounded-lg border border-white/25 bg-white/[0.06] px-2.5 py-1 font-mono text-[12px] text-[#0E5A52]">{k}</kbd></dt>
                     <dd className="text-right text-sm text-white/70">{v}</dd>
                   </div>
                 ))}
@@ -637,21 +637,21 @@ export function I18nPanel() {
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Language">
         {(Object.keys(I18N) as Lang[]).map((l) => (
           <button key={l} onClick={() => pick(l)} aria-pressed={lang === l} data-testid={`i18n-${l}`}
-            className={`rounded-full px-4 py-2 text-sm transition ${lang === l ? "bg-[#E0A93E] font-semibold text-black" : "border border-white/20 text-white/70 hover:border-[#E0A93E]"}`}>{I18N[l].name}</button>
+            className={`rounded-full px-4 py-2 text-sm transition ${lang === l ? "bg-[#E9A319] font-semibold text-black" : "border border-white/20 text-white/70 hover:border-[#0E5A52]"}`}>{I18N[l].name}</button>
         ))}
       </div>
       <div dir={t.dir} data-testid="i18n-card" className="mt-5 rounded-2xl border border-white/12 bg-black/40 p-6">
         <p className="text-3xl font-bold tracking-tight text-white" data-testid="i18n-hello">{t.hello}</p>
-        <p className="mt-1.5 text-[#E0A93E]">{t.role}</p>
+        <p className="mt-1.5 text-[#0E5A52]">{t.role}</p>
         <p className="mt-3 flex items-center gap-2 text-sm text-white/65">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-[#22C55E]" aria-hidden />{t.open} · {t.based}
+          <span className="h-2 w-2 animate-pulse rounded-full bg-[#17806F]" aria-hidden />{t.open} · {t.based}
         </p>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <span className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/80">{t.work}</span>
           <span className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/80">{t.writing}</span>
-          <span className="rounded-full bg-[#E0A93E] px-4 py-2 text-sm font-semibold text-black">{t.contact}</span>
+          <span className="rounded-full bg-[#0E5A52] px-4 py-2 text-sm font-semibold text-[#F7EFDC]">{t.contact}</span>
           <a href="/resume/Farhan_Akhtar_Resume.pdf" download="Farhan_Akhtar_Makandar_Resume.pdf"
-            className="rounded-full border border-[#E0A93E]/60 px-4 py-2 text-sm text-[#E0A93E]">{t.download}</a>
+            className="rounded-full border border-[#0E5A52]/60 px-4 py-2 text-sm text-[#0E5A52]">{t.download}</a>
         </div>
       </div>
     </div>

@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/portfolio";
 import SiteShell from "@/components/SiteShell";
 
 const display = Newsreader({ subsets: ["latin"], variable: "--font-display", display: "swap", style: ["normal", "italic"] });
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 
 const SITE = "https://farhan-portfolio-glass.vercel.app";
-export const viewport: Viewport = { themeColor: "#0A0F1E", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#F7EFDC", width: "device-width", initialScale: 1 };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: `${profile.name} — ${profile.headline}`, template: `%s · ${profile.name}` },
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="locked" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
       <body className="font-sans antialiased tracking-[-0.01em]"><SiteShell>{children}</SiteShell></body>
     </html>
   );
